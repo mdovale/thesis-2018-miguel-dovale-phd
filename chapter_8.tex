@@ -1,0 +1,346 @@
+\bigskip
+
+\minitoc
+
+\clearpage
+
+\section{The hunt for gravitational wave signals}
+
+\subsection{Detectors and noise sources}
+	
+\lettrine{G}{ravitational} waves eluded science's best efforts to detect them for decades due to their extremely weak nature. The strength of a gravitational wave is parametrised by the so called \emph{strain} $h$, which relates to the relative length change induced by the wave along one of its polarisation axes by~\cite{Bond2017}
+\begin{equation}
+	h(t) \equiv \frac{\Delta L(t)}{L},
+	\label{equation:GW-strain}
+\end{equation}
+and is extremely small. Only the most violent astrophysical events, like the coalescence of two black holes, will emit gravitational waves generating a large enough strain that we may hope to detect here on Earth. For example, the first gravitational wave detected in 2015 by LIGO reached a peak strain of $1 \cdot 10^{-21}$, with the signal increasing in amplitude and frequency from 35~Hz to 250~Hz over a stretch of 0.2~s.
+
+\begin{figure}[ht!]
+\vspace*{1.5cm}
+\centering
+\includegraphics[scale=0.6]{Chapters/GW/figures/LIGO.pdf}
+\caption[Advanced LIGO detectors]{Simplified diagram of the Advanced LIGO detectors. Light from the laser source is split at the beam splitter (BS) and coupled into two giant orthogonal Fabry-Perot cavities, where it is resonantly enhanced before being recombined forming a cavity enhanced Michelson interferometer. Each cavity is formed by an input test mass (ITM) and an end test mass (ETM). The power recycling mirror (PRM) provides additional resonant buildup and the signal recycling mirror (SRM) optimises signal extraction. The input mode cleaner (IMC) provides spatial filtering of the beam before entering the interferometer core optics. The output mode cleaner (OMC) is used to optically suppress the modes that do not carry the gravitational wave signal before impinging on the photodetector. A gravitational wave propagating perpendicularly to the detector plane will cause an elongation of one arm and shortening of the other, which generates a signal that is measured at the photodetector (PD). The powers indicated are design values.}
+\label{figure:LIGO}
+\end{figure}
+
+In order to realise such sensitivity, we have developed over decades very sophisticated laser interferometer detectors. The Advanced LIGO second generation detectors are power- and signal-recycled Michelson interferometers with 4~km Fabry-Perot arm cavities (Figure~\ref{figure:LIGO}). Each Fabry-Perot cavity features a pair of mirrors acting as test masses that can be considered effectively inertial above some frequency. The interferometer is operated at a \emph{dark fringe}, which means that all the \emph{common mode} optical power is reflected back to the laser port. Common mode refers to effects that are common to both arms of the interferometer and thus have equal and opposite effects on the two beams. On the other hand, \emph{differential mode} refers to perturbations that alter the beam in a different way depending on the interferometer arm.
+
+The passing through Earth of gravitational waves induces differential mode effects on the interferometer by effectively and orthogonally modifying each arm's length. The induced differential interferometric length for an optimally oriented detector is $\Delta L = h(t) L$, with the cavities providing substantially greater effective arm length $L$ (by a factor of approximately 300) due to their ability to store coherent light. This differential length translates into a differential phase of the light beams reflected by each arm cavity, which produces a signal at the beam splitter's output port that is proportional to the gravitational wave strain. The output port is also referred to as the \emph{dark port} when the interferometer is operated at a dark fringe.
+
+ Power recycling is an interferometer technique for further increasing the power circulating in the arms by introducing a set of mirrors that form a pair of cavities with the input test masses: the power recycling cavities (PRC, or the PRX and PRY). The PRC's are designed and tuned so that almost no light is reflected back to the source, and when kept on resonance they enhance the power in the arms by a factor of about $40$. Signal recycling, on the other hand, aims at enhancing differential mode signals in the interferometer by introducing a set of mirrors between the photodetector and the interferometer arms, forming the signal recycling cavity (SRC). The SRC can be tuned to either resonantly enhance the signal at particular frequencies or so that the cavity is detuned from the peak signal frequency to enhance the signal at sideband frequencies. The latter method is known as resonant sideband extraction, and is the current technique used in Advanced LIGO.
+
+Two identical detectors were built in Hanford (Washington) and Livingston (Louisiana) in order to provide rejection of local instrument and environment noise, and to provide sky localisation of the source as well as a measurement of wave polarisation.
+
+\newpage
+The length and phase changes induced by passing gravitational waves are tiny, and many technical and fundamental noise sources affect the measurement (Figure~\ref{figure:aLIGO-noise}):
+\begin{itemize}
+	\item \textbf{Seismic noise:} Ground vibration is the main source of noise at low frequency (from DC to a few hertz), as the local motion of the ground at the detector site --- originating from both natural sources, such as wind, earthquakes or ocean waves, and human activity --- couples to the test masses and causes a differential signal. To reduce seismic noise in the detection band, each test mass is mounted on a passive quadruple suspension system using silica fibres, which is in turn mounted on an active vibration isolation system. In addition to ground motion, changes over time of the local acceleration due to gravity also induce random displacements of the test masses, the so called Newtonian noise.
+	\item \textbf{Quantum noise:} The quantum fluctuations of light limit the sensitivity of the detectors over much of the detection band, and are the limiting source of noise at high frequency ($>100$~Hz). At low frequencies, radiation pressure noise due to the mechanical interaction of the circulating field in the cavity and the test masses causes random changes in the arm lengths. At higher frequencies, shot noise at the photodetector due to random fluctuations of the phase of light at the detection port couples directly to the signal and limits the sensitivity.
+	\item \textbf{Thermal noise:} The random motion of the atoms forming the test masses and the suspension fibres also causes arbitrary modifications of the arm length. Thermal noise is the limiting source of noise at mid-frequency~\cite{Harry2002, Harry2012}. Low-loss high-quality-factor materials with resonance frequencies much higher or lower than the detection bandwidth are used to reduce this source of noise. This noise scales inversely with the beam radius at the position of the test masses, and therefore using configurations with larger beam sizes helps reduce thermal noise.
+\end{itemize}
+
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/GW/figures/aLIGO-noise-curves.pdf}
+\caption[Advanced LIGO noise curves]{Main sources of noise affecting the sensitivity of laser interferometer gravitational-wave detectors, such as the Advanced LIGO detectors.}
+\label{figure:aLIGO-noise}
+\end{figure}
+
+\subsection{Thermal noise reduction}
+
+Mirror thermal noise is a major source of noise in advanced gravitational-wave detectors over much of the detection band (from a few tens of hertz to a few hundreds). The amplitude of the induced random length changes in the interferometer scales inversely with the radius of the beam at the optic $w$. One straightforward way to reduce thermal noise is to use cavity configurations with an increased beam radius $w$ at the test masses. This means, however, that the cavity will be nearer its region of geometrical instability. A cavity that is stable but that lies parametrically close to the boundary of instability is referred to as a near-unstable cavity (NUC). These devices have found many applications, for example in experiments where a relatively large or small mode volume is required~\cite{Bertet2001, Durak2014}. In this work we discuss their application in advanced gravitational-wave detectors.
+
+Near unstable cavities may be driven into the unstable region via small perturbations, such as any effects that may cause small cavity length changes or mirror surface distortions. For example, thermal transients of the mirror substrates can result in small changes of the radius of curvature of the optic and render the cavity unstable. NUCs are therefore at risk of suffering from a variety of problems, namely high optical loss and Gaussian mode degeneracy~\cite{Siegman1967, Gretarsson2007}. The increased mode degeneracy coupled with a higher sensitivity to mirror surface imperfections and alignment errors means that the light field in a NUC is prone to become scattered into higher order modes. This will reduce the measured signal as light leaving the fundamental Gaussian mode will not reach the detection port.
+
+In order to investigate NUC issues in a feasible scale, we have developed a tabletop experiment featuring a near-hemispherical cavity whose stability can be tuned by adjusting the position of the concave end mirror. In this chapter we present the experiment, detailing both its design and operation, as well as the results obtained as the cavity is parametrically pushed into the near-unstable and unstable regions. This work aims to provide a detailed account of the design challenges and technical hurdles associated with this type of cavity, as well as an insight into how far the cavity parameters can be pushed towards instability whilst maintaining controllability and spatial filtering.
+
+
+\section{Near-unstable cavities}
+
+\subsection{Thermal noise and resonator stability}
+
+As stated in Chapter~\ref{chapter:NPL-1}, the Brownian motion of the atoms in the coated mirrors induces $1/f$ displacement noise in the cavity, and is approximated by
+\begin{equation}
+	S_{\rm{mirror}}\left( f  \right) \equiv S_{\rm{sb}}\left( f  \right) + S_{\rm{ct}}\left( f  \right),
+\end{equation}
+with (Equations~\ref{equation:thermal-noise-substrate} and~\ref{equation:thermal-noise-coating})
+\begin{align}
+S_{\rm{sb}} \left( f  \right) &= \frac{4k_B T}{2 \pi f  }\frac{1 - \sigma_{\rm{FS}}^2}{ \sqrt{\pi}  Y_{\rm{FS}} w} \phi_{\rm{FS}}, \label{equation:thermal-noise-substrate} \nonumber \\
+S_{\rm{ct}} \left( f  \right) &= \frac{4k_B T}{2 \pi f  }\frac{2 \left( 1 + \sigma_{\rm{FS}} \right)\left( 1 - 2\sigma_{\rm{FS}} \right)d_{\rm{ct}} }{\pi Y_{\rm{FS}} w^2} \phi _{\rm{ct}}, \nonumber
+\end{align}
+where $f$ is the frequency of the noise, $k_B$ is Boltzmann's constant, $T$ is the temperature of the mirror, $w$ is the beam radius at the optic, $Y_{\rm{FS}}$ is fused silica's Young's modulus, $\sigma_{\rm{FS}}$ is its Poisson's ratio, $d_{\rm{ct}}$ is the coating's thickness, and $\phi_{\rm{FS}}$ and $\phi_{\rm{ct}}$ are fused silica's and the coating's mechanical loss angles respectively. This is the main source of noise limiting the sensitivity of laser interferometer gravitational-wave detectors at mid-frequency. The substrate contribution scales with $1/w$, and the coating contribution with $1/w^2$. In order to reduce this source of noise, using resonator configurations with a large beam radius $w$ at the mirrors is a straightforward solution. However the size of the beam in the cavity and the resonator's geometrical stability are fundamentally linked. 
+
+On the one hand, the beam radii at the mirrors in a Fabry-Perot resonator are given by (Equation~\ref{equation:beam-spots})
+\begin{equation}
+	w_{1,2}^2 \equiv \frac{\lambda L}{\pi} \sqrt{\frac{g_{2,1}}{g_{1,2}(1-g_1 g_2)}}  \nonumber
+\end{equation}
+where $g_{1,2} \equiv 1-L/\mathcal{R}_{1,2}$ are the $g$-factors of the mirrors, $L$ is the cavity length, and $\mathcal{R}_{1,2}$ are the radii of curvature (ROC) of the mirrors. The sign criterion for the ROC is that it is positive for mirrors concave towards the cavity centre and negative otherwise. On the other hand, the geometrical stability of the cavity is parametrised by the total $g$-factor $g = g_1 g_2$, which can be interpreted as the magnification experienced by an incident collimated beam upon completing a resonator round-trip. If the magnification is such that the beam maintains a finite size over an arbitrarily large number of round-trips, the cavity is said to be stable. If on the other hand the beam size diverges, the cavity is unstable. The condition for stability translates to\index{g factor}
+\begin{equation}
+	0\leq g_1 g_2 \leq1 . \nonumber
+\end{equation}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.85]{Chapters/GW/figures/cavity-stability.pdf}
+\caption[Fabry-Perot resonator stability in the $g_1 - g_2$ parameter space]{Fabry-Perot resonator stability in the $g_1 - g_2$ parameter space, showing the stability region ($0 \leq g_1 g_2 \leq 1$) and other features. Cavities are stable if the size of the circulating beam does not diverge after an arbitrary number of internal reflections. Cavities with configurations near the region of instability suffer from a variety of issues, but in turn offer the advantage of producing a large beam size at the position of the mirrors, which can help reduce the thermal noise floor of gravitational-wave detectors.}
+\label{figure:cavity-stability}
+\end{figure}
+
+Figure~\ref{figure:cavity-stability} shows the stability diagram of the cavity as parametrised by $g_1$ and $g_2$. The arm cavities of current gravitational-wave detectors Advanced LIGO and Advanced VIRGO are configured close to the near-concentric regime, but with $g$-factors well within stability ($g \approx 0.83$ in Advanced LIGO and $g \approx 0.87$ in Advanced VIRGO). Pushing Advanced LIGO or Advanced VIRGO's arm cavities further towards instability (e.g., $g>0.98$) would result in substantially larger beam sizes on the test masses, the high power circulating beams would then sample a larger surface area of the mirror, resulting in reduced displacement noise of the mirror substrates and the mirror coatings, ultimately improving the sensitivity of the detector. 
+
+The tabletop cavity in our experiment is a plane-concave cavity that we push towards the hemispherical limit, so that the beam becomes large on the concave mirror and small on the flat mirror. In many ways it is equivalent to a concentric cavity of twice the length.
+
+Reducing the thermal noise by changing the intensity distribution of the beam can also be achieved by using alternative beam shapes, such as Laguerre-Gauss modes~\cite{Mours2006, Bond2011, Sorazu2013}. Alternative beam shapes present unique difficulties that make them challenging to implement in gravitational-wave detectors. For an overview of alternative beam shapes in interferometry see Chapter 13 ``Beam Shaping'' in~\cite{Harry2012}.
+
+
+\subsection{Degenerate cavity issues}
+
+The major issue of using a cavity configuration very close to geometrical instability is that higher order modes can become co-resonant with the fundamental mode. The phase shift accumulated by higher order modes after a resonator round-trip is determined by the round-trip Gouy phase shift as (Equation~\ref{equation:phi_nm})
+\begin{equation}
+\Delta \phi_{nm} = (n+m) \zeta, \nonumber
+\end{equation}
+where $n+m$ is the order of the mode. Thus, the offset in resonance frequency of the $nm$-th order mode with respect to the fundamental mode is given by (Equation~\ref{equation:nu_nm})
+\begin{equation}
+\Delta \nu_{nm}= \frac{\Delta \phi_{nm}}{2\pi} \FSR  = (n+m) \frac{\zeta}{2\pi} \FSR. \nonumber
+\end{equation}
+where $\FSR = c/(2L)$ is the free spectral range, as seen on Chapter~\ref{chapter:NPL-1}, and for a Fabry-Perot cavity the round-trip Gouy phase shift is given by (Equation~\ref{equation:RT-Gouy-phase-FP})
+\begin{equation}
+	\zeta = 2 \arccos \left(\pm\sqrt{g_1 g_2}\right), \nonumber
+\end{equation}
+and the sign $\pm$ is determined by the sign of $g_1$. For a near-concentric cavity the round-trip Gouy phase of the $nm$-th order spatial mode is close to $(n+m) 2\pi$, and in consequence its offset in resonance frequency is close to $(n+m) \FSR$ (i.e., all higher order modes are co-resonant with the fundamental mode). A near-hemispherical cavity has half the round-trip Gouy phase of a near-concentric, and hence the $nm$-th order mode is offset by $\textstyle{1 \over 2}(n+m) \FSR$ (i.e., even higher order modes are co-resonant).
+
+In order to quantify the separation in resonance frequency of higher order modes relative to the fundamental mode and in terms of the cavity bandwidth, it is useful to introduce the \textit{separation factor} as
+\begin{equation}
+\delta_{nm} \equiv \frac{\abs{\frac{\Delta \nu_{nm}}{\FSR}-\text{round}\left(\frac{\Delta \nu_{nm}}{\FSR}\right)}\FSR}{ \FWHM},
+\label{equation:separation-factor}
+\end{equation}
+where $\FWHM = \FSR/\finesse$ is the cavity bandwidth and $\finesse$ is the finesse. Substituting we find the more readable expression
+\begin{empheq}[box=\fbox]{equation}
+	\delta_{nm} = \finesse ~\abs{ (n+m) \frac{\zeta}{2\pi} -\text{round}\left( [n+m]\frac{\zeta}{2\pi} \right) }.
+\end{empheq}
+
+In practice, the separation factor of the first few higher order modes should be much greater than $1$ in order to avoid degeneracy. Figure~\ref{figure:separation-factors} shows the separation factor of the first order mode as a function of cavity stability in Advanced LIGO~\cite{Collaboration2015}, Advanced Virgo~\cite{VIRGO2012, AdvancedVirgo15}, the AEI 10~m prototype~\cite{Gossler2010, Graf2012}, and the Einstein Telescope~\cite{ET2011}. The separation factor can be useful to determine the value of cavity parameters in order to avoid higher order mode degeneracy.
+
+\begin{table}
+	\centering
+	\begin{tabular}{ ccccccc }
+	\toprule
+	Detector & $L$~(m) & $\mathcal{R}_1$~(m) & $\mathcal{R}_2$~(m) & $\finesse$ & $g$ & $\delta_{01}$ \\
+	\midrule
+	Advanced LIGO & 3994.5 & 1934 & 2245 & 446 & 0.830 & 60.3 \\
+	Advanced VIRGO & 3000 & 1420 & 1683 & 443 & 0.871 & 51.8 \\
+	ET-HF & 10000 & 5690 & 5690 & 880 & 0.574 & 199.2 \\
+	ET-LF & 10000 & 5580 & 5580 & 880 & 0.627 & 184.0 \\
+	\multirow{2}{*}{AEI 10~m prototype} & 10.8 & \multirow{2}{*}{5.7} & \multirow{2}{*}{5.7} & \multirow{2}{*}{675} & 0.800 & 99.6 \\
+	& 11.3952 & & & & 0.998 & 9.6 \\
+	\bottomrule
+	\end{tabular}
+	\caption{Parameters pertaining to the stability of current and future gravitational-wave detectors. The Advanced LIGO and Advanced VIRGO detectors are dual-recycled Michelson interferometers with Fabry-Perot arm cavities, as depicted in Figure~\ref{figure:LIGO}. The Albert Einstein Institute's 10~m prototype experiment also consists of a Michelson interferometer with Fabry-Perot arm cavities, and is designed so that it can be commissioned with high stability ($L=10.8$~m, $g=0.8$ configuration) and later pushed towards the concentric limit ($L=11.3952$~m, $g=0.998$ configuration). The Einstein Telescope (ET) is a future detector currently in design phase, employing giant 10~km Fabry-Perot arm cavities in 3 nested detectors, each in turn composed of 2 dual-recycled Michelson interferometers, one devoted to low-frequency signals (ET-LF) and one to high-frequency signals (ET-HF).}
+	\label{table:separation-factors}
+\end{table}
+
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/GW/figures/separation-factors.pdf}
+\caption[Separation factors in different experiments]{The separation factor indicates the offset in resonance frequency of a higher order mode to the closest fundamental mode resonance, in multiples of the cavity bandwidth. The separation factor of the first order mode $\delta_{01}$ is depicted as a function of the cavity $g$-factor in different gravitational-wave detectors. The dots represent the current or planned configuration. They all use separation factors between 60 and 200, except the AEI 10~m prototype with $\delta_{01} \approx 10$ when pushed to its maximum design $g$-factor of $0.998$. For comparison we have included our tabletop cavity as the equivalent near-concentric cavity of twice the length, which would have a separation factor similar to the prototype at $g = 0.9998$.}
+\label{figure:separation-factors}
+\end{figure}
+
+
+
+\section{Tabletop NUC optical design}
+\subsection{Plane-concave cavity with tuneable stability}
+
+The following optical setup is implemented to investigate the behaviour of an optical cavity as it is parametrically pushed towards geometrical instability. We showed that near instability the cavity's resonance conditions become very sensitive to mirror surface imperfections, leading to changes in the resonant and spatial structure of the beam. We started by setting up a cavity with a flat input mirror and a concave end mirror with a radius of curvature $\mathcal{R}_2 \approx 1$~m. We chose this plane-concave mirror combination over a symmetric configuration for the ease of mode matching and length stabilisation. The beam waist will therefore be located at the flat mirror, and the beam size will grow towards the curved mirror. For these mirror parameters, the cavity will be exactly hemispherical when the cavity length matches the radius of curvature of the concave mirror. In the near-unstable regime, with $L \rightarrow 1$~m, we have $g \rightarrow 0$ with $g_{1}=1$ and $g_{2} \rightarrow 0$.
+
+Since the total $g$-factor of our cavity approaches zero in the near unstable region, the round-trip Gouy phase shift $\zeta = 2 \arccos( \pm \sqrt{g})$ approaches $\pi$. This means that in our experiment even order modes will become co-resonant with the fundamental mode, and odd order modes will become anti-resonant (meaning that their resonant frequency will approach half the free spectral range). This is the fundamental difference with respect to the near-concentric cavity, where the round-trip Gouy phase shift is nearly $2 \pi$ and both even and odd order modes become co-resonant. Setting this difference aside, our 1~m near-hemispherical cavity is equivalent to a 2~m near-concentric cavity (i.e., they have the same eigenmodes).
+
+In our experiment, cavity stability is tuneable by adjusting the position of the curved mirror, which is mounted on a translation stage, hence modifying the total resonator length. We chose a finesse of approximately 2000, which will provide a large separation factor even at $g$-factors very close to $0$. At $g=0.0001$ the separation factor of the first order mode will be similar to that of the AEI 10~m prototype at its maximum target $g$-factor of $0.998$. See Table~\ref{table:NUC-parameters} for a list of some of the design parameters of the tabletop cavity at several targeted stabilities. The cavity is first set up to lie well within the stable region, with a $g$-factor similar to that of the arm cavities in Advanced LIGO and Advanced Virgo. Once the cavity is aligned and locked, its length is incrementally adjusted to change the overall stability.
+
+
+\subsection{Precision characterisation of cavity stability}
+\label{section:cavity-stability-method}
+
+Measuring the cavity's free spectral range provides a very accurate measurement of the total resonator length. However, we do not have an accurate measurement of the radius of curvature of the end mirror, just the manufacturer's specification and tolerances. When characterising the cavity's stability, we cannot trust this specification. In order to carry out a precise measurement of the $g$-factor, we used the measured resonant frequencies of higher order modes, which can be related to the $g$-factor via the round-trip Gouy phase shift. In our case, we used the second order mode \HG{02}, which is second in amplitude after the fundamental mode. The phase shift acquired by \HG{02} in a resonator round-trip is given by
+\begin{equation}
+	\Delta \phi_{02} = 2\,\zeta,
+\end{equation}
+where we have substituted $n+m=2$ in Equation~\ref{equation:phi_nm}. In a plane-concave cavity, with $g_1 = 1$, the round-trip Gouy phase is given by
+\begin{equation}
+	\zeta = 2 \arccos(\pm \sqrt{g_1 g_2}) = 2 \arccos\left(\sqrt{g_2} \right),
+\end{equation}
+or, alternatively,
+\begin{equation}
+	\zeta = 2 \arctan \left( \frac{L}{z_R}\right),
+\end{equation}
+where $z_{R}$ is the Rayleigh range, and for a plane-concave cavity it is given by
+\begin{equation}
+	z_{R} = L \sqrt{\frac{g_2}{1-g_2}}.
+\end{equation}
+Therefore, the offset in resonant frequency of the second order mode with respect to the fundamental mode is given by
+\begin{equation}
+\Delta \nu_{02} = 2\,\FSR \frac{\arctan \left( \frac{L}{z_{R}} \right)}{\pi},
+\label{equ:MSF2}
+\end{equation}
+which is something we can measure with as much precision as the free spectral range. From this equation we can derive equations for both $g_2$ and $L$ in terms of this observable:
+\begin{empheq}[box=\fbox]{equation}
+g_2 = \frac{1}{2} \left[ 1+\cos \left( \frac{\Delta \nu_{02}}{\FSR} \pi \right) \right]
+\label{equation:g-from-HG02}
+\end{empheq}
+and
+\begin{empheq}[box=\fbox]{equation}
+L = \mathcal{R}_{2} \left( 1- g_2 \right) = \frac{\mathcal{R}_{2}}{2} \left[ 1-\cos \left( \frac{\Delta \nu_{02}}{\FSR} \pi \right) \right].
+\label{equation:L-from-HG02}
+\end{empheq}
+Equation~\ref{equation:g-from-HG02} can be used to characterise cavity stability given a mirror configuration. Equation~\ref{equation:L-from-HG02} can be used following a number of measurements at different cavity lengths to obtain an accurate measurement of the radius of curvature of the concave mirror $\mathcal{R}_2$. Thus, the resonance frequency of \HG{02}, together with the cavity's free spectral range, becomes an accurate probe of the overall geometrical stability of the cavity. As we will see in the next section, it turns out that as we approach instability, the degeneracy between the second order mode resonances is
+broken, and they appear at different frequencies. This indicates that the phase shift acquired by these higher order modes is dependent on the orientation of their spatial profile.
+
+\subsection{Alignment and frequency stabilisation systems}
+
+The optical setup (\added[remark={Fixed issue with this figure.}]{Figure}~\ref{figure:NUC-setup}) consists of two commercial Nd:YAG lasers from Innolight: the ``control laser'' (Mephisto 300 NE), and the ``probe laser'' (Mephisto 1200 NE), both coupled to the NUC with orthogonal polarisations via the flat input mirror. Both lasers are 1064~nm tuneable over 30~GHz with a narrow linewidth of 1~kHz over 100~ms. Before combination at the central beam splitter, each beam goes through its own set of polarising optics and mode matching telescopes (not shown) and an electro-optic modulator (Newport Corp.\ Model 4004) to generate rf sidebands for control. The control laser is locked to the cavity via a Pound-Drever-Hall (PDH) loop~\cite{Drever1983}\index{Pound-Drever-Hall method} using 15~MHz sidebands. The probe laser, in turn, is locked to the control laser via an offset phase locking loop. The offset frequency between the probe laser and the control laser can then be tuned to scan the cavity.
+
+After combination at the central beam splitter, both lasers have the same parameters but orthogonal polarisation. Both beams then pass through the same group of lenses to be identically mode matched to the cavity. The alignment of this lens group is critical, as any offset of the beams from the centre of the lenses would cause an error on the transverse position of the beam on the input mirror, dependent on the longitudinal positions of the lenses. When mode matching, we find that it is best to first carry out an initial approximation using the position and size of the beam waist, and then use the cavity itself for fine adjustment. A mode mismatch couples to the second order mode, so mode matching can be optimised by minimising the amplitude of \HG{02} as the cavity is being scanned. Unfortunately, the amplitude of \HG{02} depends non-linearly on the position of the lenses, so this fine adjustment is not always easy to perform. This method, however, is more precise than just using the beam parameters, as it is often difficult to measure accurately the size and position of the resulting beam waist. 
+
+In order to measure the offset in resonance frequency of higher order modes with respect to the fundamental mode with accuracy and precision, it is imperative that the control laser remains locked to the cavity, and both lasers remain well aligned. To facilitate alignment, an alignment sensing system based on quadrant photodiodes (QPD) is implemented, using the technique proposed in~\cite{Anderson1984, Morrison1994}. The probe laser is modulated at 1~MHz for this purpose. For small misalignments, translation of the cavity axis or the input beam axis couples linearly to the first order mode. Tilt also couples to the first order mode, but with a phase shift of 90 degrees. The beam reflected by the cavity is sensed at the QPD's, which we set with a relative Gouy phase shift of 90 degrees. The QPD's make a differential measurement of the beam profile and produce a signal that, once demodulated, and for small misalignments, is proportional to the amplitude of the translation or tilt error. The signals could then be fed back to the system to provide automatic alignment. However, we choose to align the system manually, with the aid of these signals, which we find is already an easy and powerful alignment method.
+
+Besides precise alignment of both lasers, the other fundamental requirement for precision measurement of the resonant structure of the cavity, is that the control laser's frequency remains well stabilised to the length of the cavity. For this purpose the control laser is modulated at 15~MHz. The beam reflected by the cavity is detected at a photodiode (PD$_{\rm{R}}$) and demodulated with a 7~dBm mixer circuit (ZAD-1-1+ from MiniCircuits) to produce the PDH error signal which is then fed to a digital servo system produced in house. The servo's control signal passes through a high-voltage amplifier and then is fed to the laser's piezo drive. The servo also automates the initial frequency scan and lock acquisition.
+
+\begin{figure}[b!]
+\centering
+\makebox[\textwidth]{\includegraphics[scale=0.85]{Chapters/GW/figures/NUC-setup.pdf}}
+  \caption[Tabletop near-unstable cavity setup]{Schematic of the near-unstable cavity setup. The blue and red lines represent the beams from the 1064~nm control and probe lasers respectively. They pass through phase modulators (EOM) that generate the sidebands used for control purposes. The beams are combined at the central beam splitter (BS) and then coupled into the cavity through two mode matching lenses. The beams have orthogonal polarisations upon combination to ensure that they do not interfere. The control laser is locked to the cavity via a Pound-Drever-Hall loop (PDH). A fraction of the PDH signal is fed back to the probe laser to reduce common mode frequency noise. The probe laser is then locked to the control laser with a tuneable frequency offset via an offset phase locking loop. The frequency offset is controlled using the source of a network analyser. The probe laser is then used to study the cavity. A camera (CCD) and a photodetector (PD$_{\rm{T}}$) are placed at the cavity's transmission port to observe the output. The subscripts R and T signal the cavity's reflection and transmission ports respectively. An alignment system based on wavefront sensing is used to help maintain accurate alignment of the cavity.}
+\label{figure:NUC-setup}
+\end{figure}
+
+The final component of the experiment is the probe laser, which we use to scan the cavity. In order to do this, this laser is phase-locked to the control laser after the latter is locked to the cavity. This is done in two steps: First, a fraction of the PDH signal from the control laser is fed to the piezo drive of the probe laser to greatly reduce common mode frequency noise. Subsequently, we engage an offset phase locking loop between the two lasers: Both lasers are made to interfere at a photodetector to produce an rf beat signal of frequency equal to their frequency difference. This beat signal is then combined with a local oscillator signal at a mixer to produce an error signal proportional to the difference between the frequency offset and the reference signal. This signal is then used to actuate on the probe laser and maintain the offset frequency at a target value. By adjusting the frequency of the local oscillator, which can be tuned over several free spectral ranges of the cavity, \added[remark={Added remark.}]{we can scan the cavity while maintaining its length stability relative to both lasers.}
+
+\begin{table} 
+\centering
+\begin{tabular}{ccccc}
+\toprule
+ & \multicolumn{4}{c}{Cavity length (m)} \\
+ & 0.956 & 0.993 & 0.999 & 0.9999 \\
+\midrule
+Beam waist ($\mu$m) & 263.56 & 168.04 & 103.46 & 58.19 \\
+Beam spot at EM (mm) & 1.26 & 2.01 & 3.27 & 5.82 \\
+Rayleigh range (mm) & 205.10 & 83.37 & 31.61 & 10.00 \\
+Divergent angle (mrad) & 1.29 & 2.02 & 3.27 & 5.82 \\
+FSR (MHz) & 156.80 & 150.95 & 150.05 & 149.91 \\
+%FWHM [kHz] & 74.92 & 72.13 & 71.70 & 71.63 \\
+%Pole frequency [kHz] & 37.46 & 36.06 & 35.85 & 35.82 \\
+%$f_{1}~(\times \text{FSR})$ & 0.567 & 0.527 & 0.510 & 0.503 \\
+$g$ & 0.044 & 0.007 & 0.001 & 0.0001 \\
+$g^{*}$ & 0.832 & 0.972 & 0.996 & 0.9996 \\
+\HG{01}$-$\HG{00} offset ($\times \FSR$) & 0.433 & 0.474 & 0.490 & 0.497 \\
+\HG{02}$-$\HG{00} offset ($\times \FSR$) & 0.135 & 0.053 & 0.020 & 0.006 \\
+$\delta_{02}$ & 281.3 & 112.0 & 42.2 & 13.3 \\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the tabletop cavity at four different values of the cavity length. The cavity $g$-factor is calculated assuming an ROC of 1~m of the curved mirror, as specified by the manufacturer. The value $g^{*}$ corresponds to the $g$-factor of the near-concentric cavity that has the same eigenmodes but twice the length.}
+\label{table:NUC-parameters}
+\end{table}
+
+
+
+
+\section{Pushing the cavity over the edge}
+
+\subsection{Influence of mirror imperfections}
+
+We scan the cavity as we push it to the edge of geometrical stability. With the help of a polarising beam splitter and a CCD sensor, we observe the transmitted probe laser beam, which displays the resonance structure of the cavity (i.e., its Hermite-Gauss eigenmodes \HG{nm}). We set the cavity initially in a stable configuration, and it becomes immediately apparent that the second order modes, as well as the fourth order modes, resonate at different frequencies. Usually we would expect that resonances of the same order appear degenerate in frequency, since ideally they should experience the same Gouy phase shift in a resonator round-trip. However, we observe a structure like the one depicted in Figure~\ref{figure:cavity-scan}. This observation is consistent with the effect that an imperfect mirror surface can have on the cavity's eigenmodes. If the deformation is such that the modes experience a slightly different effective radius of curvature (or, equivalently, a slightly different cavity length) depending on the orientation of their spatial profile relative to the mirror surface, then they would acquire different Gouy phase shifts and resonate at slightly different frequencies.
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/cavity-scan.pdf}
+\caption[Cavity scan measurement showing \HG{00}, \HG{02}, \HG{20}, \HG{04}, \HG{22}, and \HG{40}.]{A cavity scan measurement showing the resonant frequencies of the fundamental mode, and the second and fourth order spatial modes. The resonances of modes of the same order but orthogonal spatial profile appear separate due to the imperfect surface of the spherical mirror. The separation can be reduced by increasing the stress of the screw holding the spherical mirror, thus compensating the surface deformation.}
+\label{figure:cavity-scan}
+\end{center}
+\end{figure}
+
+Notice that the eigenmode shapes captured by the CCD (Figure~\ref{figure:cavity-scan}) appear with their symmetry axis oriented at 45 degrees with the vertical. We found that the offset between eigenmodes of the same order could be compensated by tightening the screw holding the curved mirror, which was also at 45 degrees with the vertical. That is, the resonance peaks that appeared separate due to the imperfect mirror surface could be made to overlap by applying structural stress to the mirror in a way that compensated for its default deformation. This compensation affected the shapes of the second and fourth order modes, making them resemble circularly symmetric Laguerre-Gauss modes. The sensitivity of the cavity's modal structure to mirror surface imperfections is usually negligible for cavities lying well within geometrical stability, but becomes significant in NUC's. Before continuing with our measurements, we rotate the end mirror by about 45 degrees to attempt to align the eigenmodes' symmetry axes with the transverse axes.
+
+
+\subsection{Characterising cavity stability}
+
+To characterise the stability of the cavity, we carry out precision measurements of $\Delta \nu_{02}$ and $\FSR$, as explained in Section~\ref{section:cavity-stability-method}, with the exception that we will measure $\Delta \nu_{20}$ as well, which is slightly different from $\Delta \nu_{02}$. We do so as we adjust the position of the end mirror, which is mounted on a Newport Corporation M-460A translation stage with a differential micrometer (DM-13), enabling position control of the mirror with a resolution of 0.5~$\mu$m.
+
+We set the position of the end mirror manually to roughly 999~mm from the input mirror. From this starting position, we adjust the translation stage 18 times to increase and decrease the cavity length (i.e., pushing the cavity towards and away from geometrical instability). Each time the cavity length changes we carry out the following procedure: (1) rough mode matching using the beam waist size and position, (2) \added[remark={Added better clarification (see footnote).}]{fine mode matching using the second order mode content of the reflected beam}\footnote{{Fine mode matching is not always possible. At large part of the cavity length range explored, the amplitudes of \HG{02} and \HG{20} could not be simultaneously reduced. However, since we are not interested in the amplitudes of the modes but only on their resonance frequencies, mode matching does not affect the measurement, and the mode matching lenses are left at the optimum position for the initial cavity length.}}, (3) fine alignment using the QPD's, and (4) PDH lock of the control laser. The cavity is then scanned using the offset phase locked probe laser with a swept sinusoidal signal as the tuneable oscillator. Lastly, the transmitted light of the probe laser is captured at the CCD and at the photodetector PD$_{\rm{T}}$, revealing the resonance structure of the cavity. Each scan consists of 800 points in a 2.5~MHz range, resulting in 3.125~kHz resolution. The cavity length is adjusted from its initial position, $L_0$, from $L_1 = L_0-$1200.0~$\mu$m to $L_{18}= L_0+$1400.0~$\mu$m.
+
+The amplitude of the first order mode can be minimised to a large extent at cavity lengths $L_1$ to $L_7$ during mode matching and alignment, but after $L_7$ we find that there is always some residual amplitude in \HG{01} that we cannot get rid of, and it increases with cavity length from $L_7$ to $L_{18}$. This is thought to be due to the large beam ($\sim$5-10~mm radius) suffering clipping loss at the end mirror, which is a 1 inch diameter optic. As a result, the reflected beam is no longer axially symmetric, and when sensed at the QPD's the difference signal between the two halves of the beam can no longer be zero. Precise alignment is still possible by trying to reduce the amplitude of \HG{01} as much as possible.
+
+\afterpage{%
+    \clearpage% flush all other floats
+    \ifodd\value{page}
+	% \else% uncomment this else to get odd/even instead of even/odd
+        \expandafter\afterpage% put it on the next page if this one is odd
+    \fi
+    {%
+    \begin{figure}[p]
+		\centering
+		\includegraphics[scale=0.85]{Chapters/GW/figures/CCD-modes.pdf}
+		\caption[CCD images of the resonant modes as a function of cavity stability]{Continued on the following page.}
+		\label{figure:CCD-modes}
+		\end{figure}
+		\begin{figure}[ht!]
+		\contcaption{Spatial profile of the transmitted beam as a function of cavity length. The horizontal position of the image indicates the measured resonance frequency. The two second order spatial modes \HG{02} and \HG{20} resonate at different frequency due to a slightly astigmatic end mirror. Both the resonance structure of the cavity and the spatial profile of the beam suffer significant distortion in the near-unstable region, starting at $L_7$ and culminating at $L_{15}$ where the cavity is approximately hemispherical. The PDH error signal is still reasonably clear and the control laser can still be locked until the cavity is pushed $500~\mu$m beyond $L_{15}$.}
+    \end{figure}
+    \begin{figure}
+		\begin{center}
+		\includegraphics[scale=0.85]{Chapters/GW/figures/NUC-fits.pdf}
+		\caption[Fits of the simple astigmatic mirror model.]{Fits of the measured resonance frequencies of the two second order mode resonances \HG{02} and \HG{20} to a simple model accounting for a slightly astigmatic end mirror. The fits yield two values for the radius of curvature of the end mirror, differing by about $145~\mu$m, as probed by the two orthogonal modes. From the fits we derive an average cavity $g$-factor, which predicts that the cavity is hemispherical at approximately $L_{15}$. Also shown is a fit of the fundamental mode resonance \HG{00} which is used to calibrate the translation stage and provide a measurement of the cavity's free spectral range. The second order mode resonance frequencies start deviating from the model in the near-unstable region ($g<0.001$).}
+		\label{figure:NUC-data-fits}
+		\end{center}
+    \end{figure}
+    \clearpage
+    }%
+}
+
+\subsection{Results and simple astigmatic model}
+
+The resonance of the fundamental mode \HG{00} is used to measure $\FSR$ and calibrate the translation stage. A linear fit of all 18 data points ($L_1$ to $L_{18}$) yields the true value of the starting cavity length $L_0 = 1000166.8 \pm 7.7~\mu$m, which is just over 1~mm away from the result of the measurement made using a ruler. Subsequently, the offset frequency between \HG{00} and \HG{02,20} is used to measure $\Delta \nu_{02,20}$. This offset is reduced as the cavity length increases, as is expected due to the cavity's Gouy phase shift approaching $\pi$. However, after a certain point, the modes start to deviate significantly from this expected behaviour, with the offset frequencies increasing with cavity length. The images of the spatial profiles of the modes also show substantial deviation from the expected shapes (Figure~\ref{figure:CCD-modes}).
+
+We perform fits of the measured cavity length to the measured second order mode resonance frequencies, according to a simple astigmatic mirror model based on Equation~\ref{equation:L-from-HG02}:
+\begin{empheq}[box=\fbox]{align}
+\begin{split}
+	L_0 + \Delta L &= \frac{\mathcal{R}_{2+}}{2}\left[1- \cos\left( \frac{\Delta \nu_{20}}{\FSR}\pi\right) \right], \\
+	L_0 + \Delta L &= \frac{\mathcal{R}_{2-}}{2}\left[1- \cos\left( \frac{\Delta \nu_{02}}{\FSR}\pi\right) \right]
+\end{split}
+\label{equation:astigmatic-model}
+\end{empheq}
+where $\Delta L$ is the translation stage reading with respect to the initial position $L_0$. The model assumes that the extra relative Gouy phase shift between eigenmodes \HG{02} and \HG{20} is due to an astigmatic end mirror that provides slightly different surface curvature on its transverse axes. When the light in the cavity interacts with this imperfect mirror, each eigenmode probes a different section of the mirror surface, and hence experiences a slightly different curvature and phase shift. The model's assumptions are not unreasonable, as most of the Gouy phase shift in the cavity is due to the reflection at this mirror (the flat mirror's contribution is negligible). By fitting this model to the data, we obtain the results presented in Figure~\ref{figure:NUC-data-fits} and Table~\ref{table:NUC-fit-results}. With the obtained values of $\mathcal{R}_{2+}$ and $\mathcal{R}_{2-}$, we can characterise the overall stability of the cavity by defining a $g$-factor with the average mirror curvature,
+\begin{equation}
+	\bar g \equiv 1-\frac{2L}{\mathcal{R}_{2+}+\mathcal{R}_{2-}}.
+\end{equation}
+
+\begin{table}[b!]
+	\centering
+	\begin{tabular}{ ccc }
+	\toprule
+	Parameter & Value ($\mu$m) & Error ($\mu$m) \\
+	\midrule
+	$L_0$ & 1~000~166.8 & 7.7 \\
+	$\mathcal{R}_{2+}$ & 1~001~284.9 & 4.6 \\
+	$\mathcal{R}_{2-}$ & 1~001~140.0 & 15.7 \\
+	\bottomrule
+	\end{tabular}
+	\caption{Results of fitting the simple astigmatic model (Equation~\ref{equation:astigmatic-model}) to the data. $L_0$ is obtained from a fit using all 18 data points. $\mathcal{R}_{2+}$ and $\mathcal{R}_{2-}$ are obtained from fits using the first 12 and 9 data points respectively, before the eigenmodes's behaviour starts to deviate.}
+	\label{table:NUC-fit-results}
+\end{table}
+
+We find good agreement between the measurements and the mode for cavity lengths up to a certain threshold, after which the measurements start deviating significantly from prediction. The two second order mode resonances \HG{20} and \HG{02} start deviating by more than 1\% at $L_7$ and $L_{10}$ respectively, at which point their spatial profiles also begin showing distortions. From $L_7$ to $L_{13}$ the spatial profile of \HG{02} can be seen to gradually rotate clockwise. At $L_{13}$ the second order mode resonance should have overlapped completely with the fundamental mode, as the cavity would be almost exactly hemispherical at this point. The resonance of \HG{20} follows the model for a few additional length increments, and starts deviating at $L_{10}$, at which point its spatial profile suffers clockwise rotation as well.
+
+At some point we appear to be tracking resonances which no longer seem to belong to pure Hermite-Gauss modes. The fundamental mode also suffers significant distortions after $L_{13}$, going from the Gaussian shape to a two-spot shape. We believe this is due to the cavity becoming essentially an amplifier for beam distortions due to it resonantly enhancing even higher order modes just as much as the fundamental mode. From the average $g$-factor we can tell that the cavity is approximately hemispherical at $L_{15}$, which is consistent with our observation of high optical loss. In the $700~\mu$m region from $L_7$ to $L_{15}$ the spatial profiles of the eigenmodes undergo a series of changes, with small deviations in both spatial structure and resonance frequency. Beyond about $L_{12}$ the modes no longer resemble pure Gaussian modes. This is coincident with high optical loss. We found, however, that in this near-unstable region, a reasonably clear PDH error signal could still be obtained, and the control laser could still be stabilised to the cavity without noticeable issues. The PDH error signal finally starts to degenerate after the cavity is pushed 500~$\mu$m further beyond $L_{15}$.\index{Pound-Drever-Hall method}
+
+\section{Summary and future work}
+
+We have constructed an optical cavity which we can use to probe an as-yet untested extreme near-unstable region, and demonstrated experimentally that the cavity eigenmode behaviour in such a cavity departs significantly from the model based on ideal mirrors and input beams. This involves a 1\,m cavity which is pushed to the edge of stability by incrementally increasing its length. We have measured a series of frequencies and shapes of resonant transverse modes, including the fundamental mode, and the separated \HG{02} and \HG{20} modes. The measured resonant frequencies are compared with our fitting results, and the stability of the cavity is quantified.
+
+Immediately upon setting up the experiment, scanning the cavity for the first time, and capturing the transmitted beam at the CCD sensor, we observed that the second order modes \HG{02} and \HG{20} resonated at different frequencies, indicating that these modes acquire different phases in a resonator round-trip. We believe this is attributed to the interaction of the circulating beam with an imperfect end mirror, which is effectively astigmatic, and hence the two orthogonal modes ``see'' a different radius of curvature. By fitting the measurements of the resonance frequencies of these modes and the fundamental mode to a simple model accounting for the different radii of curvature depending on the mode which is probing it, we have derived an ROC difference of $\approx 145~\mu$m, indicating that the mirror is slightly more curved in the vertical direction. As a result, \HG{02} becomes co-resonant with the fundamental mode prior to \HG{20} as we increase the cavity length and the cavity becomes hemispherical.
+
+We found that the two modes started deviating from the model at slightly different values of the cavity length, but overall the breakdown point occurred at a $g$-factor of $\bar g \approx 3\cdot 10^{-4}$, corresponding to a second order mode separation factor $\delta_{02} \approx 22$. This is a relatively large separation factor: it means that the second order mode resonance is 22 linewidths away from the closest fundamental mode resonance. Therefore we believe that the root cause of the issues observed as the cavity becomes unstable is not the overlapping of modes, but rather the result of the interaction of the beam with the distorted mirror surface. This is, in our opinion, the key factor that will ultimately limit the feasibility of this type of cavity in future gravitational-wave detectors. Thermal control of the mirror could provide some compensation for these effects, e.g., to correct an overall error of the ROC. However, it is the small imperfections, such as a slight astigmatism, that ultimately become more important. Near-unstable cavities are very sensitive to such small imperfections.
+
+It is found that for $g$-factors down to about $3 \cdot 10^{-4}$, the cavity eigenmodes' behaviour is close to that predicted by an idealised model of a perfectly aligned cavity, with resonance spacing between the higher order modes and the fundamental mode decreasing as predicted. For smaller $g$-factors, new behaviour is observed. The resonance gap between the fundamental mode and the closest higher order modes begins to grow again, while the profile of these modes deviates from Gaussian modes such as Hermite-Gauss or Laguerre-Gauss modes. This latter effect can be understood as being due to the eigenmodes becoming much more sensitive to mirror surface distortions, which strongly breaks the cylindrical symmetry normally exhibited by the cavity. Additional modelling and simulation is required to fully understand these observations, and to determine the requirements in mirror flatness and in the angular control systems for a given $g$-factor to be feasible in a gravitational-wave detector cavity. 
+
+The work carried out in this paper motivates further experimental activity, for instance using mirrors with known significant figure errors or with thermally or otherwise deformable mirrors. It also motivates simulation work, which could eventually be used to help design and understand NUCs for gravitational-wave detector cavities. The \textsc{Finesse} code~\cite{FINESSE}, which is used to model cavities and related optical systems in the frequency domain, represents an ideal tool with which to carry out this program of investigation, and this work is underway within the group.

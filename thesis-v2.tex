@@ -1,0 +1,280 @@
+%%%%%%%%%%%%%%%%%%%%%%%%% PREAMBULE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,b5paper]{book}
+%\documentclass[11pt,a4paper]{book}
+
+	%%% PACKAGES %%%
+	
+\input{packages.tex}
+
+	%%% MACROS %%%
+
+\input{macros.tex}
+
+	%%% MISE EN PAGE %%%
+
+\geometry{b5paper,top=2.5cm,headheight=1.7cm,headsep=1cm,bottom=2.5cm,inner=2.5cm,outer=2.5cm}
+%\geometry{a4paper,top=3.3cm,headheight=1.7cm,headsep=1.85cm,bottom=3.3cm,inner=4cm,outer=4cm}
+
+% This forces the page potentially introduced with \cleardoublepage to be white
+\makeatletter
+\renewcommand{\cleardoublepage}{%
+  \clearpage\thispagestyle{empty}%
+  \if@twoside
+    \ifodd\c@page
+      %
+    \else
+      \hbox{}\newpage
+      \if@twocolumn
+         \hbox{}\newpage
+      \fi
+    \fi
+  \fi}
+\makeatother
+
+\makeatletter
+\newcommand*{\cleartoleftpage}{%
+  \clearpage
+    \if@twoside
+    \ifodd\c@page
+      \hbox{}\newpage
+      \if@twocolumn
+        \hbox{}\newpage
+      \fi
+    \fi
+  \fi
+}
+\makeatother
+
+
+% New style for chapters and parts, using package titlesec
+
+\newlength{\chapterrulelength}
+\newlength{\chapterlabellength}
+\newcommand{\mychapterlabel}{\colorbox{black}{\color{white}\huge\textsc{\chaptertitlename}~\thechapter}}
+
+\titleformat{\chapter}
+[display]%shape
+  {}%format
+  {\settowidth{\chapterlabellength}{\mychapterlabel}
+  \setlength{\chapterrulelength}{\textwidth}
+  \addtolength{\chapterrulelength}{-\chapterlabellength}
+  \rule[-3pt]{\chapterrulelength}{2pt}\mychapterlabel}%label
+  {8pt}%sep
+  {\sffamily\bfseries\Huge}%before code
+  %[]after code
+  
+  \titleformat{\part}
+[frame]%shape
+  {\normalfont}%format
+  {\Huge\filcenter\colorbox{black}{\color{white}\enspace\textsc{Part}~\thepart\enspace}}%label
+  {36pt}%sep
+  {\Huge\sc\filcenter}%before code
+  %[]after code
+
+	%%% AUTEUR, DATE, ETC. %%%
+	
+\title{Optical Cavities for Optical Atomic Clocks, Atom Interferometry and Gravitational-wave Detection}
+\author{Miguel Dovale Álvarez}
+\date{September 2018}
+\hypersetup{
+  pdftitle={Optical Cavities for Optical Atomic Clocks, Atom Interferometry and Gravitational-wave Detection},
+  pdfauthor={Miguel Dovale Álvarez}
+}
+\makeindex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%% DOCUMENT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\dominitoc
+\frontmatter %for having latin page numbers at the beginning
+
+% Coverpage
+
+\input{coverpage.tex}
+\cleardoublepage
+
+% Pagestyle
+
+\newlength{\pageboxlength}
+\settowidth{\pageboxlength}{000}
+\newlength{\cornerdrag}
+\setlength{\cornerdrag}{0.5cm}
+\addtolength{\cornerdrag}{\pageboxlength}
+
+\fancypagestyle{plain}{%
+\fancyhf{}
+\fancyhead[LE]{\hspace*{-\cornerdrag}\makebox[\pageboxlength][r]{\sf\thepage}}
+\fancyhead[RO]{\makebox[\pageboxlength][l]{\sf\thepage}\hspace*{-\cornerdrag}}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection \: #1}}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername \ \thechapter \quad #1}{}}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE]{\hspace*{-\cornerdrag}\makebox[\pageboxlength][r]{\sf\thepage}\hspace{0.5cm}\rule{1pt}{1.5cm}\hspace{0.5cm}\nouppercase{\sf\slshape\leftmark}}
+\fancyhead[RE]{}
+\fancyhead[LO]{}
+\fancyhead[RO]{\nouppercase{\sf\slshape\rightmark}\hspace{0.5cm}\rule{1pt}{1.5cm}\hspace{0.5cm}\makebox[\pageboxlength][l]{\sf\thepage}\hspace*{-\cornerdrag}}
+\cfoot{}
+
+%\titleformat{\subsubsection}{\sf\bfseries}{}{}{%
+%\textcolor{mygray}{
+%$\blacksquare$
+%}
+%\hspace{0.2cm}}
+
+\thispagestyle{empty}
+\vspace*{4cm}
+\begin{flushright}
+\emph{A mis hermanas \'Angela e Isabel\\
+y a mis abuelas Pepita y Consuelo.}
+\end{flushright}
+\newpage
+
+\chapter*{Abstract}
+\phantomsection
+\addstarredchapter{Abstract}
+\input{abstract.tex}
+
+\chapter*{Acknowledgements}
+\phantomsection
+\addstarredchapter{Acknowledgements}
+\markboth{Acknowledgements}{Acknowledgements}
+\input{acknowledgements.tex}
+
+\chapter*{Statement of Originality}
+\phantomsection
+\addstarredchapter{Statement of Originality}
+\input{originality.tex}
+
+\tableofcontents
+
+\clearpage
+
+\listoffigures
+\addstarredchapter{List of Figures}
+
+\chapter*{Conventions, notations,\\and acronyms}
+\phantomsection
+\addstarredchapter{Conventions, notations, and acronyms}
+\markboth{Conventions, notations, and acronyms}{Conventions, notations, and acronyms}
+\input{notations.tex}
+
+
+\mainmatter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter[Atomic clocks, cold atoms and gravitational waves]{Atomic clocks, cold atoms\\and gravitational waves}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\phantomsection
+%\addstarredchapter{Introduction}
+%\markboth{Introduction}{Introduction}
+\input{introduction.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part[Cavities for Optical Atomic Clocks]{Cavities for\\ Optical Atomic Clocks}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[Thermal-noise-limited room-temperature ULE cavity]{Thermal-noise-limited\\ room-temperature ULE cavity}
+\label{chapter:NPL-1}
+\chaptermark{Room temperature ULE cavity}
+\input{chapter_1.tex}
+\chapter[Isolation from external perturbations]{Isolation from\\external perturbations}
+\label{chapter:NPL-2}
+\chaptermark{Isolation from external perturbations}	
+\input{chapter_2.tex}
+\chapter{Measuring resonator stability}
+\label{chapter:NPL-3}
+\chaptermark{Measuring resonator stability}
+\input{chapter_3.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part[Cavities for Atom Interferometry]{Cavities for\\ Atom Interferometry}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Cavity atom optics} 
+\label{chap:AIFO-1}
+\chaptermark{Cavity atom optics}
+\input{chapter_4.tex}
+\chapter{Fundamental limitations of cavity-assisted atom interferometry}
+\label{chap:AIFO-2}
+\chaptermark{Cavity-assisted atom interferometry}
+\input{chapter_5.tex}
+\chapter[Gravitational wave detection with cavity-assisted\\atom interferometry]{Gravitational-wave detection\\with cavity-assisted\\atom interferometry}
+\label{chap:AIFO-3}
+\chaptermark{Gravitational wave detection with cavity-assisted atom interferometry}
+\input{chapter_6.tex}
+\chapter[4-mirror large-waist cavity with tuneable stability\\ for enhanced atom interferometry]{4-mirror large-waist cavity\\ with tuneable stability for\\ enhanced atom interferometry}
+\label{chap:AIFO-4}
+\chaptermark{Cavities for Atom Interferometry}
+\input{chapter_7.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part[Cavities for Gravitational-wave Detection]{Cavities for\\ Gravitational-wave Detection}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Near-unstable cavities for future gravitational wave detectors}
+\label{chap:NUC}
+\chaptermark{Near-unstable cavities}
+\input{chapter_8.tex}
+\chapter{Modelling parametric instabilities at Advanced LIGO and ET}
+\label{chap:PIs}
+\chaptermark{Modelling parametric instabilities}
+\input{chapter_9.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Summary and conclusions}
+\label{chapter:conclusion}
+\chaptermark{Summary and conclusions}
+\input{conclusion.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+%\renewcommand{\chaptermark}[1]{\markboth{Appendix\ \thechapter \quad #1}{}}
+
+\part{Appendix}
+\label{Appendix}
+
+\chapter[Characterisation of frequency stability]{Characterisation of frequency\\stability}
+\chaptermark{Characterisation of frequency stability}
+\label{appendixA}
+%\addstarredchapter{Characterisation of frequency stability}
+\input{appendixA.tex}
+
+\chapter[M\"uller-Chiow-Chu method]{M\"uller-Chiow-Chu method}
+\chaptermark{M\"uller-Chiow-Chu method}
+\label{appendixB}
+%\addstarredchapter{Characterisation of frequency stability}
+\input{appendixB.tex}
+
+\backmatter
+
+\chapter[List of publications and conferences]{List of publications\\and conferences}
+\chaptermark{Publications and conferences}
+%\addstarredchapter{List of publications and conferences}
+\input{appendix.tex}
+
+\phantomsection
+\addstarredchapter{References}
+\renewcommand{\bibname}{References}
+\bibliography{bib-thesis}
+\bibliographystyle{JHEP}
+
+%\phantomsection
+%\addstarredchapter{Index}
+%\printindex
+
+\phantomsection
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\chaptermark{}
+\input{backcover.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\afterpage{
+%\pagestyle{empty}
+%\flushleft
+%\listofchanges
+%}
+
+\end{document}

@@ -1,0 +1,865 @@
+\begin{quote}
+	Never measure anything but frequency! \\
+	--- Arthur Schawlow~\cite{Hansch2006}.
+\end{quote}
+
+\bigskip
+
+\minitoc
+\newpage
+
+\section{Optical frequency standards: \\Towards a redefinition of the SI second}
+\label{section:NPL-introduction}
+
+\lettrine{F}{or} centuries, astronomical observations of the rotation of the Earth and other celestial bodies were used as frequency standards for the definition of the base unit of time. \added[remark={Fixed text.}]{Before 1967 the second was defined in the International System of Units (SI) via observation of the diurnal rotation of the Earth, and since the 1940's quartz oscillators were used to subdivide this measurement (1 second was defined as a fraction 1/86400 of the mean solar day).} These observations were corrected for known irregularities and smoothed over long intervals, and their accuracy was generally good to 4 parts in $10^9$ during a year~\cite{Essen1956}. But the Earth's period of rotation is not constant: it is gradually slowing down due to tidal friction, varies with the season, and also fluctuates unpredictably.
+
+In 1955 Louis Essen\index{Louis Essen} and Jack Parry produced at NPL the first practical atomic \emph{frequency standard}, based on the microwave hyperfine transition in $^{133}$Cs at 9192631770~Hz\index{caesium clock} with an accuracy of 1 part in $10^{10}$. Unlike the Earth's rotation, atoms constitute the perfect \emph{frequency references} because nature makes all atoms of the same species identical. The caesium standard was adopted in 1967 to set the definition of the SI second. The technology around atomic timekeeping has advanced considerably since then, and commercial caesium standards have reached accuracies better than 1 part in $10^{12}$~\cite{Gill2005}. The progress on \emph{laser cooling} and \emph{trapping} techniques has led to the demonstrations of the first sodium atomic fountain in 1989~\cite{Kasevich1989} and the first caesium fountain clock in 1991~\cite{Clairon1991}, today used to realise the second to better than 1 part in $10^{15}$.
+
+In the years to come new types of atomic clocks operating at optical rather than microwave frequencies promise significant advances in science and technology, and may lead to a redefinition of the SI second~\cite{Gill2011}. Optical atomic clocks are based on nearly forbidden optical transitions in atoms or ions of frequencies close to $10^{15}$~Hz (approximately $10^{5}$ times higher than the microwave frequencies). \added[remark={Added clarification.}]{This offers a significant improvement in clock stability at equivalent averaging times as compared to the microwave standards: all other things being equal, the frequency instability of an atomic clock is proportional to its operating frequency and inversely proportional to the width of the atomic transition (although in practice the stability also depends on the signal-to-noise ratio of the atomic absorption feature)}.
+
+A key part of any atomic clock is a stable \emph{local oscillator}\index{local oscillator} that is used to interrogate the absolute frequency reference (i.e., the \emph{clock transition} of the atom or ion). For optical atomic clocks the local oscillator is an ultra-stable laser servo-controlled to the narrow resonance of a high-finesse ultra-stable Fabry-Perot cavity. The cavity consists of two mirrors with high-reflectivity coatings optically contacted to the ends of a spacer that is either cryogenically cooled or made of an ultra-low expansion material. The laser's frequency is stabilised to the resonance of the cavity using the Pound-Drever-Hall (PDH) method~\cite{Drever1983}\index{Pound-Drever-Hall method}\index{PDH method|see{Pound-Drever-Hall method}}. This procedure uses the light reflected from the cavity to detect the cavity resonance. The light is first phase-modulated so that both a carrier field and rf sidebands are incident on the cavity. The heterodyne beat between the reflected carrier field --- in resonance with the cavity --- and the reflected off-resonance sidebands is detected and demodulated to obtain an error signal that is fed back to the laser to tightly \emph{lock} its frequency to the cavity resonance. If the PDH control of the laser frequency is good enough, the frequency stability of the cavity resonance is transferred to the frequency stability of the laser. Since the cavity's resonance frequencies are only dependent on the cavity dimensions, it is the cavity's dimensional stability that is transferred to the laser's frequency stability. Today, cavities limited only by the fundamental \emph{thermal fluctuations} of its constituent parts are capable of achieving relative instabilities below $10^{-16}$~\cite{Hafner2015}. 
+
+The first part of the thesis describes the development of a next-generation thermal-noise-limited ultra-stable reference cavity at NPL. The main feature of this cavity is a long $\sim 0.5$~m spacer that is designed to achieve a thermal-noise performance below the $10^{-16}$ level at room temperature. Long reference cavities present many technical challenges, as they are very sensitive to accelerations, temperature and pressure fluctuations and vibrations. This chapter describes the development of the cavity geometry, which is designed to achieve a certain thermal-noise performance and is optimised to be virtually acceleration-insensitive. Chapter~\ref{chapter:NPL-2} describes the development of the isolation systems designed to keep all external sources of noise below the thermal-noise limit, and Chapter~\ref{chapter:NPL-3} presents the experimental characterisation of the system as well as the results of the achieved performance of frequency stability.
+
+
+\FloatBarrier
+\section{Fabry-Perot resonator theory}
+\index{Fabry-Perot resonator!theory}
+
+It will prove useful to develop the basic theory of optical FP resonators, starting with the expressions for the optical fields inside the cavity. This will allow us to introduce the most important features of these devices, which will be used time and time again, as well as the notation used throughout the thesis.
+
+\subsection{Fields in a Fabry-Perot resonator}
+\index{optical field!in a Fabry-Perot resonator}
+
+The most elemental treatment of FP resonators, reproduced in many textbooks~\cite{Wolf}, is the geometric multiple-beam  interference picture, where the resonator is modelled as a plane parallel plate of thickness $L$ and refractive index $n$, immersed in a medium of refractive index $n'$. We first use this intuitive method, which deals only with input excitations of constant amplitude, and is sufficient to describe the static response of the cavity, from which we will derive basic properties such as the resonance condition, the frequency to length coupling, and the resonator bandwidth and finesse. The more modern approach of difference equations will be used in Chapter~\ref{chap:AIFO-1} to describe the transient response of the cavity, which will allow us to deal with the more realistic scenario of input excitations with time-varying amplitudes. The latter treatment will be motivated by our need to compute the cavity's response to the short pulses which are employed in atom interferometry. We will not, however, deal with any variations of the cavity length or the input laser frequency. For a detailed account of those effects, see e.g.~\cite{Rakhmanov2002}.
+
+We assume that the optical field is monochromatic with frequency $\omega$ and wave vector $\* k$. We use the complex phasor notation of the field by introducing the complex amplitude $E(t)$, in units of $\sqrt{\rm{W}}$, so that the measurable electric field is given in units of V/m by
+\begin{equation} \label{equation:EM-field}
+	\xi (t) \equiv \frac{\sqrt{\epsilon_0 c}}{2} \left( E(t) + E(t)^{\ast} \right) = \sqrt{\epsilon_0 c} ~\Re \left\{ E(t) \right\},
+\end{equation}
+where $\epsilon_0$ is the vacuum permittivity and $c$ is the speed of light. Using the complex phasor $E(t)$, which represents the amplitude and phase of the field, greatly simplifies the electric field computations. When the physical electric field is required, it can easily be obtained from $E(t)$ by casting Equation~\ref{equation:EM-field}. Furthermore, we drop the variable part of the phase of $E(t)$, and use a complex phasor $a(t)=a_0(t)e^{i \phi_0}$, which contains only the constant part of the phase of the wave function. The variable part can always be retrieved as
+\begin{equation}
+	E(t) = a(t)e^{-i(\omega t - \*k \cdot \*r)}.
+\end{equation}
+
+\begin{figure}
+\centering
+	\includegraphics{Chapters/NPL/figures/FP-rays.pdf}
+	\caption[Fields in a Fabry-Perot resonator]{The plane parallel plate model is sufficient to describe the static response of a Fabry-Perot resonator to an input plane wave of amplitude $a_{\rm{in}}$. This schema depicts the first few reflections and transmissions at the plate's interfaces.}
+	\label{figure:FP-rays}
+\end{figure}
+
+In the plane parallel plate model, consider that the plate is illuminated by an incident plane wave of constant complex amplitude $a_{\rm{in}}$. The plate will respond with a series of reflected and transmitted waves (Figure~\ref{figure:FP-rays}). The superposition of all the waves leaving the first surface in the direction opposite to the incident wave forms the reflected field
+\begin{equation}
+	a_{\rm{refl}}(\phi) \equiv a_{\rm{in}} \left( r' + t t' r e^{-2i\phi} + t t' r^3 e^{-4i\phi} + t t' r^5 e^{-6i\phi} + ... \right),
+\end{equation}
+where the first term corresponds to the wave reflected at the first surface immediately upon incidence of the incoming wave, the second to the wave transmitted into the plate and transmitted out through the first surface after one round-trip (i.e., after covering twice the distance between plates), the third to the wave which underwent two round-trips, and so forth. The quantities $r$, $t$ and $r'$, $t'$ are the amplitude reflection and transmission coefficients for waves travelling from the plate to the surrounding medium and vice versa, and are given by the Fresnel formulas~\cite{Wolf}. They are dependent on the angle of incidence, but for our purposes it is safe to consider near normal incidence so that	$r = \frac{n-n'}{n+n'}$, $r' = -r$ and $t \cdot t'=(1-r^2)$ are constants (Stoke's equations). We are assuming that there are no losses at the plates, and that the plates are perfectly parallel. Note that using Fresnel's equations implies a phase change of $0^{\circ}$ or $180^{\circ}$ upon reflection, depending on the sign of $(n-n')$, and a $0^{\circ}$ phase change upon transmission. This is the historical convention, used throughout most of the literature, but we will soon introduce a more convenient one. Note the phasor $e^{-2i\phi}$ that is accumulated in every resonator round-trip, where $\phi$ is the \emph{phase thickness} of the plate,
+\begin{equation}
+	\phi \equiv k n L,
+\end{equation}
+and $k=2\pi/\lambda$ is the wave number of the incident wave, with $\lambda$ the wavelength of the light. Similarly, the superposition of all the waves leaving the second surface in the direction of the incident wave forms the transmitted field
+\begin{equation}
+	a_{\rm{trans}} (\phi) \equiv  a_{\rm{in}} \left( t t' e^{-i\phi} + t t' r^2 e^{-3i\phi} + t t' r^4 e^{-5i\phi} + ...\right).
+\end{equation}
+Finally the waves that by repeated reflection and transmission at the two surfaces remain confined within the cavity form the circulating field. This field has a component travelling in the direction of the incident wave (i.e., from the input plate to the end plate) $a_{\rm{circ,1}}$, and another in the opposite direction $a_{\rm{circ,2}}$,
+\begin{align}
+	a_{\rm{circ,1}} (\phi) &\equiv a_{\rm{in}} (\phi) t' e^{-i\phi} \left( 1 + r^2 e^{-2i\phi} + r^4 e^{-4i\phi}  + ...\right), \nonumber \\
+	a_{\rm{circ,2}} (\phi) &\equiv a_{\rm{in}} (\phi) t' r e^{-2i\phi} \left( 1 + r^2 e^{-2i\phi} + r^4 e^{-4i\phi} +... \right).
+\end{align}
+
+It is possible to carry out these sums to obtain closed form expressions for all the fields:
+\begin{align}
+a_{\rm{refl}}(\phi) = a_{\rm{in}}(\phi)r'+ a_{\rm{in}}(\phi) \frac{tt're^{-2i\phi}}{1-r^2e^{-2i\phi}},\quad & \quad a_{\rm{circ,1}}(\phi) = a_{\rm{in}}(\phi) \frac{t'e^{-i\phi}}{1-r^2e^{-2i\phi}},\nonumber \\
+a_{\rm{trans}}(\phi) = a_{\rm{in}}(\phi) \frac{tt'e^{-i\phi}}{1-r^2e^{-2i\phi}},\quad & \quad a_{\rm{circ,2}}(\phi) = a_{\rm{in}}(\phi) \frac{t're^{-2i\phi}}{1-r^2e^{-2i\phi}}.
+\end{align}
+
+\FloatBarrier
+\subsection{Static response and resonance condition}
+\label{section:resonance-condition}
+
+We can now obtain the complex reflection and transmission coefficients of the resonator from the ratios $a_{\rm{refl}}(\phi)/a_{\rm{in}}(\phi)$ and $a_{\rm{trans}}(\phi)/a_{\rm{in}}(\phi)$ respectively (using Stoke's equations):
+\begin{align}
+	R_{\rm{cav}}(\phi) &\equiv \frac{a_{\rm{refl}}(\phi)}{a_{\rm{in}}(\phi)} = \frac{r\left(e^{-2i\phi} -1\right) }{1-r^2e^{-2i\phi}}, \\
+	T_{\rm{cav}}(\phi) &\equiv \frac{a_{\rm{trans}}(\phi)}{a_{\rm{in}}(\phi)} = \frac{\left( 1-r^2\right)e^{-i\phi} }{1-r^2e^{-2i\phi}}.
+\end{align}
+These complex coefficients completely characterise the static amplitude and phase response of the resonator. The intensity response functions can be obtained simply by casting $\abs{R_{\rm{cav}}}^2$ or $\abs{T_{\rm{cav}}}^2$. The transmission intensity response function (known simply as the cavity's transmittance) takes the form of the \emph{Airy distribution} (Figure~\ref{figure:Airy})\index{Airy function}
+\begin{equation}
+	\mathcal{T} (\phi) \equiv \abs{T_{\rm{cav}}}^2 = \frac{1}{1+\frac{4r^2}{\left(1-r^2\right)^2} \sin^2(\phi)}.
+	\label{equation:cavity-Airy-1}
+\end{equation}
+
+\begin{figure}[b!]
+\centering
+	\includegraphics{Chapters/NPL/figures/Airy.pdf}
+	\caption[Intensity response of the Fabry-Perot resonator]{Transmission intensity response function as a function of the phase thickness of the Fabry-Perot resonator for different values of the mirror amplitude reflectivity coefficient $r$ indicated next to each curve.}
+	\label{figure:Airy}
+\end{figure}
+
+This function peaks (i.e., the transmitted field power to input power ratio peaks) when the phase thickness is an integer multiple of $\pi$, which means that the transmitted waves interfere constructively and the cavity is on resonance with the input excitation. This resonance condition can be expressed in terms of the frequency of the input field as
+\begin{equation}	
+	\nu = m \frac{c}{2 n L} \equiv m \FSR,
+\label{equation:resonance-frequency}
+\end{equation}
+where $m \in \mathbb{Z}$, and we have defined the separation in frequency between consecutive resonances as the \emph{free spectral range} (FSR) $\FSR = c / 2 n L$. Note that moving one of the plates by $\lambda/2$ is equivalent changing the input wave frequency by $\FSR$.
+
+Differentiating Equation~\ref{equation:resonance-frequency} yields the so called \emph{frequency to length coupling}, which relates a change in resonator length to the equivalent change in resonance frequency and vice versa,\index{coupling!frequency to length}
+\begin{empheq}[box=\fbox]{equation}
+	\frac{\Delta \nu}{\nu} = -\frac{\Delta L}{L}.
+	\label{equation:frequency-length-coupling}
+\end{empheq}
+This equation is the basis for laser frequency stabilisation. By electronically \emph{locking} the frequency of a laser to the resonance of a cavity using the Pound-Drever-Hall scheme\index{Pound-Drever-Hall method}, it is possible to transfer the cavity's length stability to the laser's frequency.
+
+The full width at half maximum (FWHM) frequency of the resonance peaks is known as the resonator's \emph{bandwidth},
+\begin{equation}
+	\FWHM \approx \frac{c}{2\pi n L}\frac{1-r^2}{r},
+	\label{equation:cavity-bandwidth}
+\end{equation}
+and is obtained by solving $\mathcal T(\phi) = \frac{1}{2}$ for $\phi = m\pi \pm \frac{\epsilon}{2}$ and expanding $\sin^2(\phi)$ to second order in $\epsilon$, with $\epsilon$ being the phase width of the resonance. The approximation given here is therefore valid to second order in $\epsilon$ (or, equivalently, it is valid for values of $r$ close to $1$). The ratio of peak separation to peak width is known as the {\em finesse} of the resonator
+\begin{equation}
+	\mathcal F \equiv \frac{\FSR}{\FWHM} \approx \frac{\pi r}{1-r^2}.
+	\label{equation:cavity-finesse-1}
+\end{equation}
+The cavity transmittance can be re-cast in terms of the cavity finesse as
+\begin{equation}
+	\mathcal T (\phi) = \frac{1}{1+\left(\frac{2 \mathcal F}{\pi} \right)^2 \sin^2(\phi)},
+	\label{equation:cavity-Airy-2}
+\end{equation}
+and the resonator bandwidth as
+\begin{equation}
+	\FWHM = \frac{c}{2nL\finesse}.
+	\label{equation:cavity-bandwidth-2}
+\end{equation}
+It is possible to generalise the method to account for plates having different reflection and transmission coefficients, in which case the finesse will read
+\begin{equation}
+	\mathcal F \equiv \frac{\Delta \nu_{\rm{FSR}}}{\Delta \nu_{\rm{FWHM}}} \approx \frac{\pi \sqrt{r_1 r_2}}{1-r_1 r_2}.
+	\label{equation:cavity-finesse}
+\end{equation}
+where $r_1$ and $r_2$ are the amplitude reflection coefficients of the input and end plates respectively. For an overview of the different aspects of the amplitude and intensity response of the FP resonator see~\cite{SanchezSoto2016}.
+
+\FloatBarrier
+\subsection{Transverse modes}
+\label{section:transverse-modes}
+
+So far we have treated the problem of the fields in an optical cavity as the interference of many plane waves, describing only the on-axis properties of the electric fields and ignoring the spatial variation of the waves in the directions transverse to the optical path. That is, we have considered the optical fields to be functions of time and the location $z$ in the optical axis $a(z,t)$. Furthermore, for now we have only considered fields that are constant in time. This approximation allowed us to carry out an analysis of the basic properties of optical cavities by deriving the resonance condition, the bandwidth, and the finesse. However the optical fields will in general feature transverse variations in amplitude and phase, and it is necessary to take these into account for a more complete description of any optical system.
+
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/HGnm.png}
+	\caption[Transverse Hermite-Gauss modes]{Shapes of the first few transverse Hermite-Gauss modes. The numbers indicate the mode numbers $n,m$.}
+	\label{figure:HGnm}
+\end{figure}
+
+The cavity's eigenmodes\added[remark={Added references.}]{~\cite{Fox1961, Fox1963, Kogelnik1966}} are a set of waves whose transverse pattern is self-reproducing after each resonator round-trip and form a basis. Any transverse pattern in a realistic beam --- no matter how complex --- can be expressed in terms of a superposition of such eigenmodes (or simply \emph{modes} hereafter). These modes are solutions to the \emph{paraxial approximation} of Helmholtz's wave equation. For a wave propagating in the $z$ direction $a(x,y,z) =  u(x,y,z) e^{-i k z}$ this reduces to
+\begin{equation}
+\left( \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} - 2 k \frac{\partial}{\partial z} \right) u = 0,
+\end{equation}
+where $u = u(x,y,z)$ is taken to be slowly varying with respect to the wavelength, and thus the term $\partial^2 u / \partial z^2$ has been neglected from the wave equation. The solution set known as the Hermite-Gauss (HG) modes forms an orthogonal basis, and is given by (Figure~\ref{figure:HGnm})
+\begin{equation}
+	u_{nm}(x,y,z) \equiv u_n(x,z) u_m (y,z),
+\end{equation}
+where $n,m \in \mathbb{N}$ are the \emph{mode numbers}, and the function $u_n(x,z)$ is formed by the product of a Hermite function and a complex Gaussian function,
+\begin{equation}
+	u_n(x,z) \equiv \left(\frac{2}{\pi} \right)^{\frac{1}{4}} \left( \frac{e^{i(2n+1) \zeta(z)}}{2^n n! w(z)} \right)^{\frac{1}{2}} H_n \left( \frac{\sqrt{2}x }{w(z)} \right) \exp \left( -i \frac{kx^2}{2 R(z) } - \frac{x^2}{w^2(z)} \right),
+\end{equation}
+where $H_n(x)$ is the Hermite polynomial of order $n$, $w(z)$ and $R(z)$ are the beam's radius and its radius of curvature respectively, and $\zeta(z)$ is an extra longitudinal phase lag experienced by the beam known as the \emph{Gouy phase shift}, which stems from the transverse spatial confinement of the beam and the consequent spread in transverse momenta~\cite{Feng2001}, and will be introduced in the next section. Any laser beam can be described as the sum of all HG modes:
+\begin{equation}
+	E(x,y,z,t) \equiv \sum \limits_{j}^{} \sum \limits_{n,m}^{} c_{jnm} u_{nm} (x,y,z) \exp \left( i \omega_j t - i k_j z \right).
+\end{equation}
+This description is extremely useful to analyse complex optical systems, and the coupling factors $c_{jnm}$ can yield information about the system's intrinsic imperfections~\cite{Bond2017}. We denote with \HG{nm} the projection of the field on the eigenfunction defined by the $nm$-th order HG mode (given by $\sum_j  c_{jnm}$). In an ideal experiment the laser field would be a pure fundamental mode, i.e., the optical field would have no components other than \HG{00}. A slight transverse misalignment of the beam can be described as coupling to the first order modes \HG{01} and \HG{10} (e.g., a beam having 95\% \HG{00} and 5\% \HG{01}). Modes with a mode number greater than zero are known as higher order modes (HOMs). An alternative choice of basis is spanned by the solution set known as the Laguerre-Gauss (LG) modes, which exhibit cylindrical symmetry.
+
+In closed resonators (i.e., in cavities with closed walls or infinite mirrors where radiation cannot scape the system) it can be rigorously proven that the HG or the LG eigenmodes form a \emph{complete set} of normal modes, and thus any arbitrary optical field can be expressed using these functions as the basis set. For open resonators, as it will always be the case experimentally, completeness is not guaranteed. 
+
+\begin{quote}
+In the early days of lasers, the physical reality as well as the mathematical existence of transverse modes in open resonators was a matter of considerable debate. Even now, in fact, except for a few special situations, rigorous mathematical existence and completeness proofs for optical resonator modes do not exist. Real lasers have never had any difficulty in finding such modes in which to oscillate, however; and from a combination of empirical and experimental evidence, it is now entirely accepted that transverse eigenmodes as we have defined them in the preceding paragraphs do exist, and do provide a physically realistic and meaningful basis for describing laser oscillation in real laser resonators. \\--- A.~E.~Siegman \cite{Siegman}.
+\end{quote}
+
+
+\FloatBarrier
+\subsection{Fundamental Gaussian beam}
+\label{section:beam-params}
+
+The lowest order Hermite-Gauss mode \HG{00} is what is usually referred to as a \emph{Gaussian beam}~\cite{Kogelnik1966}. Its transverse intensity profile is a Gaussian distribution,
+\begin{equation}
+	I(r,z) \equiv \frac{2P}{\pi w^2(z)}\exp \left( \frac{-2r^2}{w^2(z)} \right),
+\end{equation}
+for a beam propagating in the $z$ direction, where $P$ is the total power in the beam, and $w(z)$ is the radius at $1/e^2$ of the maximum intensity. The beam can be univocally defined by giving the minimum radius $w_0$ of the distribution (known as the \emph{beam waist}) and its location along the propagation direction (Figure~\ref{figure:Gaussian-beam}). \added[remark={Fixed frame of reference.}]{At a distance $z$ from the waist, the radius of the beam and the radius of curvature of its wavefront are given by}
+\begin{equation}
+	w(z) = w_0 \sqrt{1+\left(\frac{z}{z_R} \right)^2},
+\end{equation}
+and
+ \begin{equation}
+	R(z) = z + \frac{z_R^2}{z},
+\end{equation}
+respectively, where $z_R \equiv \pi w_0^2 / \lambda $ is known as the \emph{Rayleigh range}. The longitudinal phase lag experienced by the beam,
+\begin{equation}
+	\zeta (z) = \arctan \left( \frac{z}{z_R} \right),
+	\label{equation:local-Gouy-phase}
+\end{equation}
+is known as the \emph{Gouy phase shift} of the fundamental mode (although often we will refer to it simply as the \emph{Gouy phase}). A very useful parameter that fully characterises the beam is the so-called complex \emph{beam parameter}
+\begin{empheq}[box=\fbox]{equation}
+	q(z) \equiv z + i z_R = z + q_0
+\end{empheq}
+where $q_0 \equiv i z_R$, or
+\begin{empheq}[box=\fbox]{equation}
+	\frac{1}{q(z)} \equiv \frac{1}{R(z)} - i \frac{\lambda}{\pi w^2(z)}.
+\end{empheq}
+All the information about the beam (e.g., its waist size and location) is coded in the complex beam parameter~\footnote{We can recast other parameters in terms of $q(z)$. For example,\\[2pt]
+$ w^2(z) = \frac{\lambda}{\pi} \frac{\abs{q(z)}^2}{\Im \left[ q(z) \right]} $, \quad $ R(z) = \frac{\abs{q(z)}^2}{  \Re \left[ q(z) \right] } $, \quad $ \zeta (z) = \arctan \left(\frac{\Re \left[ q(z) \right]}{\Im \left[ q(z) \right]} \right) $, \quad $ w_0^2 = \frac{\lambda}{\pi} \Im \left[ q(z) \right] $.}.
+
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/Gaussian-beam.pdf}
+	\caption[Gaussian beam profile]{Profile of a Gaussian beam propagating in the $z$ direction, showing the waist radius $w_0$, the beam radius $w(z)$, the radius of curvature $R(z)$ of the beam's wavefront, and the \emph{divergence angle} $\theta = \arctan (\lambda / \pi w_0) $ (also known as the \emph{diffraction angle}, it is the angle between the propagation axis and $w(z)$ for $z \gg z_R$.}
+	\label{figure:Gaussian-beam}
+\end{figure}
+
+
+\FloatBarrier
+\clearpage
+\subsection{Resonator stability}
+\label{section:resonator-stability}
+
+As stated in Section~\ref{section:transverse-modes}, the eigenmode of a cavity is \emph{self-consistent}, i.e., it reproduces itself after one round-trip in the resonator. This applies to resonators of any complexity, made up of an arbitrary number of elements. The self-consistency condition can be expressed as
+\begin{empheq}[box=\fbox]{equation}
+	\hat M(z) \*{q}(z) = \*{q}(z)
+\end{empheq}
+where $\*{q}(z)$ is the column vector $(q(z), 1)^T$, and $\hat M(z) \equiv M_{ij}$ with $i,j=1,2$ is the resonator's round-trip \emph{transfer matrix} referenced to a transverse plane at position $z$ in the optical axis. Solving for the complex beam parameter, and imposing a \emph{confined} solution, yields
+\begin{equation}
+	\frac{1}{q(z)} = \frac{M_{22}(z)-M_{11}(z)}{2M_{12}(z)} - \frac{\sqrt{1-m^2}}{\abs{M_{12}(z)}} = \frac{1}{R(z)} - i \frac{\lambda}{\pi w^2(z)},
+\end{equation}
+where $m \equiv \frac{\tr \hat M(z)}{2} $ is known as the resonator's $m$ value. If $m$ is real and $\abs{m} \leq 1$, the resonator is said to be real and \emph{geometrically stable}. That is, the eigenmode is confined, meaning that it has a real and positive radius given by
+\begin{equation}
+	w^2(z) = \frac{\lambda}{\pi} \frac{ \abs{M_{12}(z)} }{ \sqrt{1-m^2} } .
+	\label{equation:beam-waist-M12}
+\end{equation}
+The cavity $g$ factor is defined as $g \equiv \frac{m+1}{2}$, with the \emph{stability criterion} reading
+\begin{empheq}[box=\fbox]{equation}
+0 \leq g \leq 1.
+\end{empheq}
+Geometrically, the $g$ factor can be thought of as the magnification experienced by the beam after a round-trip in the resonator, with the condition for stability implying that the beam will maintain a finite size given an arbitrary number of round-trips. 
+
+For a Fabry-Perot cavity formed by an input mirror at position $z = 0$ with radius of curvature $\mathcal R_1$ and an end mirror at position $z = L$ and radius of curvature $\mathcal R_2$ (from now on we shall consider that the space between the two mirrors is void), the transfer matrix referenced to an arbitrary point at a distance $z$ from the input mirror is given by
+\begin{equation}
+\hat M(z) \equiv \left( {\begin{array}{*{20}{c}}{{{M}_{11}}(z)}&{{{M}_{12}}(z)}\\{{{M}_{21}}(z)}&{{{M}_{22}}(z)}\end{array}} \right),
+\end{equation}
+with
+\begin{align}
+	{M}_{11}(z) &= \frac{ 4{L^2} - 2({{\mathcal R}_{\rm{1}}} + 2({{\mathcal R}_{\rm{2}}} + z))L + {{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}} + 2({{\mathcal R}_{\rm{1}}} + {{\mathcal R}_{\rm{2}}})z }{ {{{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}, \\
+	{M}_{12}(z) &= {\frac{{2\left( { - ({{\mathcal R}_{\rm{1}}} - 2z){L^2} + {{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}L - 2z({{\mathcal R}_{\rm{2}}} + z)L + ({{\mathcal R}_{\rm{1}}} + {{\mathcal R}_{\rm{2}}}){z^2}} \right)}}{{{{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}}, \label{equation:M12} \\
+	{M}_{21}(z) &= { - \frac{{2( - 2L + {{\mathcal R}_{\rm{1}}} + {{\mathcal R}_{\rm{2}}})}}{{{{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}}, \\
+	{M}_{22}(z) &= {\frac{{{{\mathcal R}_{\rm{1}}}({{\mathcal R}_{\rm{2}}} - 2L) - 2( - 2L + {{\mathcal R}_{\rm{1}}} + {{\mathcal R}_{\rm{2}}})z}}{{{{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}}.
+\end{align}
+
+\added[remark={Corrected this equation.}]{When referenced to the position of the input or end mirror the transfer matrix is greatly simplified}
+\begin{equation}
+\hat M(0) = \left( {\begin{array}{*{20}{c}}
+{\frac{{4{L^2} - 2({{\mathcal R}_{\rm{1}}} + 2{{\mathcal R}_{\rm{2}}})L + {{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}{{{{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}}&{\frac{{2L({{\mathcal R}_{\rm{2}}} - L)}}{{{{\mathcal R}_{\rm{2}}}}}}\\
+{ - \frac{{2( - 2L + {{\mathcal R}_{\rm{1}}} + {{\mathcal R}_{\rm{2}}})}}{{{{\mathcal R}_{\rm{1}}}{{\mathcal R}_{\rm{2}}}}}}&{1 - \frac{{2L}}{{{{\mathcal R}_{\rm{2}}}}}}
+\end{array}} \right).
+\end{equation}
+We can now obtain an explicit expression for the $g$ factor of the Fabry-Perot cavity, thus parametrising its geometrical stability, as\index{g factor}
+\begin{equation}
+	g \equiv g_1 g_2 = \left( 1-\frac{L}{\mathcal R_1} \right) \left( 1-\frac{L}{\mathcal R_2} \right),
+\end{equation}
+where we have defined the $g$ factors of the mirrors $g_i \equiv 1 - L / \mathcal R_i$. For a more in-depth discussion of Fabry-Perot resonator stability as parametrised by $g_1$ and $g_2$, see Chapter~\ref{chap:NUC}.
+
+It is useful to derive an expression for the radius of the beam at the position of the mirrors, sometimes referred to as the \emph{beam spot}. The size of the beam at the mirrors is closely related to the geometrical stability of the cavity, and it is a key parameter in any experiment (e.g., to determine the thermal noise floor of the mirror, or to determine the right mirror size for a particular application). Using Equations~\ref{equation:beam-waist-M12} and~\ref{equation:M12} and expressing the results in terms of the mirror $g$ factors yields
+\begin{equation}
+	w_{1}^2 \equiv \frac{\lambda L}{\pi} \sqrt{\frac{g_{2}}{g_{1}(1-g_1 g_2)}} \qquad \text{and} \qquad w_{2}^2 \equiv \frac{\lambda L}{\pi} \sqrt{\frac{g_{1}}{g_{2}(1-g_1 g_2)}},
+	\label{equation:beam-spots}
+\end{equation}
+where $w_1$ and $w_2$ are the beam spots at the input and end mirrors respectively. The beam waist can also be cast in terms of $g_1$ and $g_2$ as
+\begin{equation}
+	w_0^2 \equiv \frac{\lambda L}{\pi} \sqrt{ \frac{g_1g_2(1-g_1g_2)}{(g_1+g_2-2g_1g_2)^2} }.
+\end{equation}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/HGnm-resonances.pdf}
+	\caption[Resonances of transverse modes]{Transmission intensity response function as a function of the phase thickness of a Fabry-Perot cavity showing the resonance peaks of the fundamental mode \HG{00} and the first four higher order transverse modes \HG{01-04} (in this example the finesse of the cavity is $\sim 45$).}
+	\label{figure:HGnm-resonances}
+\end{figure}
+
+The total phase shift acquired by the beam after a resonator round-trip, known as the round-trip Gouy phase shift, is given by
+\begin{equation}
+	\zeta \equiv \sgn \left[ M_{12}(z)\right] \arccos \left( m \right).
+	\label{equation:RT-Gouy-phase}
+\end{equation}
+Note that $m$ and $\zeta$ are functions of half the trace of the round-trip transfer matrix, and therefore are invariant under some transformations, such as the position $z$ in the optical axis. For a Fabry-Perot cavity it is given by
+\begin{equation}
+	\zeta = 2 \arccos\left(\pm \sqrt{g_1 g_2} \right),
+	\label{equation:RT-Gouy-phase-FP}
+\end{equation}
+where the sign $\pm$ is determined by the sign of $g_1$. Higher order modes accumulate an additional phase shift with respect to the fundamental mode,
+\begin{equation}
+	\Delta \phi_{nm} \equiv (n+m) \zeta,
+\label{equation:phi_nm}
+\end{equation}
+where $n$ and $m$ are the mode numbers. Thus, the offset in resonance frequency of the $nm$-th order mode with respect to the fundamental mode is given by
+\begin{equation}
+	\Delta \nu_{nm}= \frac{\Delta \phi_{nm}}{2\pi} \FSR  = (n+m) \frac{\zeta}{2\pi} \FSR.
+\label{equation:nu_nm}
+\end{equation}
+Therefore, for a Fabry-Perot cavity the separation in resonance frequency between successive transverse modes, known as the \emph{transverse mode separation frequency}, is given by
+\begin{empheq}[box=\fbox]{equation}
+	\Delta \nu \equiv \frac{\zeta }{ 2\pi} \FSR = \frac{1}{\pi} \arccos \left[ \pm \sqrt{ \left( 1-\frac{L}{\mathcal R_1} \right) \left( 1-\frac{L}{\mathcal R_2} \right)}~\right] \FSR .
+\end{empheq}
+ This is an important quantity with profound experimental implications, and will be discussed further in Section~\ref{section:ROC-and-L} and Chapter \ref{chap:NUC}. The extra phase accumulated by transverse modes in a resonator round-trip means that the cavity can discriminate between modes of different $n+m$ order. That is, the cavity can act as a spatial filter of the input beam due to the frequency dependency of its resonance condition (Figure~\ref{figure:HGnm-resonances}). If a certain mode or a set of modes becomes co-resonant with the fundamental mode --- an effect known as \emph{higher order mode degeneracy} --- the cavity can have the effect of resonantly enhancing the power on those modes (thus possibly enhancing a beam distortion). Cavities that are near the boundary of geometrical instability will do this for all higher order modes (near $g = 1$) or for all even order modes (near $g = 0$).
+
+
+\clearpage
+\section{The art of making ultra-stable optical cavities}
+\label{section:NPL-challenges}
+
+\subsection{Thermal noise limit}
+\label{section:thermal-noise}
+
+When a laser is locked to the resonance of a Fabry-Perot cavity\index{Fabry-Perot resonator}, the length stability of the cavity is transferred to the frequency stability of the laser, obeying Equation~\ref{equation:frequency-length-coupling},\index{coupling!frequency to length}
+\begin{equation}
+	\frac{\Delta \nu}{\nu} = -\frac{\Delta L}{L}, \nonumber
+\end{equation}
+where $\frac{\Delta \nu}{\nu}$ is the relative stability of the laser frequency and $\frac{\Delta L}{L}$ is the relative stability of the cavity length. Our ability to produce an ultra-stable laser is thus determined by our ability to keep the distance between the cavity mirrors (as well as their parallelism) as stable as possible. Hence, great effort is directed towards isolating the cavity from external perturbations, such as pressure and temperature fluctuations, and vibrations, in order to reduce cavity length fluctuations in experiments aiming to realise an ultra-stable frequency reference.
+
+In today's most advanced optical cavities, the ultimate limit imposed on the cavity's length stability is set by fundamental thermal processes. The next generation of ultra-stable cavities is expected to reach a relative length stability $\frac{\Delta L}{L} < 10^{-16}$. The most common cavity configuration consists of two mirrors with high-reflectivity dielectric coatings optically contacted to the ends of a spacer made with ultra-low expansion\footnote{The coefficient of thermal expansion (CTE) describes how the length of an object changes with temperature. Typical values for materials at room temperature are: Aluminium 23 ppm/K, Iron 12 ppm/K, Glass 9 ppm/K, ULE 0$\pm$0.02 ppm/K~\cite{Cardarelli2001}.} glass, such as ULE\footnote{ULE (ultra-low-expansion glass) is a brand of glass from Corning Inc.\ made of TiO$_2$-doped silica. ULE's CTE has a zero crossing at room temperature.}. Thermal fluctuations of the mirrors and spacer result in random modifications of the optical path length in the cavity, and hence unavoidable thermal noise. The fluctuation dissipation theorem~\cite{Callen1952} relates the spectrum of \emph{random motion} (i.e., Brownian motion of the atoms of each component) to \emph{thermodynamical loss} in a system, which depends on material properties such as the mechanical loss angle and also on the size of the optical mode on the mirrors. \added[remark={Added clarification.}]{For a Fabry-Perot resonator} whose mirrors are subject to a force of amplitude $F_0$ and frequency $f$, the spectral density of the thermal fluctuations of the averaged cavity length $L$, as probed by the laser field, is given by
+\begin{equation}
+	S_L(f) \equiv \frac{2 k_B T}{\pi^2 f^2} \frac{W_{\rm{diss}}}{F_0^2},
+\end{equation}
+where $k_B$ is Boltzmann's constant, $T$ is the temperature of the system, and $W_{\rm{diss}}$ is the time-averaged dissipated power in the system. For a uniformly distributed internal loss, $W_{\rm{diss}}=2\pi f U \phi$, where $U$ is the maximum elastic strain energy and $\phi$ is the loss angle of the system. The resulting relative displacement noise is converted into relative frequency noise by
+\begin{empheq}[box=\fbox]{equation}
+	\frac{\sqrt{S_{\nu}(f)}}{\nu} = \frac{\sqrt{S_L(f)}}{L}
+\end{empheq}
+where $S_L(f)$ and $S_{\nu}(f)$ are the displacement and frequency fluctuations power spectral densities respectively\footnote{The power spectral density $S_{\zeta}(f)$ of a quantity ${\alpha}$ has units (dimensions of ${\alpha}$)$^2$/Hz and measures the spread of signal energy in the Fourier frequency spectrum. From the spectral density it is possible to calculate the rms variation of the quantity using ${\alpha}_{\text{rms}}^2= \int _0 ^{\infty} S_{\alpha}(f)df$.}. The contribution to the displacement thermal noise of the cavity mirrors has two terms: a contribution from the substrate and another from the coating. The total thermal displacement noise is
+\begin{equation}
+	S_L(f) \equiv S_{\text{sp}} + S_{\text{sb,IM}} + S_{\text{ct,IM}} + S_{\text{sb,EM}} + S_{\text{ct,EM}},
+\end{equation}
+assuming that all contributions are completely uncorrelated. The subscripts sp, sb and ct refer to the spacer, substrate and coating contributions respectively, and the subscripts IM and EM distinguish between the input and end mirrors of the cavity respectively.
+
+\added[remark={Added text.}]{When a laser} {is locked to the cavity, the mirrors are subject to the radiation pressure force exerted by the circulating laser beam in the fundamental Gaussian mode, which has the form
+\begin{equation}
+	P(r) = \frac{2F_0}{\pi w^2}e^{-2r^2/w^2},
+\end{equation}
+where $r$ denotes the radial position within the optic referenced to the optical axis, and $w$ is the radius of the beam at the position of the mirror. The spacer is also subject to the radiation pressure force, as the mirrors are rigidly attached to its end faces.}
+
+The contributions to the cavity's thermal noise spectral density have been derived analytically as~\cite{Numata2004, Kessler2012b, Amairi2013}
+\begin{empheq}[box=\fbox]{align}
+S_{\rm{sp}} \left( f  \right) &= \frac{4k_B T}{2 \pi f }\frac{L}{ A_{\rm{sp}} Y_{\rm{ULE}} } \phi_{\rm{ULE}}, \\
+S_{\rm{sb}} \left( f  \right) &= \frac{4k_B T}{2 \pi f  }\frac{1 - \sigma_{\rm{FS}}^2}{ \sqrt{\pi}  Y_{\rm{FS}} w} \phi_{\rm{FS}}, \label{equation:thermal-noise-substrate} \\
+S_{\rm{ct}} \left( f  \right) &= \frac{4k_B T}{2 \pi f  }\frac{2 \left( 1 + \sigma_{\rm{FS}} \right)\left( 1 - 2\sigma_{\rm{FS}} \right)d_{\rm{ct}} }{\pi Y_{\rm{FS}} w^2} \phi _{\rm{ct}},
+\label{equation:thermal-noise-coating}
+\end{empheq}
+where $\phi_{\rm{ULE}}$, $\phi_{\rm{FS}}$ and $\phi_{\rm{ct}}$ are the loss angles of the ULE spacer, of face area $A_{\rm{sp}}$, the fused silica substrate, and the coating's dielectric material, of thickness $d_{\rm{ct}}$, respectively; $Y_{\rm{ULE}}$ and $Y_{\rm{FS}}$ are the Young's modulus of ULE and fused silica, and $\sigma_{\rm{FS}}$ is the Poisson ratio of fused silica. These parameters are listed in Table~\ref{table:thermal-parameters}. Fused silica is chosen for the mirror substrate material, as the order of magnitude lower mechanical loss angle compared to ULE significantly reduces the thermal noise floor. The three contributions are depicted in \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:thermal-noise}.
+
+\added[remark={Added clarification.}]{The spacer is modelled as a cylinder of radius $R_{\rm{sp}}$ and length $L$, with a central bore of radius $R_{\rm{bore}}$. The radiation pressure force of the laser is taken to be uniformly distributed across the face of the spacer of area $A_{\rm{sp}} = \pi (R_{\rm{sp}}^2-R_{\rm{bore}}^2)$, so that $P = F_0 / A_{\rm{sp}}$. The mirror is modelled as an infinite half-space, i.e., as $(x,y,z)\in \mathbb{R}^3 : x \geq x_0$, where $x_0$ is the position in the optical axis at which the laser interacts with the mirror surface, which is an accurate approximation as long as the size of the mirror is much larger than the size of the beam at its location~\cite{Levin1998}. Treating the mirror as a finite cylindrical mass of radius $R$ would introduce a correction of order $O(w/R)$. The coating is modelled as a thin layer of thickness $d_{\rm{ct}}$ and elasticity similar to the substrate (as in the case of Ta$_2$O$_5$/SiO$_2$ coatings on ULE or fused silica~\cite{Harry2002}) on the substrate's front face.}
+
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/thermal-noise.pdf}
+	\caption[Thermal noise floor]{Thermal noise floor in a cavity made with a ULE spacer and fused silica mirrors with thin ($ 5.24~\mu$m) dielectric coatings. For a 0.5 m spacer with a 1~m/$+\infty$ mirror combination, the mirror coatings give the dominant contribution to the thermal noise floor over the contributions from the spacer and the mirror substrates (a); The noise at 1 Hz for different mirror combinations as a function of cavity length (b) gives an indication of the effect of the size of the optical mode on the mirrors on the resulting thermal noise floor. {Note that the cavity with a 1~m/$+\infty$ mirror combination (black curve in lower graph) is hemispherical at $L=1$ (i.e., it is critically stable with $g_1 = 0$ and $g_2=1$), where the Allan deviation of the thermal noise presents a singularity (note that the assumption of the thermal-noise model that the size of the beam at the mirror is much smaller than the mirror size is not valid in this case).}}
+	\label{figure:thermal-noise}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{ llr }
+\toprule
+$L$ & Cavity length & 0.5 m \\
+$A_{\text{sp}}$ & Spacer face area & $\pi (R_{\text{sp}}^2-R_{\text{bore}}^2)$ \\
+$R_{\text{sp}}$ & Spacer radius & 5 cm \\
+$R_{\text{bore}}$ & Bore radius & 0.75 cm \\
+$d_{\rm{ct}}$ & Coating thickness & 5.24~$\mu$m \\
+$\phi_{\text{ULE}}$ & ULE loss angle & $1.6\cdot10^{-5}$ \\
+$\phi_{\text{FS}}$ & Fused silica loss angle & $1\cdot10^{-6}$ \\
+$\phi_{\text{ct}}$ & Dielectric coating loss angle & $4\cdot10^{-4}$ \\
+$\sigma_{\text{FS}}$ & Fused silica Poisson's ratio & 0.17 \\
+$Y_{\text{ULE}}$ & ULE Young's modulus & $67.7\cdot10^{9}$ Pa \\
+$Y_{\text{FS}}$ & Fused silica Young's modulus & $73.1\cdot10^{9}$ Pa \\
+\bottomrule
+\end{tabular}
+\caption{Geometrical and mechanical parameters needed to compute the thermal displacement noise contributions of the spacer, the mirror substrates and the mirror coatings. The cavity length and the spacer radius listed here are preliminary design values and will be adjusted in Sections~\ref{section:ROC-and-L} and~\ref{section:spacer-diameter} respectively.}
+\label{table:thermal-parameters}
+\end{table}
+
+The contribution to the thermal noise of the mirror coatings scales with $1/w^2$, and that of the substrate with $1/w$. Therefore choosing configurations with large beam spots on the mirrors helps reduce the thermal noise. Of course, the cavity cannot support an arbitrarily large beam and at the same time be geometrically stable, as discussed in Section~\ref{section:resonator-stability}.
+
+The scaling with spacer radius is very weak as the spacer face area only affects the spacer contribution to the thermal noise, which is small compared to the substrate and coating contributions. For a long cavity with a ULE spacer, fused silica substrates, and dielectric mirror coatings, it is the coatings which give the dominant contribution to the thermal noise, despite their thickness of only a few micrometres.
+
+To characterise the cavity's length instability we use the Allan deviation $\sigma_y(\tau)$ of the normalised relative frequency fluctuations $y$. The spectral density of the normalised relative frequency fluctuations is (see Appendix~\ref{appendixA} for more information)
+\begin{equation}
+	S_y(f) \equiv \frac{S_{\nu}(f)}{\nu^2} = \frac{S_L(f)}{L^2}.
+\end{equation}
+Because of the $1/f$ noise of the three contributions, the resulting Allan deviation is constant $\sigma_y(\tau)=\sigma_y$, and is given by
+\begin{empheq}[box=\fbox]{equation}
+	\sigma_y = \sqrt{2\ln(2)S_y(f)f}.
+\end{empheq} 
+For the parameters listed in Table~\ref{table:thermal-parameters}, the thermal noise limit at 1~Hz is listed in Table~\ref{table:thermal-limits} for different mirror radii of curvature combinations.
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{ cc }
+\toprule
+$\mathcal{R}_1$ / $\mathcal{R}_2$ & $\sigma_y~\text{at 1 Hz}$ \\
+\midrule
+1 m / $+\infty$ & $5.65 \cdot 10^{-17}$ \\
+1 m / 1 m & $5.32 \cdot 10^{-17}$ \\
+10.2 m / 10.2 m & $3.57 \cdot 10^{-17}$ \\
+10.2 m / $+\infty$ & $3.16 \cdot 10^{-17}$ \\
+\bottomrule
+\end{tabular}
+\caption{Relative displacement thermal noise at 1~Hz for different mirror ROC configurations and a 0.5~m cavity length, assuming a temperature of 300~K and $\lambda = 1064$~nm.}
+\label{table:thermal-limits}
+\end{table}
+
+
+\FloatBarrier
+\subsection{Spacer length and mirror ROC}
+\label{section:ROC-and-L}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/HOMs.pdf}
+	\caption[Higher order mode resonance frequency offsets for different mirror combinations]{Higher order mode resonance frequency offsets for a cavity with $L=0.4850125~\text{m}$ and the four mirror combinations under consideration. The labels indicate (longitudinal resonance, transverse mode number).}
+	\label{figure:ModeSeparation}
+\end{figure}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/HOMs-2.pdf}
+	\caption[Higher order mode relative power for different mirror combinations]{Transmitted power of the first 200 Hermite-Gauss modes relative to the power of the fundamental mode, for a cavity with $L=0.4850125~\text{m}$ and the four mirror combinations under consideration, assuming a finesse of $\finesse = 1.5\cdot 10^{5}$.}
+	\label{figure:ModeSeparation}
+\end{figure}
+
+The beam spots $w$ at the mirrors are determined by the cavity length $L$ and the mirror's radii of curvature (ROC) $\mathcal{R}_1$ and $\mathcal{R}_2$. A stable configuration must be chosen and thus a constraint is set on the three parameters,\index{g factor}
+\begin{equation}
+	0 \leq \left( 1-\frac{L}{\mathcal{R}_1} \right) \left( 1-\frac{L}{\mathcal{R}_2} \right) \leq 1.
+	\label{equation:stability}
+\end{equation}
+
+Additionally we have to check that the resulting cavity configuration does not suffer from higher order mode degeneracy, i.e., we have to ensure that no higher order transverse modes up to a certain order are co-resonant with the fundamental mode. The resonant frequencies of the cavity's eigenmodes are determined by the resonator's round-trip Gouy phase shift $\zeta$. The resonant frequency of the $l$-th longitudinal mode, $nm$-th transverse mode is given by
+\begin{equation}
+\nu_{lnm} \equiv l \FSR + (n+m+1) \frac{\zeta}{2\pi} \FSR ,
+\label{HOMs_resonance}
+\end{equation}
+where $l \in \mathbb{Z}$, $n,m \in \mathbb{N}$, and $\FSR$ is the cavity's free spectral range. The transverse mode spacing is therefore $(\zeta/2\pi) \FSR$. For the Fabry-Perot cavity the round-trip Gouy phase is given by (see Section~\ref{section:resonator-stability})
+\begin{equation}
+	\zeta = 2 \arccos\left(\pm \sqrt{g_1 g_2} \right), \nonumber
+\end{equation}
+where $g_i=1-L/\mathcal{R}_i$, and the sign $\pm$ is given by the sign of $g_1$. Since $\zeta \in [0,2\pi]$, we can write $\zeta = 2\pi/p$ with $p \in [1,+\infty)$. The number $p$ rounded to the lower integer is the number of transverse modes from one longitudinal resonance that lie within one free spectral range. There will be some degree of higher order mode degeneracy if there are transverse modes which satisfy that $\nu_{qnm}$ is an integer multiple of the free spectral range, i.e., if $(m+n+1)/p \rightarrow k$ with $k \in \mathbb{Z}$. In addition, if $p \in \mathbb{N}_{>0}$, all modes with $m+n+1 = p, 2p, 3p...$ would be co-resonant with the fundamental mode. For example, for a cavity of length 0.5~m and mirror ROCs of 1~m the free spectral range is 300 MHz and the mode separation frequency is 100~MHz, exactly $(1/3)\FSR$\footnote{For $L=0.5$ m and $\mathcal{R}_{1,2}=1$ m, we have $ \zeta/2\pi = \arccos{ \left( 0.5\right)}/\pi = 1/3$.}, therefore all modes with $m+n+1 = 3,6,9...$ will be degenerate with the fundamental mode.
+
+Initially, we choose a $\mathcal{R}_1=1$~m, $\mathcal{R}_2=+\infty$ configuration that is affordable and offers good ROC tolerances, making the cavity hemispherical. Also of interest is a $\mathcal{R}_{1,2}=10.2$~m symmetric configuration, which we may opt for in the future, as well as the $\mathcal{R}_1=1$~m, $\mathcal{R}_2=1$~m and $\mathcal{R}_1=10.2$~m, $\mathcal{R}_2=+\infty$ combinations. The displacement thermal noise for each of the four configurations being considered is depicted in Figure~\ref{figure:thermal-noise}.
+
+ The length of the cavity is then fine tuned to avoid coupling to HOMs up to a certain order (typically considering HOMs up to order 15 is sufficient). Figure~\ref{figure:ModeSeparation} shows the modes up to $n+m=200$ that are within $\pm$ 10~MHz of resonance for the different mirror combinations and a spacer length\footnote{Note that this spacer length yields a total cavity length (optical path length) of $L = 0.485012$ m. This is due to the extra axial length introduced by a concave mirror with radius of curvature $\mathcal{R}$, and a concave region of radius $r$, given by $\mathcal{R}-\sqrt{(\mathcal{R}^2- r^2 )}$. For example, for $\mathcal{R} = 1$ m and $r = 5$ mm, the extra axial length is $12.5$ $\mu\text{m}$.} of 0.485~m. For the chosen 1~m/$+\infty$ mirrors, the modes closest to resonance are the $n+m=53$ modes, with a 0.89 MHz offset, while the $n+m=4$ modes have a 5.9 MHz offset.
+
+Amairi et al~\cite{Amairi2013} estimate the effect on the error signal in the case of the $nm=01$ mode lying inside the modulation frequency.  They consider the worst case scenario of $10\%$ fluctuations in the $10\%$ coupling to the 01 mode (lying at half the modulation frequency away from the 00 mode) for a $L=0.1$, $\finesse=10^5$ cavity, and find a frequency fluctuation of the order of 75 mHz ($\approx 3 \cdot 10^{-16}$ relative instability).  For a longer cavity ($L\approx0.5$ m) with a higher finesse ($\finesse\approx 2.5\cdot 10^{5}$) the effect should be over an order of magnitude less severe due to the narrower cavity linewidth and consequently sharper error signal.
+
+
+
+\FloatBarrier
+\section{Force-insensitive optical cavity}
+\label{section:force-insensitive}
+
+\subsection{Spacer geometry and material}
+
+In order to achieve thermal-noise-limited performance with a fractional length instability below $10^{-16}$, we set out to design a \emph{long} optical cavity with a spacer length of approximately $0.5$~m. With this length and the chosen spacer and mirror parameters, the cavity's thermal noise floor at 1~Hz is approximately $6 \cdot 10^{-17}$. The long cavity length means that the cavity will be very sensitive to external perturbations. Previous long reference cavities at NPL were of the `mushroom' spacer kind~\cite{Webster2007, Webster2008} or the rectangular spacer kind~\cite{Amairi2013} \added[remark={Added scale.}]{(with spacer lengths ranging from $10$ to $28$~cm)}. Shorter cavities for transportable applications have been designed using cubic spacers~\cite{Webster2011}. For the next generation of long reference cavities for ultra-high performance applications, we employ a cylindrical spacer with four small rectangular cutouts for support (Figure~\ref{figure:cavity-full-view}). The cylindrical shape offers enhanced symmetry for non-axial accelerations. The rectangular cutouts are made in order to support the structure at four points using 3.9~mm \added[remark={Added clarification.}]{diameter} Viton\footnote{Viton is the most common brand of fluoroelastomers. We use Fluoroelastomer 70 Shore A.} spheres or semi-spheres; the contact surface between the Viton and the spacer is a circle of $\sim 2$~mm diameter. This system can be made effectively insensitive to accelerations in all directions, as those detailed in \cite{Webster2007, Amairi2013, Webster2011}. The design has to ensure that the optical path length remains unchanged when a force is applied uniformly to the structure. Several geometrical parameters are investigated and optimised for this purpose, and a cavity design virtually insensitive to external forces is achieved.
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.8]{Chapters/NPL/figures/cavity.png}
+	\caption[3D view of the cavity as modelled in COMSOL]{Full 3D view of the cavity as modelled in COMSOL. The cavity features a cylindrical 0.485~m ULE spacer with a 15~mm bore to which fused silica mirrors with high reflectivity coatings are optically contacted. A ULE annulus is optically contacted to the back of the mirror to compensate the offset in CTE introduced by the mirror substrates. Four cutouts are made to the spacer cylinder in order to support the structure at four points. }
+	\label{figure:cavity-full-view}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.35]{Chapters/NPL/figures/cavity-geometry}
+	\caption[Geometrical parameters of the cavity]{3D view of one quarter of the cavity as modelled for vertical accelerations, depicting the basic geometrical design parameters. The planes of symmetry which define this ``slice'' of the whole geometry are the middle $xy$ plane and the middle $yz$ plane. The support positions $dx$, $dy$ and $dz$ are referenced with respect to the spacer's face, the middle $xz$ plane, and the middle $xy$ plane respectively.}
+	\label{figure:cavity-geometry}
+\end{figure} 
+\clearpage}
+
+\added[remark={Corrected text.}]{Doing these investigations requires developing an structural mechanics model of the cavity. To this end we develop a finite element model of the cavity using COMSOL Multiphysics}~\cite{COMSOL} (see Chapter~\ref{chap:PIs} for more details on finite element analysis). A static stress-strain model is used, because the frequency of accelerations that make a significant contribution to the frequency noise are less than 10~Hz and therefore, to a good approximation, can be considered to be at dc relative to the first structural resonance of the cavity at approximately 10~kHz. The following analysis is therefore restricted to the quasi-static response of the cavity to an applied force. The model solves for the \emph{displacement field} of the structure under external loads,
+\begin{equation}
+	\*\psi(x,y,z) \equiv \left( \begin{array}{l}							u(x,y,z)\\							v(x,y,z)\\							w(x,y,z)\end{array} \right).
+\end{equation}
+The cavity's length fluctuation $\Delta L$ can then be calculated by measuring the longitudinal displacements of the input and end mirrors, $u_{\rm{IM}}$ and $u_{\rm{EM}}$ respectively, and subtracting them, 
+\begin{empheq}[box=\fbox]{equation}
+	\Delta L \equiv u_{\rm{EM}} - u_{\rm{IM}}.
+\end{empheq}
+Note that $\Delta L$ is positive if the cavity expands (e.g., if $u_{\rm{IM}} < 0$ and $u_{\rm{EM}} > 0$, or in general $u_{\rm{EM}} > u_{\rm{IM}}$) and negative if the cavity contracts (e.g., if $u_{\rm{IM}} > 0$ and $u_{\rm{IM}} < 0$, or in general $u_{\rm{IM}} > u_{\rm{EM}}$).
+
+We consider constant accelerations in all three directions ($z$, vertical; $x$, longitudinal (optical); and $y$, transverse). For vertical accelerations we only need to model a $1/4$ section of the cavity, exploiting the symmetry of the geometry in order to reduce computation time (Figure~\ref{figure:cavity-geometry}). For longitudinal and transverse accelerations, $1/2$ models are sufficient (with $zy$ and $zx$ middle symmetry planes respectively). The cavity is constrained not to move normal to the surfaces defined by the symmetry boundary conditions, thus only symmetric solutions are obtained. The 2 mm support points located at the rectangular cutouts are constrained not to move in the vertical direction. The relevant material properties for the cavity are listed in Table~\ref{table:materials}. 
+
+
+\begin{table}[!b]
+\centering
+\begin{tabular}{ ccc }
+\toprule
+& ULE & Fused Silica \\
+\midrule
+Poisson's ratio & 0.17 & 0.17 \\
+Young's modulus & 67.7 GPa & 73.1 GPa \\
+Density & 2210 kg/m$^3$ & 2203 kg/m$^3$ \\
+\bottomrule
+\end{tabular}
+\caption{Mechanical properties of ULE (ultra-low expansion TiO$_2$-doped silica glass) and fused silica at room temperature.}
+\label{table:materials}
+\end{table}
+
+The displacement of the mirrors and their tilting angle are evaluated from a set of points defined along vertical and horizontal cut lines in the front of the mirror (the surface contacted to the spacer). Tilting angle is important because it has a second order effect on the cavity length change. Figure \ref{figure:cavity-geometry} depicts the geometrical parameters of the cavity.
+
+
+\FloatBarrier
+\subsection{Spacer structural mechanics}
+\label{section:spacer-mechanics}
+
+The behaviour of the cavity structure under the action of external forces is explained through the combination of two effects: the Poisson effect and mirror tilt.
+
+\begin{figure}[t!]
+\centering
+	\includegraphics[scale=0.13]{Chapters/NPL/figures/poisson-effect.jpg}
+	\caption[Poisson effect deformation]{Deformation of a cube subject to a vertical force for different positions of a vertical supporting plane: (a) supported at the bottom; (b) supported at the top; (c) supported at the middle. The original shape of the cube is indicated by the frame lines. {Shade indicates normalised displacement in either of the two directions transverse to the applied acceleration, from 0 (white) to 1 (black).}}
+	\label{figure:poisson_effect}
+\end{figure}
+
+The Poisson effect consists on the expansion or contraction of the structure under load in the two directions orthogonal to the direction of the applied force. For example, when the spacer is compressed along $z$ due to a vertical force, it expands along $x$ and $y$, therefore directly modifying the cavity length in the optical axis $x$. The Poisson's ratio measures the ratio of transverse expansion to expansion in the direction of the applied acceleration (its value is 0.17 in all directions for both ULE and fused silica). Under a vertical acceleration the spacer contracts vertically if it is resting on its base (expanding on $x$ and $y$), or expands if it is being held at the top (contracting on $x$ and $y$). If the spacer is supported at an arbitrary $z$ plane, it will contract above said plane ($x$ and $y$ expansion) and expand below it ($x$ and $y$ contraction).
+
+See \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:poisson_effect} for an example Poisson deformation of a cube being held at a plane normal to the direction of the applied acceleration. There is a certain position of the supporting plane along $z$ for which the expansion and contraction in the $x$ axis cancel out, resulting in an overall zero displacement of the cube in that axis. The cylindrical spacer, being supported at four points lying on a plane normal to the vertical, will behave similarly to the cube. The position $dz$ of this plane relative to the middle $xy$ plane can be adjusted to cancel the relative displacement of the mirror in the optical axis due to this effect.
+
+The structure also bends about the supporting points, as depicted in Figure~\ref{figure:spacer_bending}, which causes a tilt of the end faces of the spacer and hence of the mirrors. Depending on the longitudinal positions of the supports, the mirrors will tilt outwards or inwards, and depending on their radii of curvature this will cause an overall expansion or contraction of the optical path length. There exists a certain position of the supports along the optical axis for which the length change due to mirror tilt cancels out. \added[remark={Added reference.}]{This effect is well-known in beam physics~\cite{Airy1845}, and the positions of the supports at which the effect cancels are known as the {\em Airy points}~\cite{Phelps1966}.}
+
+\begin{figure}[t!]
+\centering
+	\vspace*{0.5cm}
+	\includegraphics[scale=0.13]{Chapters/NPL/figures/spacer-bending.jpg}
+	\caption[Tilting deformation of the cavity]{Deformation of a rectangular spacer under a vertical force for different axial positions of the supports: (a) supported at the ends; (b) supported at the middle; (c) supported at the Airy points where tilt-induced length changes cancel. The original shape of the block is indicated by the frame lines. Shade indicates normalised longitudinal displacement from 0 (white) to 1 (black).}.
+	\label{figure:spacer_bending}
+\end{figure}
+
+The induced mirror tilt causes a second order cavity length change~\cite{Siegman}. A tilt $\theta_1$ of the input mirror and $\theta_2$ of the end mirror with respect to the vertical causes the centre of the optical axis to shift by $\Delta z_1$ and $\Delta z_2$ with respect to the input and end mirrors respectively, with the optical axis shifting by an angle $\Delta \theta = (\Delta z_2 - \Delta z_1)/L$ overall. The modified cavity length will be
+\begin{equation}
+L'=L+\Delta L_{\text{tilt}} = \frac{\Delta z_2 - \Delta z_1}{\sin(\Delta \theta)},
+\end{equation}
+with
+\begin{align}
+	\Delta z_1 &= \frac{g_2}{1-g_1g_2} L \theta_1 + \frac{1}{1-g_1g_2} L \theta_2, \\
+	\Delta z_2 &= \frac{1}{1-g_1g_2} L \theta_1 + \frac{g_1}{1-g_1g_2} L \theta_2, \\
+	\Delta \theta &= \frac{\Delta z_2 - \Delta z_1}{L} = \frac{(1-g_2)\theta_1 - (1-g_1)\theta_2}{1-g_1g_2}.
+\end{align}
+Note that for fixed $g_{1,2}$ the sensitivity to mirror tilt scales with $L$. Also note that if one of the mirrors is plane ($g_1=1$ or $g_2=1$), the length fluctuation becomes sensitive only to the tilt of that mirror. We can get an idea of the order of magnitude of the length fluctuations due to tilt by using a small angle approximation on $\sin(\Delta \theta)$, which yields
+\begin{equation}
+	\Delta L_{\text{tilt}} \simeq \frac{L \theta^2 (g_2-g_1)^2}{2(1-g_1g_2)^2}.
+\end{equation}
+As $\Delta L_{\text{tilt}} \propto \theta^2$, and $\theta$ is typically in the order of $10^{-9}$~rad, this effect in itself is of no concern as the resulting length fluctuation lies below the cavity's thermal noise floor. However, the problem resides in our ability to perfectly align the mirrors within the faces of the spacer to begin with. If one of the mirrors is offset from the centre of the spacer face by $\Delta r$, then a tilt $\theta$ of one of the mirrors will cause a first order length fluctuation $\Delta L _{\text{tilt}}\sim \theta \Delta r$, which is a more severe effect that will be investigated further. In order to make the cavity insensitive to accelerations at the required levels, we need a configuration which results in nearly zero net displacement of the mirrors taking into account possible offsets of the mirror with respect to the centre of the spacer face.
+
+
+\FloatBarrier
+\subsection{Model for the force-induced length fluctuations}
+
+We can express the cavity's relative length fluctuations due to an external force as the sum of two terms: one accounting for the deformation due to the Poisson effect, and another due to mirror tilt,
+\begin{equation}
+\frac{{\Delta L}}{L} \equiv {\left( {\frac{{\Delta L}}{L}} \right)_{{\rm{Poisson}}}} + {\left( {\frac{{\Delta L}}{L}} \right)_{{\rm{Tilt}}}} \equiv \mathcal{P} + \mathcal{T}.
+\label{equation:hookeslaw}
+\end{equation}
+where the terms $\mathcal{P}$ and $\mathcal{T}$ represent the contributions of the two effects to the overall relative length change of the cavity when it is subject to a small acceleration. This description is a useful picture for the treatment that follows. It should be noted, however, that ultimately cross terms must exist. For example, the displacement induced by the Poisson effect will also produce a small tilt of the mirrors.
+
+\afterpage{
+\clearpage
+\begin{figure}[t!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/deformation-3d.pdf}
+\caption[Deformation of the cavity under a vertical force, 3D view]{Cavity structure deformed under a vertical acceleration of 1~$g$ (vertical displacement scaled by $10^5$). Colour indicates longitudinal displacement.}
+\label{figure:deformation-3d}
+\end{figure}
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/deformation-2d.pdf}
+\caption[Deformation of t he cavity under a vertical force, section view]{Section view of the cavity's middle $xz$ plane showing the deformation due to a vertical acceleration of 1~$g$ (vertical displacement scaled by $10^6$). Colour indicates longitudinal displacement. Note how the longitudinal length change at the location of the mirrors is very low due to the optimised support positions.}
+\label{figure:deformation-2d}
+\end{figure}
+\clearpage}
+
+For small accelerations the induced deformations are linear and proportional to the magnitude of the acceleration. Let $(a_x,a_y,a_z)$ be the acceleration vector applied to the cavity. The two contributions to the cavity's length change are, to first order~\cite{Millo2009}
+\begin{empheq}[box=\fbox]{align}
+\mathcal{P} & \approx a_x k_x + a_y k_y + a_z k_z, \\
+\mathcal{T} & \approx a_x \kappa_x \Delta r_z + a_y \kappa_y \Delta r_y + a_z \kappa_z \Delta r_z.
+\label{equation:deltal}
+\end{empheq}
+where $k_{x,y,z}$ and $\kappa_{x,y,z}$ are the acceleration sensitivity and tilt sensitivity coefficients respectively, and $\Delta r_j$ is the small displacement of the mirror from the centre of the spacer face in the $j$ direction (note that mirror tilt only contributes to the overall length change if $\Delta r_y > 0$ or $\Delta r_z > 0$). 
+
+Let $dx$ and $dz$ be the longitudinal and vertical position of the supports respectively (see Figure~\ref{figure:cavity-geometry}). Through the intuition presented in the previous section we know that, under a vertical acceleration, adjusting $dz$ helps compensate for the Poisson effect contribution, while adjusting $dx$ helps compensate for mirror tilt. We confirm this via simulations in which we vary $dx$ and $dz$ and measure the distance between the displaced mirror centres and the mirror tilt angles. We also see that under longitudinal and transverse accelerations, the Poisson effect has a negligible contribution to the overall length change ($k_{x,y} \approx 0$). As for the tilt-induced length changes, we see that for vertical and transverse accelerations they can be compensated by adjusting $dx$, while for longitudinal accelerations they can be compensated by adjusting $dz$. We treat each coefficient as approximately dependent only on its primary compensating parameter (see Table~\ref{table:acceleration-tilt}). This is not an unreasonable assumption as far as we can tell from all the support configurations we simulated.
+
+\afterpage{
+\begin{table}[t!]
+\centering
+\begin{tabular}{ ccc }
+\toprule
+ & Acceleration & Tilt \\
+\midrule
+Vertical & $k_z(dz)$ & $\kappa_z(dx)$ \\
+Transverse & $k_y \approx 0$ & $\kappa_y(dx)$ \\
+Longitudinal & $k_x \approx 0$ & $\kappa_x(dz)$ \\
+\bottomrule
+\end{tabular}
+\caption{Acceleration and tilt sensitivity coefficients in each direction. These coefficients measure the cavity's relative length change response to applied forces. The acceleration sensitivity coefficients measure the cavity's response to the deformation induced by the Poisson effect, which is negligible for longitudinal and transverse accelerations. The tilt terms only result in a first order length change if the mirror is offset from the centre of the spacer face. We take each coefficient as approximately dependent only on the parameter that is used to compensate the respective effect.}
+\label{table:acceleration-tilt}
+\end{table}}
+
+These coefficients determine the shape of the relative length fluctuations $\frac{\Delta L}{L}$ in the $(dx,dz)$ parameter space. As we will soon see, there is a region in this space where $\Delta L$ has a zero crossing. In that region we venture to write $k_{x,y,z} \approx 0$ and $\kappa_{x,y,z} \approx 0$, as the cavity becomes virtually insensitive to forces in all directions, even for offset mirrors. Moreover we are interested in the gradients of the coefficients near this region of null sensitivity, i.e., on the slopes of $k_z(dz)$, $\kappa_z(dx)$, $\kappa_y(dx)$ and $\kappa_x(dz)$, which provide information about the system's sensitivity to $dx$ and $dz$ deviations. The acceleration sensitivities $k_j$ have units $(\text{g}^{-1})$, and their gradients have units $(\text{g}^{-1} \text{m}^{-1})$. The tilt sensitivities $\kappa_j$ have units $(\text{g}^{-1} \text{m}^{-1})$ and their gradients have units $(\text{g}^{-1}\text{m}^{-2})$. In its final, optimised configuration, the cavity's support positions $dx$ and $dz$ will be chosen so that they give nearly zero length change and also minimise the acceleration and tilt sensitivity gradients.
+
+Note that despite the fact that it is possible to achieve a virtually force-insensitive configuration due to the $\Delta L = 0$ region in the $(dx, dz)$ space, in reality the cavity will have a residual acceleration sensitivity owing to machining tolerances of the spacer and imperfections of the mounting system. The residual acceleration sensitivity in all directions should be characterised in the final system, and its impact on the relative fluctuations of the cavity's resonances assessed given the vibration noise levels the cavity is subject to. Assuming a typical vibration noise at the cavity of 1~$\mu$g, the acceleration sensitivity should be below $10^{-10}$ to achieve thermal-noise-limited performance. An active vibration isolation system needs to be implemented to procure such a low-vibration-noise environment for the cavity (see Section~\ref{section:vibrations}).
+
+\FloatBarrier
+\section{Optimisation of the support positions}
+\label{section:optimising-support-positions}
+
+\subsection{Probing the $(dx,dz)$ parameter space}
+
+\begin{table}[b!]
+\centering
+\begin{tabular}{ lr }
+\toprule
+Spacer length & 0.485 m \\
+Spacer diameter $(D)$~${\dagger}$ & 15 cm \\
+Cutout depth $(dl)$~${\dagger}$ & 20 mm \\
+Cutout width $(dh)$~${\dagger}$ & 40 mm \\
+Bore diameter $(d)$ & 15 mm \\
+Substrate thickness $(d_{\rm{sb}})$ & 6.35 mm \\
+Mirror diameter $(d)$ & 25.4 mm \\
+Annuli outer diameter~${\dagger}$ & 25.4 mm \\
+Annuli inner diameter~${\dagger}$ & 14 mm \\
+Annuli thickness~${\dagger}$ & 5 mm \\
+Support area diameter & 2 mm \\
+Vent hole diameter & 5 mm \\
+Longitudinal support position $(dx)$~${\dagger}$ & unknown \\
+Vertical support position $(dz)$~${\dagger}$ & unknown \\
+\bottomrule
+\end{tabular}
+\caption{Geometrical configuration of the cavity for initial modelling (See Figure~\ref{figure:cavity-geometry}). The ULE annuli that is optically contacted to the back surfaces of the mirrors is explained in Section~\ref{section:temperature-fluctuations}. Some of these geometrical parameters are inherited from previous reference cavities at NPL, and others are new design choices (e.g., the initial spacer length and diameter). Parameters followed by a ${\dagger}$ dagger symbol will be explored and optimised in the model. The length of the spacer has already been optimised in Section~\ref{section:ROC-and-L}.}
+\label{table:geometry}
+\end{table}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.8]{Chapters/NPL/figures/vertical-dx-dz.pdf}
+\caption[Relative length fluctuations in the $dx-dz$ parameter space]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a vertical force of 1~$g$ (colour) in {the parameter spacer of the longitudinal $dx$ and vertical $dz$ support positions}. The length fluctuation $\Delta L$ has a zero crossing in the black coloured region. Below the black region (warm colours) the applied acceleration induces a positive length change (the cavity expands), whereas above the black region (cool colours) it induces a negative length change (the cavity contracts).}
+\label{figure:vertical-dx-dz}
+\end{figure}}
+
+In order to find a force insensitive configuration, the position of the supports is varied in the simulations. Table~\ref{table:geometry} lists the geometrical parameters of the model. See Figures~\ref{figure:deformation-3d} and~\ref{figure:deformation-2d} for example simulations under vertical forces (note that the vertical displacement has been scaled). The model solves for the 3D displacement field in the cavity, as the assembly (spacer, mirrors and annuli) is elastically deformed due to an applied force of 1~$g$ in the vertical direction.
+
+To study the response of the cavity in the $(dx,dz)$ parameter space, a 2D parameter sweep is performed in COMSOL (Figure~\ref{figure:vertical-dx-dz}). The black points correspond to simulations where the relative length fluctuations lay within the interval 
+\[ [-5\cdot 10^{-11},5\cdot 10^{-11}]~(g^{-1}).\] 
+In this region the specific deformation of the cavity assembly results in an overall zero change of cavity length, i.e., a zero crossing of $\Delta L$. Mounting the cavity using values of the support positions $dx$ and $dz$ within this region make it insensitive to vertical forces.
+
+The results shown in \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:vertical-dx-dz} suggest that the region $\Delta L = 0$ is a curve in this space. As anticipated, simulations show that for perfectly centred mirrors the tilt contribution is negligible and thus adjusting $dz$ is paramount to compensate for length change: no matter what value of $dx$ is chosen, the cavity can be made force insensitive by choosing $dz$ adequately, while the opposite is not true. Thus, the value of $dz$ has to be carefully chosen within a certain interval so that obtaining a zero crossing of $\Delta L$ is guaranteed.
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+  \centering
+  \includegraphics[scale=0.96]{Chapters/NPL/figures/vertical-dx.pdf}
+  \caption[Relative length fluctuations vs $dx$]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a vertical force of 1~$g$ as a function of the longitudinal support position $dx$ for different values of the vertical support position $dz$. Changing $dx$ for a given $dz$ does not guarantee that the cavity can be made insensitive to accelerations.}
+\label{figure:vertical-dx}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+  \centering
+  \includegraphics[scale=0.96]{Chapters/NPL/figures/vertical-dz.pdf}
+  \caption[Relative length fluctuations vs $dz$]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a vertical force of 1~$g$ as a function of the vertical support position $dz$ for different values of the longitudinal support position $dx$. By changing $dz$ for a given $dx$, the cavity can always be made insensitive to accelerations.}
+\label{figure:vertical-dz}
+\end{figure}
+\clearpage}
+
+Figures~\ref{figure:vertical-dx} and~\ref{figure:vertical-dz} are different representations of the same information presented in Figure~\ref{figure:vertical-dx-dz}, but it is helpful to visualise the behaviour of $\Delta L$ with $dx$ and $dz$ separately. Note how adjusting $dx$ for a given $dz$ does not necessarily make the cavity force insensitive (Figure~\ref{figure:vertical-dx}), while adjusting $dz$ for a given $dx$ does it. Unfortunately the parameter $dz$ will be fixed in the final cavity design, while $dx$ can be adjusted after the fact by changing the position of the supporting Viton spheres within the spacer cutouts. Fortunately, choosing a value of $dz$ within a certain interval $(dz_0,dz_1)$ will guarantee that $\Delta L$ has a zero crossing for the design range of $dx$.
+
+To estimate the effect of mirror tilt we simulate cases in which the mirrors are not centred in the faces of the spacer, but displaced by a certain vertical offset $\Delta r_z$, which causes a shift of the optical axis and induces a cavity length change. We do this for a fixed $dz \in (dz_0,dz_1)$ as we change $dx$ (Figure~\ref{figure:mirror-offset}). We can see that as $dx$ approaches what we shall call the Airy point $dx_{\text{Airy}}$ the tilt effect cancels. This is the case for both vertical and transverse accelerations, i.e., $\kappa_z (dx_{\text{Airy}}) \approx 0$ and $\kappa_y (dx_{\text{Airy}})\approx 0$. Unfortunately, as we will see in the next section, the Airy point changes slightly depending on the direction of the applied acceleration. This means that when we fix $dx$ to the Airy point for vertical forces, there will be an unavoidable length change due to transverse forces if the optical axis is not perfectly centred. The same goes for longitudinal accelerations, where tilt is compensated for with $dz$ instead of $dx$.
+
+The Airy point for vertical forces can be represented as a vertical line $dx=dx_{\text{Airy}}$ in Figure~\ref{figure:vertical-dx}. We know that this line will eventually intersect the $\Delta L = 0$ curve for some value $dz_{\Delta L = 0} \in (dz_0,dz_1)$. And in fact, we know that at this point the vertical tilt sensitivity coefficient will be nearly zero. The support positions $(dx_{\text{Airy}},dz_{\Delta L = 0})$ will make the cavity insensitive to vertical forces, as it is compensated for both the Poisson effect and the mirror tilt contributions to length change.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/mirror-offset.pdf}
+\caption[Length fluctuations vs $dx$ for offset mirrors (vertical acceleration)]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a vertical force of 1~$g$ as a function of the longitudinal support positions for different vertical offsets $\Delta r_z$ of the mirrors with respect to the centre of the spacer face. The tilt-induced length change is compensated at the so-called Airy point $dx=dx_{\text{Airy}}$.}
+\label{figure:mirror-offset}
+\end{figure} 
+
+
+\FloatBarrier
+\clearpage
+\subsection{Transverse and longitudinal accelerations}
+\label{section:transverse-longitudinal}
+
+In the previous section we determined optimal support positions which make the cavity insensitive to vertical forces, $(dx_{\text{Airy}},dz_{\Delta L = 0})$. In this section we carry out simulations to confirm that the resulting configuration is also insensitive to forces in the transverse and longitudinal directions to the desired levels. For transverse accelerations the model considers only one half of the cavity geometry as divided by the middle symmetry $yz$ plane, with a symmetry boundary condition defined on that plane. Figure~\ref{figure:transverse} shows the resulting cavity length fluctuations when the system is subject to a transverse acceleration of 1~$g$. As we can see, the length fluctuations become significant only if the optical axis is shifted. For perfectly centred mirrors the cavity is virtually insensitive to transverse forces at the level we are concerned with. With this, we confirm that transverse accelerations only contribute to the fractional length change through the respective tilt term $k_y \approx 0$. 
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/NPL/figures/transverse.pdf}
+\caption[Length fluctuations vs $dx$ for offset mirrors (transverse acceleration)]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a transverse acceleration of 1~$g$ as a function of axial support positions for different horizontal offsets $\Delta r_y$ of the mirrors and two spacer diameters. The tilt-induced length change cancels at the Airy point $dx=dx_{\text{Airy}}$, which is slightly different depending on the direction of the applied acceleration and the diameter of the spacer.}
+\label{figure:transverse}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+\includegraphics[scale=0.9]{Chapters/NPL/figures/longitudinal.pdf}
+\caption[Length fluctuations vs $dx$ for offset mirrors (longitudinal acceleration)]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a longitudinal acceleration of 1~$g$ as a function of the longitudinal support positions for different vertical offsets $\Delta r_z$ of the mirrors. This simulation reaches numerical error for the mesh size used. It is repeated in Section~\ref{section:optimal-configuration} with a higher density mesh.}
+\label{figure:longitudinal}
+\end{figure}}
+
+As expected, the tilt cancels at the Airy point, however we find that the position of the Airy point is slightly dependent on the direction of the applied force. Our simulations show a difference of about 2.5~mm when considering vertical and transverse forces, which will inevitably result in some length change for transverse forces if $dx$ is set to the Airy point obtained for vertical forces (as will be the case) and if $\Delta r_y > 0$. This may be due to how the cutouts break the cylindrical symmetry of the spacer, and we suspect this effect would be much more severe in rectangular or mushroom spacer cavities. We also find a small dependence of the Airy point with spacer diameter $D$, which might be due to the same cause. Note that the slope of $\frac{\Delta L}{L} (dx)$ near $dx_{\text{Airy}}$ is larger for the smaller spacer diameter $D$, suggesting that the transverse tilt sensitivity gradient decreases with $D$.
+
+ For longitudinal accelerations the model consists of one half of the cavity as divided by the middle $xz$ plane, plus a symmetry boundary constraint on that plane. Similarly to transverse accelerations, Figure~\ref{figure:longitudinal} confirms that the resulting length fluctuations when the system subject to a longitudinal force of 1~$g$ are nearly zero unless there is some vertical offset $\Delta r_z$ of the mirrors. In this case tilt cannot be cancelled by placing $dx$ at the Airy point, as this tilt can only be compensated by adjusting $dz$. However the effect is very small and in fact the simulations reach numerical error with the mesh size used.
+
+\FloatBarrier
+\clearpage
+\subsection{Further optimisation of the spacer geometry}
+\label{section:spacer-diameter}
+
+Having achieved a force insensitive configuration through the optimisation of the support positions, we are now interested in learning what the optimal spacer diameter and cutout dimensions are. To optimise these parameters, we look at the gradient of $\frac{\Delta L}{L}$ with $dx$ and $dz$ (i.e., the gradients of $k_z(dz)$, $\kappa_z(dx)$, $\kappa_y(dx)$ and $\kappa_x(dz)$). This will allow us to establish a configuration that is not only force insensitive, but also has low susceptibility to $dx$ and $dz$ deviations. After each step of this second-stage optimisation, the acceleration and tilt sensitivities change, and thus the optimal support positions $(dx_{\text{Airy}},dz_{\Delta L = 0})$ have to be re-computed.
+
+First we obtain the gradient of $k_z$ by performing fits of $\frac{\Delta L}{L}$ vs $dz$ for perfectly centred mirrors. We then obtain the gradients of $\kappa_{x,y,z}$ by measuring mirror tilt as a function of the corresponding compensating parameter ($dx$ in the vertical and transverse directions and $dz$ in the longitudinal). In each optimisation step the procedure is: 
+($i$) build the geometry with the relevant parameter values;
+($ii$) find the vertical Airy point $dx_{\text{Airy}}$ by introducing a small vertical optical axis shift;
+($iii$) fix $dx$ to $dx_{\text{Airy}}$ and find the corresponding $dz_{\Delta L = 0}$;
+($iv$) fix the supports at $(dx_{\text{Airy}},dz_{\Delta L = 0})$ and measure the gradients.
+
+The simulations show that changing $D$ contributes to both the acceleration and tilt sensitivity gradients, but changing $dl$ has negligible impact on mirror tilt and only contributes to the acceleration sensitivity gradient. Additionally, we see that changing the cutout width, $dh$, has a negligible effect overall. Thus, we will first optimise $dl$ to the value that results in the lowest $k_z$ gradient and is feasible, and then investigate how the gradients of both $k_z$ and $\kappa_j$ change with $D$.
+
+\begin{figure}[b!]
+\centering
+\includegraphics[scale=0.975]{Chapters/NPL/figures/D-dl-optimisation.pdf}
+\caption[Optimising cutout depth and spacer diameter]{Vertical acceleration sensitivity gradient for different values of the spacer cutout depth (a); the smaller the cut the less susceptible the system is to $dz$ deviations. Vertical acceleration (b) and tilt (c) sensitivity gradients for different values of the spacer diameter $D$.}
+\label{figure:D-dl-optimisation}
+\end{figure}
+
+Figure~\ref{figure:D-dl-optimisation}~a shows that the gradient of $k_z$ increases approximately linearly with cutout depth $dl$, and thus smaller cutouts will make the system less sensitive to deviations in $dz$ or machining imperfections affecting the vertical positions of the supports. We set $dl = 5$~mm, which we regard to as the minimal cutout depth required to be able to safely and easily mount the cavity in its supports by hand; and set the cutout width to 20~mm in order to allow enough space for adjustment of the longitudinal support positions, \added[remark={Added clarification.}]{as it is not a sensitive parameter}. We also find that the value of $dz_{\Delta L = 0}$ increases linearly with cutout depth.
+
+For the chosen cutout dimensions we carry out simulations changing the diameter of the spacer $D$ and measure the gradients of $k_z$ and $\kappa_{x,y,z}$ \added[remark={Added figure reference.}]{(Figure~\ref{figure:D-dl-optimisation}~b-c)}. For the gradients of the tilt sensitivities we measure the longitudinal displacement of an array of points along a vertical cut line at the surface of the mirror as we change $dx$ (or $dz$ in the case of longitudinal accelerations), or along a horizontal cut line in the case of transverse accelerations. We then perform linear fits for each set of points and extract the angle of inclination of the mirror from the slope of the fit. A second fit of the angle of inclination with respect to $dx$ (for vertical or longitudinal accelerations) or $dz$ (for transverse accelerations) will yield the corresponding tilt sensitivity gradient.
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.85]{Chapters/NPL/figures/sensitivity_tilt.pdf}
+\caption[Acceleration and tilt sensitivity gradients vs spacer diameter]{Gradients of the vertical acceleration sensitivity and the tilt sensitivities (the latter multiplied by $\Delta r=1$ mm to so that they can be compared against the former).}
+\label{figure:sensitivity_tilt}
+\end{figure}
+
+To be able to compare the acceleration and tilt sensitivity gradient terms in one plot, we assume a rather large offset of the optical axis of $\Delta r = 1$~mm (Figure~\ref{figure:sensitivity_tilt}). The gradients of $k_z$ and $\kappa_x$ increase with $D$, while the gradients of $\kappa_z$ and $\kappa_y$ decrease. Of course, the system is more sensitive to $dz$ deviations due to the direct length change induced by $k_z$ compared to the indirect length change caused by tilt. Even for a large mirror offset of 1~mm, the tilt contribution to the total sensitivity is small. The system is overall more sensitive to tilt the smaller the spacer diameter is, as expected. In this case, with $\Delta r = 1$~mm, the total sensitivity gradient remains approximately constant at $\approx 10^{-10}$~(g$^{-1}$mm$^{-1}$). In the end we choose a spacer diameter of 10~cm where we believe there will be a good trade off between sensitivity to $dx$ and to $dz$ deviations.
+
+\FloatBarrier
+\subsection{Optimal configuration}
+\label{section:optimal-configuration}
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.8]{Chapters/NPL/figures/vertical-dx-dz-final.pdf}
+\caption[Relative length fluctuations in the $dx-dz$ parameter space (optimised)]{Relative length fluctuations $\frac{\Delta L}{L}$ due to a vertical force of 1~$g$ (colour) in the $dx-dz$ parameter spacer. This model features a 10~cm spacer with 5~mm cutouts with rounded edges, 5~mm vent holes, mirrors and mirrors annuli. In each simulation the mesh used consisted of a starting free tetrahedral mesh using COMSOL's physics-controlled Normal mesh option, plus three iterations of adaptive mesh refinement.}
+\label{figure:vertical-dx-dz-final}
+\end{figure}
+
+We have established a final spacer diameter of 10~cm, as well as a final cutout depth of 5~mm. In this section we carry out final simulations using these parameters and more realistic cutouts with rounded edges due to the particular machining technique that will be used. We also employ higher density meshes (i.e., meshes with a larger number of nodes) in order to increase the accuracy of the simulations and to determine the final support positions and the resulting acceleration and tilt sensitivities and sensitivity gradients.
+
+We repeat the $(dx,dz)$ parameter sweep in COMSOL (Figure~\ref{figure:vertical-dx-dz-final}). In order to find the vertical Airy point we introduce a vertical force and vertical offsets $\Delta r_z$ of the mirrors (Figure~\ref{figure:dx-optimisation-final}), to obtain
+\begin{empheq}[box=\fbox]{equation}
+dx_{\text{Airy}} = 101.32~\text{mm}
+\end{empheq}
+about 1~mm away from the nominal position for a rectangular bar, given by $dx_{\text{Airy}} = L\left( \frac{1}{2}-\frac{\sqrt{3}}{6} \right)$~\added[remark={Added reference.}]{\cite{Phelps1966}}. We fix the longitudinal support positions to $dx_{\text{Airy}}$ and vary $dz$ to find 
+\begin{empheq}[box=\fbox]{equation}
+	dz_{\Delta L = 0} = 2.20~\text{mm}
+\end{empheq}
+and an acceleration sensitivity gradient of $60.7 \times 10^{-12}~(\text{g}^{-1}\text{mm}^{-1})$.
+ 
+We then fix the vertical support position to $dz_{\Delta L = 0}$ and vary $dx$ as we evaluate the tilt angle of the mirror, finding that it cancels at $dx=101.13$~mm, a deviation of 190~$\mu$m with respect to the previous step. This yields a residual vertical acceleration sensitivity of $\pm 7 \cdot 10^{-12}~(g^{-1})$.
+
+The system is second-order sensitive to transfer forces through the tilt term, due to the asymmetry between the vertical Airy point (to which we set the longitudinal support positions) and the transverse Airy point (Figure~\ref{figure:transverse-final}). We measure an offset of the Airy points of 2.53~mm, which yields a transverse sensitivity of $\pm 1.8 \times 10^{-11}~(g^{-1})$ at $\Delta r_y = \pm 0.1~$mm (the estimated precision of the alignment of the mirror with the optical contacting technique). Similarly, the system is second-order sensitive to longitudinal forces, with a longitudinal sensitivity of $\pm 5.1 \times 10^{-12}~(g^{-1})$ at $\Delta r_z = \pm 0.1~$mm. See Table~\ref{table:summary} for a summary of the final mechanical properties of the optimised force-insensitive cavity.
+
+\begin{figure}
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/dx-optimisation-final.pdf}
+\caption[Length fluctuations vs $dx$ for offset mirrors (vertical acceleration), optimised cavity]{Relative length fluctuations $\frac{\Delta L}{L}$ under a vertical force of 1~$g$ as a function of the axial support position and for different vertical offsets $\Delta r_z$ of the mirrors. The curves intersect at the vertical Airy point $dx_{\text{Airy}}=101.32$~mm where the tilt contribution to the overall cavity length change cancels.}
+\label{figure:dx-optimisation-final}
+\end{figure}
+ 
+\begin{figure}
+\centering
+\includegraphics[scale=0.9]{Chapters/NPL/figures/transverse-final.pdf}
+\caption[Length fluctuations vs $dx$ for offset mirrors (transverse acceleration), optimised cavity]{Relative length fluctuations $\frac{\Delta L}{L}$ under a transverse force of 1~$g$ as a function of the axial support position and for typical horizontal offsets of the mirror of $\pm 0.1~$mm. The transverse tilt contribution cancels at the transverse Airy point, which we estimate is 2.53~mm away from the vertical Airy point to which we set the cavity.}
+\label{figure:transverse-final}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/longitudinal-final.pdf}
+\caption[Length fluctuations vs $dx$ for offset mirrors (longitudinal acceleration), optimised cavity]{Relative length fluctuations $\frac{\Delta L}{L}$ under a longitudinal force of 1~$g$ as a function of the axial support position and for typical vertical offsets of the mirror of $\pm 0.1~$mm. The longitudinal tilt contribution cannot be compensated for by adjusting $dx$.}
+\label{figure:longitudinal-final}
+\end{figure}
+
+\begin{table}[!b]
+\centering
+\begin{tabular}{ cc }
+\toprule
+$dx_{\text{Airy}}$ & 101.32 mm \\
+$dz_{\Delta L = 0}$ & 2.20 mm \\
+$k_{z}$ residual & $\pm 7 \cdot 10^{-12}~(g^{-1})$ \\
+$\kappa_y \cdot 0.1~$mm & $\pm 1.8 \cdot 10^{-11}~(g^{-1})$ \\
+$\kappa_x \cdot 0.1~$mm & $\pm 5.1 \cdot 10^{-12}~(g^{-1})$ \\
+$\partial k_z / \partial dz$ & $60.7 \cdot 10^{-12}~(g^{-1}\text{mm}^{-1})$ \\
+$\partial \kappa_z / \partial dx$ at $\Delta r_z=0.1$~mm & $1.9 \cdot 10^{-12}~(g^{-1}\text{mm}^{-1})$ \\
+$\partial \kappa_y / \partial dx$ at $\Delta r_y=0.1$~mm & $1.7 \cdot 10^{-12}~(g^{-1}\text{mm}^{-1})$ \\
+$\partial \kappa_x / \partial dz$ at $\Delta r_z=0.1$~mm & $1.5 \cdot 10^{-12}~(g^{-1}\text{mm}^{-1})$ \\
+\bottomrule
+\end{tabular}
+\caption{Values of the acceleration and tilt sensitivities and their gradients at the final support positions $(dx_{\text{Airy}}, dz_{\Delta L = 0})$. All the coefficients tend to zero at this point as $\Delta L \rightarrow 0$. Their gradients measure the sensitivity to $dx$ and $dz$ deviations. $k_y$ and $k_x$ are given for a 1~mm offset of the optical axis.}
+\label{table:summary}
+\end{table}
+
+
+\FloatBarrier
+\clearpage
+\subsection{Balanced support forces}
+\label{section:balanced-support-forces}
+
+An additional challenge that rises when designing long cavities are the effects of inhomogeneous mounting forces. Since the cavity is supported by four points the support plane is over-constrained, and thus the distribution of the forces depends sensitively on mechanical tolerances. Due to its dimensions ($L=0.485$~mm and $D=100$~mm) and high mass ($8.2$~kg), the system becomes very sensitive to small differences of the loading forces acting on each support.
+
+Ideally when the system is subject to a longitudinal, transverse or vertical force, all supports experience the same load and exert an equal reaction force. This homogeneous loading leads to the deformation of the structure that we have studied so far. But in practice there will be force differences between the mounting points (e.g., due to height imperfections of the support posts or machining imperfections of the spacer). As a result the Viton spheres will be compressed differently, which will lead to an asymmetric deformation of the spacer, and hence to an additional length change.
+
+To determine quantitatively how a force imbalance induces cavity length fluctuations, we simulate the system under accelerations in each direction for different supporting configurations. We can simulate a 100\% force imbalance between two pairs of supports by setting a fixed constraint on one pair and no constraints on the other, and obtain different imbalance ratios by applying different boundary loads to the free pair with direction opposite to the applied acceleration. There are two extreme cases: 100\% force imbalance between rear and front supports (preserving symmetry in the $xz$ plane) and 100\% imbalance between the lateral pairs of supports (preserving symmetry in the middle $yz$ plane).
+
+For a longitudinal acceleration of 1~$g$ and a 100\% force imbalance between front and rear supports, we obtain a relative length change of $45.49 \times 10^{-9}$~$(g^{-1})$. This is the worst case scenario. Examining the other two directions or creating the imbalance between other pairs of supports yields much lower length fluctuations. Figure~\ref{figure:force-imbalance} shows the results for different force imbalance ratios.
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/force-imbalance.pdf}
+\caption[Sensitivity to inhomogeneous loading of the supports]{Relative length change $\frac{\Delta L}{L}$ under a longitudinal acceleration of 1~$g$ as a function of the relative force imbalance.}
+\label{figure:force-imbalance}
+\end{figure}
+\begin{table}[hb!]
+\centering
+\begin{tabular}{ ccccc }
+\toprule
+& \multicolumn{4}{c}{Effect of inhomogeneous loading $\frac{\Delta F}{F} \cdot 10^{-9}~(g^{-1})$} \\
+	& This work & H\"afner 2015 & Amairi 2013 & Nazarova 2006 \\
+\midrule
+Longitudinal & $45.49$ & $86.72$ & $7.4$ & $7.01$ \\
+Vertical & $1.44$ & $-$ & $0.24$ & $-$ \\
+Transverse & $1.84$ & $-$ & $-$ & $-$ \\
+\midrule
+\textbf{Mass} (kg) & $8.2$ & $6.8$ & $4.7$ & $1.1$ \\
+\bottomrule
+\end{tabular}
+\caption{Acceleration sensitivity induced by inhomogeneous loading of the supports in different experiments.}
+\label{table:inhomogeneous_loading}
+\end{table} }
+
+We see that $\frac{\Delta L}{L}$ scales linearly with $\frac{\Delta F}{F}$, where $\Delta F = F_1-F_2$, with $F_i$ the total force acting on a pair of supports, and $F$ the total force acting on the system. Assuming a typical vibration noise of 1~$\mu$g, the reaction forces need to be balanced to 1 part in $10^{3}$ in order for the cavity to reach a fractional instability below $10^{-16}$. See Table~\ref{table:inhomogeneous_loading} for a comparison of these results against past references. Our results are in good agreement with those from Nazarova et al~\cite{Nazarova2006} who estimated the effect using the same method, and in rough agreement with Amairi et al~\cite{Amairi2013} who do not explain how they estimated their values.
+
+The effect is more severe in the longitudinal direction, followed by the vertical and the transverse directions. For longitudinal accelerations a 100\% imbalance between the front and rear pairs induces the maximum length change, whereas for transverse and vertical accelerations the maximum length change is achieved for a 100\% imbalance between the lateral pairs of supports (these are the worst case scenarios), as expected.
+
+H\"afner et al~\cite{Hafner2015} use an effective three point support system by placing the four-support structure into a self-balancing mount that consists of three glass spheres; two on one end located symmetrically at a distance from the $zx$ plane; one on the other end located in the $zx$ plane. The end with two spheres prevents the structure from rotating along the $x$ axis, while the end with one sphere allows rotation, achieving automatic levelling of all four mounting posts and eliminating the effect of any loading differences, equalising the reaction forces of the supports. We adopt a very similar support system to that detailed in~\cite{Hafner2015}, with the exception that we use Viton pads instead of Viton spheres between the ultra low expansion rods and the aluminium clamps, which provides better stiffness of the support mechanism (Figure~\ref{figure:cavity-mount}). \added[comment={Added reference.}]{For more details on the mounting mechanism see~\cite{Hafner2015}.}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/cavity-mount.jpg}
+\caption[Photo of the cavity mount system]{Photo of the cavity spacer and the cavity mount system. The mount is very similar to that detailed in~\cite{Hafner2015}, with the cavity spacer being supported at four points via Viton spheres that are resting on PEEK posts. The PEEK posts are attached to a pair of aluminium clamps that are fastened to a pair of Clearceram rods for spacing (Clearceram (CCZ) is a brand of ultra low expansion glass, similar to ULE or Zerodur). To fasten the clamps to the rods we use Viton pads. The rods experience nearly zero thermal expansion at around room temperature, and decouple the cavity support points from the thermal expansion of the aluminium base plate. One of the aluminium clamps rests on a pair of glass spheres, while the other rests on just one glass sphere in the middle and is able to rotate about the optical axis, which helps balance the inhomogeneous mounting forces acting on the spacer at the support points. The glass spheres rest on conical cuts made to the aluminium base-plate.}
+\label{figure:cavity-mount}
+\end{figure}

@@ -1,0 +1,96 @@
+\usepackage[spanish,english]{babel}
+%\frenchbsetup{ReduceListSpacing=false}
+%\frenchbsetup{CompactItemize=false}
+%\frenchbsetup{StandardItemLabels=true}
+%\DecimalMathComma
+
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{ucs}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{ae,aecompl,aeguill}
+\usepackage{lmodern}
+
+\usepackage[small,labelfont={sf,bf},labelsep=quad]{caption}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{url}
+%\usepackage[pdfpagelabels,plainpages=false,urlcolor=blue]{hyperref}
+\usepackage[hidelinks]{hyperref}
+%\usepackage{natbib}
+\usepackage{cite}
+%\usepackage{coverpages}
+%\usepackage{enumerate}
+\usepackage{minitoc}
+
+\usepackage{xspace}
+\usepackage{lastpage}
+\usepackage{stmaryrd}
+
+\usepackage{graphicx}
+%\usepackage{subfigure}
+\usepackage{subcaption}
+%\usepackage[outercaption]{sidecap}
+%\usepackage{psfrag}
+\usepackage[table]{xcolor}
+\usepackage[figuresleft]{rotating}
+\usepackage{empheq}
+\usepackage{ifthen}
+\usepackage{tensor}
+\usepackage{paralist}
+\usepackage{wrapfig}
+\usepackage{array}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{extarrows}
+\usepackage{verbatim}
+\usepackage{siunitx}
+\usepackage{upgreek}
+\usepackage{multirow}
+%\usepackage[overload]{abraces} % des accolades horizontales plus élégantes
+
+\usepackage{makeidx}
+\usepackage[sectionbib]{chapterbib}
+
+\usepackage{lettrine}
+%\usepackage[section]{placeins}
+
+\usepackage{pdfpages}
+\usepackage[sf,bf,newlinetospace]{titlesec}
+\usepackage{titletoc, tocloft}
+%\titleformat{\subsubsection}{display}
+
+% Extra packages
+\usepackage{booktabs}
+\usepackage{physics}
+\usepackage{braket}
+\usepackage{longtable}
+\usepackage{rotating}
+\usepackage{tikz}
+\usepackage{blindtext}
+\let\captionwidth\undefined % for next package to load
+\usepackage{ccaption} % http://ctan.org/pkg/ccaption for figures with caption on next page
+\usepackage{placeins} % To use \FloatBarrier to output all floats which are not yet typeset
+\usepackage{float} % To use the [H] option for figures and tables
+\usepackage{afterpage}
+\usepackage{enumitem}
+\usepackage{mathtools} % for use of dcases environment (like cases but with display style)
+
+\let\mycomment\comment
+% changes v3 accepted \let\comment\relax (verbatim's comment environment).
+% changes v4 treats that \relax as "already defined".
+\csundef{comment}
+\usepackage[final]{changes}
+% changes v4 expands marked text while its keyval parser is still live.
+% A leading ~\cite then crashes. The final option prints only the kept text,
+% which is what the 2018 manuscript did, so do that directly.
+\DeclareRobustCommand{\added}[2][]{#2}
+\DeclareRobustCommand{\deleted}[2][]{}
+\DeclareRobustCommand{\replaced}[3][]{#2}
+\DeclareRobustCommand{\highlight}[2][]{#2}
+\definechangesauthor[color=purple, name={Miguel Dovale}]{MD}

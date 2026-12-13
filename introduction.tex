@@ -1,0 +1,114 @@
+\begin{quote}
+	These are some of the things that hydrogen atoms do,\\
+	given fifteen billion years of cosmic evolution.\\
+	--- Carl Sagan.
+\end{quote}
+
+\bigskip
+\minitoc
+\newpage
+
+\section{The common link: Fabry-Perot resonators}
+\label{section:intro-FP}
+
+\lettrine{T}{he} Fabry-Perot (FP) cavity or resonator\index{Fabry-Perot resonator}\index{resonator!|see{Fabry-Perot resonator}}\index{optical cavity!|see{Fabry-Perot resonator}} (Figure~\ref{figure:FP-resonator}) is perhaps the most deceptively simple setup in optics. In an idealised form it consists of two spherical or plane mirrors separated by a distance. This instrument of seemingly simple design, devised at the end of the 19th century by french physicists Charles Fabry and Alfred Perot~\cite{Perot1899, Fabry1901}, is today a key resource in experimental physics. 
+
+The distinctive feature of the FP resonator --- simply \emph{resonator} or \emph{cavity} hereafter --- is its narrow resonances (or, equivalently, its ability to store coherent light), which makes them extremely useful in metrology, high-resolution spectroscopy, and interferometry, and its the reason for their adoption as laser oscillators.
+
+Optical cavities have become an integral part of laser interferometer gravitational-wave detectors~\cite{Collaboration2015}, and are proposed as an enabling technology for large area atom interferometry~\cite{Hamilton2015}, and future gravitational-wave detection with atom interferometry~\cite{Canuel2018}.
+
+\vspace*{5mm}
+\noindent All of these applications are discussed in this work: 
+\begin{itemize}
+	\item Part I follows the development of a next-generation, ultra-stable, thermal-noise-limited, room-temperature optical cavity for use as the master local oscillator in the network of microwave and optical atomic clocks at the National Physical Laboratory (NPL), as part of the effort directed towards a future re-definition of the second in the International System of Units (SI).
+	\item Part II explores the use of optical cavities to enhance the sensitivity of atom interferometers based on multi-photon Bragg diffraction, describing the limitations of these devices for assisting large-momentum-transfer atomic beam splitters by using a mixture of numerical and analytical models. Furthermore, the design of a demonstrator experiment for gravitational-wave detection using cavity-assisted atom interferometry is discussed, and the design of a four-mirror, large-waist cavity with tuneable stability for enhanced atom interferometry is presented.
+	\item  Part III presents some of the work being carried out in order to enhance current and future laser interferometer gravitational-wave detectors that make use of giant optical cavities. The development and characterisation of a 1~m tabletop cavity with tuneable stability is put forward, and its behaviour as the cavity is parametrically pushed towards instability is described in an effort to assist the adoption of near-unstable cavities in future gravitational-wave detectors to reduce their thermal-noise floor. Finally, the problem of parametric instabilities in optical cavities with high-power circulating optical fields and massive mirrors is discussed, and the finite-element analysis of the mechanical resonances of such mirrors is described in detail.
+\end{itemize}
+ 
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=1]{Chapters/_Intro/figures/FP-cavity.jpg}
+	\caption[Fabry-Perot optical cavity]{Fabry-Perot resonators have become essential in many areas of science and technology. They have found applications across many disciplines: from LIGO's giant 4~km arm cavities to the world's most accurate clocks. Pictured is the ultra-stable cavity that is used as the local oscillator at NPL's strontium ion optical clock. Image courtesy of NPL~\cite{NPL-web}.}
+	\label{figure:FP-resonator}
+\end{figure}
+
+\FloatBarrier
+\section{The future of atomic time --- Chapters $2-4$}
+\label{section:intro-clocks}
+
+In time and frequency metrology\index{metrology} we are exploring new ways of achieving ever more accuracy and precision in measurement. Atomic clocks\index{atomic clock} are based on a fundamental property of matter: the quantum absorption or release of electromagnetic energy when an electron ``leaps'' between the energy levels of an atom. The frequency of the released or absorbed radiation is precisely equal to the energy difference between the two participating quantum states. This makes atomic transitions ideal \emph{frequency standards}\index{frequency standard}, as nature makes all atoms of the same species identical. In order to measure this frequency a laser locked to the narrow resonance of an ultra-stable FP cavity is used as the \emph{local oscillator}\index{local oscillator}, much like the mass in a string of a pendulum clock. Today, atomic clocks based on the caesium atom make use of a microwave transition to realise the second to better than $1$ part in $10^{15}$, yielding nearly a million times improved accuracy over traditional frequency standards based on astronomical observations, such as the diurnal rotation of the Earth. \added[remark={Added text and references.}]{The time stability of caesium-based atomic clocks is continuously improving. For example, the uncertainty of the NIST-F1 standard was around $10^{-15}$ in 2000, and was reduced to $3\cdot 10^{-16}$ in 2013~\cite{Jefferts2002, BIPM}. This is equivalent to an uncertainty of $\pm 1$ second in roughly $100$ million years (Table~\ref{table:clocks}).}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=1]{Chapters/_Intro/figures/NPL-clock.jpg}
+	\caption[The future of atomic time]{Optical atomic clocks provide a time standard with a precision and stability superseding that of the microwave standards which are used today to realise the base unit of time, the second. Pictured is the ion trap at the heart of NPL's strontium ion optical clock. Image courtesy of NPL~\cite{NPL-web}.}
+	\label{figure:NPL-clock}
+\end{figure}
+\begin{table}[hb!]
+\small
+\centering
+\begin{tabular}{ lll }
+\toprule
+Date & Clock & Uncertainty \\
+\midrule
+17th century & Pendulum clocks & $\pm 10$ seconds per day \\
+1762 & Harrison's chronometer & $\pm 2$ seconds per day \\
+1930's & Earth's rotation & $\pm 1$ second in $3$ years \\
+1930's & Quartz clocks & $\pm 1$ second in $30$ years \\
+1955 & First atomic clock & $\pm 1$ second in $300$ years \\
+1980's & Improved atomic clocks & $\pm 1$ second in $300$ thousand years \\
+2000 & Caesium fountain & $\pm 1$ second in $30$ million years \\
+2013 & Improved caesium fountain & $\pm 1$ second in $100$ million years \\
+\bottomrule
+\end{tabular}
+\caption{Evolution of uncertainty in time measurement~\cite{NPL-web}.}
+\label{table:clocks}
+\end{table} }
+
+Atomic time-keeping is at the heart of satellite-based positioning systems, such as GPS, which use these accurate time signals to provide global location tracking with an accuracy of a few metres, as well as the synchronisation of communication and energy networks and the financial trade. We soon expect to be able to redefine the base unit of time, the second, using atomic clocks operating at \emph{optical frequencies}\index{optical frequency standards}, rather than microwave~\added[remark={Added reference.}]{\cite{Gill2005, Gill2011}}. In optical atomic clocks (Figure~\ref{figure:NPL-clock}), the local oscillator is a thermal-noise-limited optical cavity based on either a cryogenic silicon spacer or a room-temperature ultra-low-expansion (ULE) glass spacer to which high-reflectivity mirrors are optically contacted. The next generation of these devices is expected to achieve a relative stability better than $1$ part in $10^{16}$. In Part I of the thesis we give a detailed account of the technical hurdles that need to be overcome to achieve such an amazing stability, and the design and experimental work that is addressing them at NPL, where a new state-of-the-art reference cavity is being developed~\cite{Dovale2015}.
+
+Ultra-stable cavities that are only limited by the fundamental thermal motion of its constituents require very careful design and environmental control. These devices are extremely sensitive to pressure and temperature fluctuations and vibrations, and hence great effort is put into isolating them from external perturbations. \added[remark={Added clarification.}]{When a laser's frequency $\nu$ is \emph{locked} to the narrow resonance of a cavity of length $L$, if the servo electronics are well designed, the structural stability of the cavity is transferred to the frequency stability of the laser, $\frac{\Delta \nu}{\nu} = -\frac{\Delta L }{L}$. An analogy can be made that if the spacer of a cavity were the Earth ($L = 12.7 \cdot 10^{6}$~m), a human hair added to the diameter ($\Delta L \approx 15~\mu$m) would cause a frequency shift $\Delta \nu \approx 300$~Hz (for a laser wavelength of 1064~nm; this analogy is attributed to James Bergquist of NIST). In another analogy, if we managed to construct an ultra-stable cavity with a ULE spacer the size of the Earth ($\Delta L \approx 8 \cdot 10^{-14}$ for a perfectly isolated ULE spacer of length $L=12.7 \cdot 10^{6}$~m and small cross-section), then a laser locked to it would experience frequency fluctuations in the order of~$\mu$Hz!}
+
+\FloatBarrier
+\section{The cold atoms revolution --- Chapters $5-8$}
+\label{section:intro-cold-atoms}
+
+\begin{figure}[b!]
+\centering
+	\includegraphics[scale=1]{Chapters/_Intro/figures/AIFO.pdf}
+	\caption[Light-pulse atom interferometer]{In light-pulse atom interferometers a sequence of light pulses is applied to ensembles of cold atoms in order to manipulate their quantum state. Their signals are linked to the local acceleration and/or rotation experienced by the atoms, and their sensitivity scales with the momentum difference between the interfering matter waves.}
+	\label{figure:AIFO}
+\end{figure}
+
+The advent of atom trapping and cooling has brought about a revolution in atomic and optical physics, a culmination of which is high-precision atom interferometry\index{atom interferometry}. By skilfully using laser pulses to manipulate the internal energy state of the atom and/or its external momentum state (Figure~\ref{figure:AIFO}), we have created \emph{matter wave}\index{matter wave} interferometers whose signal is linked to the local acceleration and/or rotation experienced by the atom. These devices allow us to test gravity at a new scale, and promise significant advances in applications ranging from geophysical exploration to tests of general relativity~\cite{Dimopoulos2007, Dimopoulos2008} or gravitational-wave detection~\cite{Dimopoulos2008a,Graham2013,Chaibi2016,Canuel2016,Canuel2018}. Since the demonstration of the first light-pulse atom interferometer in 1991~\cite{Kasevich1991}, the method has made possible new measurements of the gravitational constant~\cite{Fixler2007, Rosi2014}\index{constant!gravitational} and the fine structure constant~\cite{Weiss1994,Cadoret2008, Bouchendira2011}\index{constant!fine structure}, and tests of the weak equivalence principle~\cite{Schlippert2014, Tarallo2014}. It has also been used to measure gravity accelerations~\cite{Peters1999,Hu2013}\index{atom interferometry!and gravity}, gravity gradients~\cite{McGuirk2002, Sorrentino2014}, and rotations~\cite{Gustavson1997, Canuel2006, Stockton2011, Dutta2016}\index{atom interferometry!and rotation}. It also has proposed applications in tests of quantum electrodynamics~\cite{Wolf2007} and quantum-entanglement at macroscopic distances~\cite{Kovachy2015}\index{quantum entanglement}. Perhaps the most tantalising application of all is in gravitational-wave astronomy, where experiments based on correlating atom interferometer signals are expected to observe gravitational waves with frequencies below 1~Hz, a frequency band where current laser interferometers, such as Advanced LIGO, have poor sensitivity~\added[remark={Added reference.}]{\cite{Martynov2016}}.
+
+The sensitivity of atom interferometers scales with the momentum difference between the interfering matter waves. We aim to be able to employ large momentum transfer (LMT)\index{atom interferometry!large momentum transfer} beam splitters, which are expected to ultimately lead to a 1000-fold increase or more in the sensitivity of atom interferometers by drastically increasing the number of photon-atom interactions during the interferometric sequence. LMT beam splitters however suffer from two important drawbacks: the increased sensitivity to distortions of the laser wavefronts and increased power requirements. Optical cavities have been proposed as the key enabling technology for LMT beam splitters, and cavity-assisted atom interferometers have already been demonstrated~\cite{Hamilton2015, Hamilton2015a, Jaffe2017, Haslinger2018}, as running the interferometer sequence inside the cavity can help mitigate the disadvantages of the technique. However no quantitative understanding of how the cavity parameters affected the atomic transitions existed until now. Part II of the thesis answers some of the questions arising from the application of cavities to assist LMT beam splitters based on multi-photon Bragg diffraction~\cite{Dovale2017}\index{atom interferometry!Bragg diffraction}, elaborates on the feasibility of the technique for gravitational-wave detection based on this technology~\cite{Canuel2018}, and presents the design of a multi-mirror resonator to avoid some of the pitfalls encountered by the FP resonator~\cite{Dovale2018}.
+
+
+\section[The dawn of a new era in astronomy --- Chapters $9-10$]{The dawn of a new era in\\ astronomy --- Chapters $9-10$}
+\label{section:intro-GWs}
+
+A billion years ago a system of two black holes merged together in a cataclysmic event that emitted \emph{gravitational waves}\index{gravitational wave!detector}: ripples propagating in the fabric of spacetime. On the 14th of September 2015, the Advanced LIGO detectors\index{LIGO} in Livingston and Hanford, the most sensitive length sensing devices ever built, detected the signal (Figure~\ref{figure:LIGO-detection}) in what became the first direct observation of gravitational waves~\cite{GW150914}\index{gravitational wave!GW150914}, codenamed GW150914, and another confirmation of Einstein's general relativity for the first time in the strong field regime. This observation, the culmination of decades of experimental work, marked the beginning of a new era in astronomy, as a new window into the cosmos was opened.
+
+Since the first observation, the Advanced LIGO second-generation detectors have participated in a series of subsequent observations, notably the first joint gravitational and electromagnetic observation of a binary neutron star inspiral~\cite{GW170817, GW170817b} (GW170817) from the galaxy NGC 4993, located about 140 million light years away\index{gravitational wave!GW170817}. In the near future, with the development of third-generation detectors such as the Einstein Telescope (ET) underground~\cite{ET2011}, or the Laser Interferometer Space Antenna (LISA)\index{LISA} mission in space~\cite{LISA}, we expect to widen our view of the \emph{gravitational universe}.
+
+The Advanced LIGO detectors are the most sensitive length sensing devices ever created~\cite{Collaboration2015}. They are modified Michelson interferometers with giant $4$-km-long FP cavity arms using $40$~kg fused silica mirrors as test masses. The test masses are suspended using silica fibres and quadruple suspensions systems. The passing of a gravitational wave causes the length of the cavities to fluctuate, generating an interferometric signal at the output photodetector that is proportional to the gravitational wave's characteristic \emph{strain}\index{gravitational wave!strain}. A set of fundamental noise sources of seismic, thermal and quantum origin affect the measurement. Part III of the thesis presents the work being carried out towards enhancing the sensitivity of future detectors, particularly in reducing the thermal noise floor by using near-unstable cavities~\cite{Wang2017}, and in simulating parametric instabilities that result from the optomechanical interaction between the cavity's optical field and the test mass' mechanical modes~\cite{Green2017}.
+
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=1.2]{Chapters/_Intro/figures/LIGO.pdf}
+	\caption[The dawn of a new era in astronomy]{GW150914: In late 2015 the LIGO Hanford and Livingston observatories registered the first ever gravitational wave signal originated from a binary black hole merger about one billion years ago. The measurement, with a significance greater than $5\sigma$, constituted the first confirmation of Einstein's general relativity in the strong-field regime. The peak gravitational wave strain was $1.0 \cdot 10^{-21}$. This detection marked the beginning of the era of gravitational-wave astronomy. Reproduced from~\cite{GW150914}.}
+	\label{figure:LIGO-detection}
+\end{figure}
+
+\section{Structure of the thesis}
+\label{section:intro-structure}
+
+This thesis is structured as follows: Part I (Chapters $2-4$) follows the development of a thermal-noise-limited, ultra-stable optical cavity for high-precision time and frequency metrology. The cavity is expected to reach a relative stability of 1 part in $10^{16}$ at a few seconds of integration time. The design of the force-insensitive cavity spacer is presented in Chapter~\ref{chapter:NPL-1}, and the design of the cavity enclosure (pressure, temperature, and vibration isolation systems) is presented in Chapter~\ref{chapter:NPL-2}. Chapter~\ref{chapter:NPL-3} documents the current status of the experiment and a characterisation of the achieved stability.
+
+Part II (Chapters $5-8$) explores the application of optical cavities to assist the beam splitter pulses in large momentum transfer atom interferometers based on multi-photon Bragg diffraction. Chapter~\ref{chap:AIFO-1} introduces the theoretical framework as well as the analytical and numerical models that were developed in order to conceive our analysis. Chapter~\ref{chap:AIFO-2} applies this framework to realise the potential and the fundamental limitations of these devices. These findings are then used to assist the design of the MIGA experiment in France in Chapter~\ref{chap:AIFO-3}. Lastly, Chapter~\ref{chap:AIFO-4} proposes a multi-mirror cavity for enhanced atom interferometry that circumvents some of the limitations found with FP resonators.
+
+Part III (Chapters $9-10$) is devoted to advancement in instrumentation science for laser interferometer gravitational-wave detectors. Chapter~\ref{chap:NUC} follows the development of an optical cavity with tuneable stability to investigate the feasibility of using near-unstable cavities in gravitational-wave detectors in order to reduce the thermal noise floor. Chapter~\ref{chap:PIs} shows the work being carried out in towards modelling parametric instabilities in current and future detectors, and particularly revolves around the development of the finite element models of the test masses that are required in this effort. Lastly, Chapter~\ref{chapter:conclusion} provides a brief summary of the work presented in the thesis and discusses the main results.
+
+

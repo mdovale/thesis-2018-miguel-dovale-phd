@@ -1,0 +1,80 @@
+In Part I of the thesis (Chapters~\ref{chapter:NPL-1}$-$\ref{chapter:NPL-3}) the design and development of an ultra-stable optical cavity is presented. The cavity is used to transfer the frequency stability of its resonance structure (determined by its structural stability) to a laser. The ultra-stable laser system is then used as master local oscillator to transfer stability through a frequency comb to the network of microwave and optical frequency standards being developed at NPL.
+
+An essential part of both the design and experimental characterisation of the cavity involves producing a measurement or an estimate of its frequency stability. The characterisation of the frequency stability of the cavity resonance (or equivalently of its length) serves two purposes: ($i$) in the design phase, it allows the evaluation and comparison of the impact of different noise sources; ($ii$) in the experimental phase, it allows the evaluation of the achieved performance. The frequency stability characterisation of oscillators is a very extensive field~\cite{NIST1337}.
+
+Note that we never measure directly the cavity's resonance frequency: we measure the frequency of a laser that is locked to the cavity using a set of servo electronics. In order to experimentally characterise the frequency stability of the cavity resonance (i.e., of the laser locked to it), a second, independent system is necessary. Measurements using only one laser and one reference cavity do not yield information about the laser's frequency stability, as the behaviour of the laser is determined by the coupled action of the cavity and servo electronics. To fully characterise the laser, we need to obtain a beat note signal with a second system. This implies the need to build two systems and two sets of control electronics. Moreover, the second system should be completely independent of the first one in order to avoid any common mode noise rejection. That is, the cavities should be mounted on independent vacuum chambers and separate vibration isolation platforms. 
+
+The rf beat signal between the two systems can then be downshifted to a countable frequency. A frequency counter can be used to record a time series data $\nu_i$ by sampling the instantaneous value of the signal frequency $\nu(t)$. From this time series we can extract a lot of information about the laser, and fully characterise its stability. In the following, we show the methods used to extract the power spectral density and Allan deviation of the measured signal. We follow the notation of~\cite{Riehle}.
+
+Fluctuating signals are commonly decomposed into a purely fluctuating contribution and a mean value. Moreover, stability is commonly expressed using adimensional quantities. For these purposes, we define the normalised frequency fluctuation,
+\begin{equation}
+	y(t) \equiv \frac{ \Delta \nu(t) }{\nu_0 },
+\end{equation}
+where $\Delta \nu(t) \equiv \nu(t) - \nu_0$ is the fluctuation of the instantaneous frequency of the beat note signal, and $\nu_0$ is the mean value of this frequency. An autocorrelation function of the signal fluctuation can be defined as
+\begin{equation}
+	R_y (\tau) \equiv \bar{\Delta \nu(t+\tau)\Delta \nu(t)} = \mathop{\lim}\limits_{T \to +\infty} \frac{1}{2T} \int\limits_{-\infty}^{+\infty}\Delta \nu(t+\tau)\Delta \nu(t)dt,
+\end{equation}
+which measures the distribution of the frequency excursions $\Delta \nu(t)$ as a function of the averaging time $\tau$. Note that for completely uncorrelated fluctuations (i.e., a purely random system) the autocorrelation function is zero because $\bar{\Delta \nu(t+\tau)\Delta \nu(t)}$ cancels for any $\tau$.  On the other hand, we assume that the oscillator is highly stable (i.e., $\Delta \nu(t) \ll \nu_0$) and that the distribution of $\Delta \nu(t)$ is time independent. The autocorrelation function and the power spectral density function $S_y^{\text{2-sided}}(f)$ form a Fourier transform pair,
+\begin{align}
+	S_y^{\text{2-sided}}(f) &\equiv \int\limits_{-\infty}^{+\infty} R_y(\tau) \exp \left(-i2\pi f\tau \right)d\tau, \\[10pt]
+	R_y(\tau) &\equiv \int\limits_{-\infty}^{+\infty} S_y(f) \exp \left(i2\pi f\tau \right) df.
+\end{align}
+The power spectral density measures the distribution of signal energy in frequency space, and has units of $y^2/{\text{Hz}}$. Note that the definition given here extends to both sides of the frequency spectrum, $f\in (-\infty,+\infty)$. Experimentally only positive frequencies are of interest, and thus the one-sided power spectral density is introduced as
+\begin{equation}
+	S_y(f) \equiv 2 S_y^{\text{2-sided}}(f).
+\end{equation}
+The power spectral density gives information about the root mean square of the measured quantity through
+\begin{equation}
+	y_{\rm{rms}}^2 \equiv \mathop{\lim}\limits_{T \to +\infty} \left[ \frac{1}{T}\int\limits_0^T y^2(t) dt \right]^{\frac{1}{2}} = \int\limits_{0}^{+\infty} S_y(f)df.
+\end{equation}
+We can relate the power spectral density of the normalised frequency fluctuation to that of the frequency fluctuation, $S_{\nu}(f)$~($\text{Hz}^2/\text{Hz}$), via
+\begin{equation}
+	S_y(f) = \frac{S_{\nu}(f)}{\nu_0^2}.
+\end{equation}
+In frequency standards the spectral density is usually used to characterise the short-term stability of the system. In highly-stable systems, the power spectral density of the normalised frequency fluctuation can be approximated by a power law, 
+\begin{equation}
+	S_y(f) \sim \sum\limits_{\alpha=-2}^{2}h_{\alpha}f^{\alpha},
+\end{equation}
+with different regions of the spectrum corresponding to different types of noise. For example, $\alpha = -1$ is flicker frequency noise (i.e., $1/f$ noise), $\alpha = 0 $ is white frequency noise (i.e., frequency-independent noise), etc. 
+
+The more common measure of oscillator stability in time and frequency standards is the Allan variance (or equivalently the Allan deviation). It is used to characterise the stability of an oscillator over a time interval $\tau$. For a system whose normalised frequency fluctuation $y(t)$ has been measured by taking $N$ samples $\left\{ \bar{y}_i \right\}_{i=1}^N$, each sample averaged over a $\tau$ interval, with a time $T$ between successive measurements (i.e., with $T-\tau$ dead time), the $N$-sample variance is defined as
+\begin{equation}
+	\sigma_y^2(N, T, \tau) \equiv \frac{1}{N-1} \sum\limits_{i=1}^{N}\left(\bar{y}_i-\frac{1}{N} \sum\limits_{j=1}^{N}\bar{y}_j \right)^2,
+\end{equation}
+and the Allan variance is simply defined as a two-sample variance with zero dead time,
+\begin{equation}
+	\sigma_y^2(\tau) \equiv \left< \sigma_y^2(2, \tau, \tau) \right> = \frac{1}{2} \left<(\bar{y}_2 -\bar{y}_1)^2 \right>,
+\end{equation}
+or, equivalently,
+\begin{equation}
+	\sigma_y^2(\tau) = \left< \frac{1}{2} \left( \frac{1}{\tau} \int\limits_{t}^{t+\tau}y(t')dt' -  \frac{1}{\tau} \int\limits_{t-\tau}^{t} y(t')dt' \right)^2 \right>.
+\end{equation}
+We can read the Allan variance as ``one half of the time average of the squares of the differences between successive values of the normalised frequency fluctuation sampled over the averaging time''. Therefore, the Allan variance is based on differences between adjacent values of the time series data, instead of differences from the mean value. The Allan variance was introduced to account for certain types of noise commonly seen in frequency standards for which the classical variance diverges. The Allan deviation is then simply
+\begin{equation}
+	\sigma_y(\tau) \equiv \sqrt{\sigma_y^2(\tau)}.
+\end{equation}
+Given a fixed $\tau$ for $m$ measurements we can give one estimate of the Allan variance as
+\begin{equation}
+	\sigma_y^2 = \frac{1}{2(m-1)}\sum\limits_{i=1}^{m-1}\left(\bar{y}_{i+1}-\bar{y}_i \right)^2.
+\end{equation}
+Like the power spectral density, for highly-stable systems the Allan variance can be modelled by a power law,
+\begin{equation}
+	\sigma_y^2 (\tau) \sim \tau^{\mu},
+\end{equation}
+with $\mu$ relating the obtained variance with a certain type of noise. For example, $\mu = -1$ for white frequency noise, $\mu = 0$ for flicker frequency noise, etc. We can compute the Allan variance from the one-sided power spectral density as
+\begin{equation}
+	\sigma_y^2 (\tau) = 2 \int\limits_{0}^{+\infty} S_y(f) \frac{\sin^4 (\pi f \tau)}{\pi f \tau }^2df.
+\end{equation}
+However, it is not possible in general to compute the power spectral density from the Allan variance.
+
+In practice, there are many alternative definitions of the Allan variance, each designed to provide advantages for a particular type of noise or measurement. For example, the Allan variance does not allow to distinguish between flicker phase noise and white phase noise (i.e., $f$ and $f^2$ noise respectively, which both yield $\sigma_y(\tau) \sim \tau^{-2}$). The \emph{modified Allan variance} $\text{Mod}~\sigma_y^2(\tau)$ is introduced to get around this limitation, which gives the same variance as $\sigma_y^2(\tau)$ but with improved sensitivity for white phase noise (it is the one used in Chapter~\ref{chapter:NPL-3}). For more details on $\text{Mod}~\sigma_y^2(\tau)$, the \emph{overlapping Allan variance}, and other definitions, see~\cite{NIST1065}.
+
+
+
+
+
+
+
+
+
+

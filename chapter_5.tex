@@ -1,0 +1,252 @@
+\minitoc
+
+\newpage
+
+\section[Towards low-power and low-noise large momentum transfer atom optics]{Towards low-power and low-noise\\large momentum transfer atom optics}
+
+\lettrine{A}{tom} interferometry inside an optical cavity was demonstrated in~\cite{Hamilton2015}, where they show a $\pi/2-\pi-\pi/2$ interferometer with caesium atoms loaded horizontally into a vertical 40~cm cavity (Figure~\ref{figure:cavity-setup}). In this proof of principle experiment, the small cavity mode volume placed a tight constraint on the total measurement time, which was just $20~$ms. The same group was able to increase the total measurement time up to 130~ms~\cite{Hamilton2015a, Jaffe2017, Haslinger2018}. A clever design of a marginally stable cavity with an intra-cavity lens was proposed in~\cite{Riou2017}, also employing a perpendicular loading scheme (see Figure~\ref{figure:cavity_limits}~e) but with a large mode volume capable of accommodating a 1~$\mu$K cloud as it expands for up to 250~ms. Cavity-assisted LMT beam splitters are also proposed for the gravitational-wave antenna MIGA~\cite{Canuel2016, Canuel2018}, where the interferometric pulses resonate inside two horizontal 200~m cavities and interrogate three atom clouds launched vertically (see Figure~\ref{figure:MIGA-1}) for a total measurement time of 250~ms.
+
+Despite its promising nature, the advantages and limitations of cavity-assisted atom interferometry have not yet been quantified. The cavity bandwidth plays a major role in the performance of the interferometer. Power enhancement and spatial filtering are both enhanced by increasing the cavity finesse. The maximal allowed beam size increases with cavity length. In atom interferometry, both good spatial filtering and large beam sizes are desired qualities. The cavity bandwidth scales inversely with the product of finesse and length. Thus, it would seem obvious that the narrower the bandwidth is, the better. We found, however, that there is a limit to the bandwidth below which the pulses suffer severe elongation ---leading to undesirably long interaction times--- and power enhancement of the beam splitter pulses worsens dramatically, nullifying the advantage of incorporating the cavity in the first place. Having realized this bandwidth limit, the task then becomes a balancing act between the quality of the cavity as a spatial filter of the interferometric beams and its ability to accommodate the size of the atomic cloud as it thermally expands during the measurement.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=1.25]{Chapters/AIFO/figures/AIFO-cavity-setup.pdf}
+\caption[Cavity-assisted atom interferometry]{An interferometer sequence using cavity-assisted large momentum beam splitters. A cloud of atoms is coherently split ($t=0$), deflected ($t=T$), and recombined ($t=2T$) using light pulses that resonate in the cavity.}
+\label{figure:cavity-setup}
+\end{figure}
+
+
+
+\section{Cavity bandwidth limits}
+	
+In the previous chapter we studied in detail the photon-atom interactions in a Bragg diffraction experiment inside an optical cavity, and specifically how the cavity parameters of finesse $\finesse$ and length $L$ affected the atomic transitions. For the short pulses that are needed in a Bragg-diffraction large momentum transfer atom interferometer, operation in the quasi-Bragg regime is essential, utilising the very first Rabi cycles of the interaction.
+
+Analysing the behaviour of the mirror pulses in the parameter space of the interaction time and the input laser intensity, we found that there is a value of the cavity photon lifetime $\tau_{\rm{max}}$ or, equivalently, of the \added[remark={Fixed equation.}]{cavity bandwidth (in rad/s)}
+\begin{empheq}[box=\fbox]{equation}
+	\Delta \omega_{\rm{min}} \equiv \frac{1}{\tau_{\rm{max}}}
+\end{empheq}
+which guarantees that the cavity offers maximum power enhancement of the short beam splitter pulses while keeping the interaction time unaffected \added[remark={Added extra definition.}]{(equivalently, we also define $\Delta \nu_{\rm{min}} \equiv \Delta \omega_{\rm{min}} /2\pi$ in units of Hz)}. Its value depends on the order of the diffraction process, with higher order processes leading to a higher bound on the bandwidth. A bandwidth higher or lower than this value will incur the requirement of a larger laser power, with lower bandwidths also incurring longer interaction times. It is thus reasonable to impose $\Delta \omega_{\rm{min}}$ as a lower bound to cavity bandwidth or, equivalently, $\tau_{\rm{max}}$ as an upper bound to the cavity photon lifetime. Note that these bandwidth limits are specially significant for long-baseline experiments, as the larger cavity length vastly reduces the feasible finesse range. Of course, it may be a design choice to use a bandwidth lower than $\Delta \omega_{\rm{min}}$ and suffer the consequences (e.g., greater power requirements and a reduction of atomic flux due to the elongated pulses being able to resolve the velocity spread of the cloud). The bandwidth and photon lifetime limits defined here are not physical limits, but design limits based on optimising the performance of cavity-assisted atomic beam splitters.
+
+The values of $\tau_{\rm{max}}$ for $m=1-9$ are depicted in Figure~\ref{figure:tau} and listed in \added[remark={Fixed error with the 5th column.}]{Table}~\ref{table:thetable1}. The values for rubidium-87 for $m=1$ are easy to remember and very similar to the $m=4$ case: $10~\mu$s photon lifetime (16~kHz bandwidth), which translates into a $\finesse_{\rm{max}}$ of roughly 10000, 1000 and 100 for cavity lengths of 1, 10 and 100~m respectively. See Tables~\ref{table:thetable1} and~\ref{table:thetable2} for a complete set of values for $m=1-9$. We cannot predict the behaviour at higher diffraction orders, and computing these results gets increasingly computationally expensive as the system matrix grows. However, it looks as though the bandwidth limit will keep increasing as the transitions become faster due to the increasing $m$. It would therefore be possible for large momentum transfer beam splitters to be more efficient by employing a high power laser system instead of an optical cavity, depending on the order of the process and the cavity length.
+
+\begin{figure}
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-photon-limits.pdf}
+\caption[Cavity photon lifetime limit vs Bragg order]{Variation of $\tau_{\rm{max}}$ with the order of the diffraction process. The error bars represent the statistical uncertainty yielded by propagation of error through a least squares fit of the data to calculate the photon lifetimes that minimize the required input intensity of the beam splitters.}
+\label{figure:tau}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\begin{tabular}{ ccccccc }
+\toprule
+\multirow{2}{*}{$m$} & \multirow{2}{*}{$\tau_{\rm{max}}\omega_r$} & $\tau_{\rm{max}}^{\rm{Rb87}}$ & $\tau_{\rm{max}}^{\rm{Cs133}}$ & \multirow{2}{*}{$\displaystyle{\frac{\Delta \omega_{\rm{min}}}{\omega_r}}$} & $\Delta \nu_{\rm{min}}^{\rm{Rb87}}$ & $\Delta \nu_{\rm{min}}^{\rm{Cs133}}$ \\
+ &  & $(\mu\rm{s})$ & $(\mu\rm{s})$ &  & $(\rm{kHz})$ & $(\rm{kHz})$ \\ \midrule
+% Recoil frequencies: Rb87 = 24108 Hz; Cs133 = 12994 Hz
+1 & 0.24 & 10.0 & 18.5 & 4.2 & 16.0 & 8.6 \\
+2 & 0.30 & 12.4 & 23.1 & 3.3 & 12.8 & 6.9 \\
+3 & 0.28 & 11.6 & 21.5 & 3.6  & 13.7 & 7.4 \\
+4 & 0.25 & 10.4 & 19.2 & 4.0 & 15.3 & 8.3 \\
+5 & 0.22 & 9.1 & 16.9  & 4.5 & 17.4 & 9.4 \\
+6 & 0.20 & 8.3 & 15.4  & 5.0 & 19.2 & 10.3 \\
+7 & 0.19 & 7.8 & 14.4  & 5.3 & 20.5 & 11.1 \\
+8 & 0.18 & 7.3 & 13.5  & 5.7 & 21.9 & 11.8 \\
+9 & 0.16 & 6.6 & 12.3  & 6.3 & 24.0 & 12.9 \\
+\bottomrule
+\end{tabular}
+\vspace{0.25cm}
+\caption{Maximal cavity parameters for atom optics. A cavity with photon lifetime $\tau_{\rm{max}}$ (or bandwidth $\Delta \omega_{\rm{min}}$) minimises the required power of the atomic beam splitters and keeps the interaction time unaffected. The values given in $\mu$s and kHz correspond to the rubidium-87 D$_2$ transition ($5^2$S$_{1/2}\rightarrow 5^2$P$_{3/2}$), and the caesium-133 D$_2$ transition ($6^2$S$_{1/2}\rightarrow 6^2$P$_{3/2}$)}
+\label{table:thetable1}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\begin{tabular}{ ccccccc }
+\toprule
+ &  \multicolumn{3}{c}{$\finesse_{\rm{max}}^{\rm{Rb87}}$} & \multicolumn{3}{c}{$\finesse_{\rm{max}}^{\rm{Cs133}}$} \\
+$~m~$ & $1~$m & $10~$m & $100~$m & $1~$m & $10~$m & $100~$m \\ \midrule
+% Recoil frequencies: Rb87 = 24108 Hz; Cs133 = 12994 Hz
+1 & 9373 & 934 & 91 & 17392 & 1736 & 171 \\
+2 & 11717 & 1169 & 114 & 21741 & 2171 & 214 \\
+3 & 10936 & 1091 & 106 & 20292 & 2026 & 200 \\
+4 & 9763  & 974  & 94  & 18117 & 1809 & 178 \\
+5 & 8592  & 856  & 83 & 15943 & 1591 & 156 \\
+6 & 7810  & 778  & 75 & 14493 & 1446 & 142 \\
+7 & 7302 & 727 & 70 & 13551 & 1352 & 132 \\
+8 & 6834 & 681 & 65 & 12681 & 1265 & 124 \\
+9 & 6248 & 622 & 59 & 11594 & 1157 & 113 \\
+\bottomrule
+\end{tabular}
+\vspace{0.25cm}
+\caption{The maximal finesse $\finesse_{\rm{max}}$ for cavity lengths of 1, 10 and 100 metres corresponding to the rubidium-87 D$_2$ transition ($5^2$S$_{1/2}\rightarrow 5^2$P$_{3/2}$), and the caesium-133 D$_2$ transition ($6^2$S$_{1/2}\rightarrow 6^2$P$_{3/2}$).}
+\label{table:thetable2}
+\end{table}
+
+
+
+\section{Constraints on spatial filtering and beam size}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-filtering-beam-size.pdf}
+\caption[Spatial filtering and beam size under the bandwidth limit]{The bandwidth limit places a constraint on the cavity's $L-\finesse$ parameter space, depicted here for $m=1$. Higher finesses lead to better spatial filtering (a), while longer lengths allow for larger beams (b). In atom interferometry, both large beams and good spatial filtering are desired qualities.}
+\label{figure:bandwidthlimit}
+\end{figure}
+
+We shall now analyse the geometrical and optical properties of the full cavity-assisted interferometer. The biggest constraint on the cavity parameters is set by the fact that its eigenmode (the fundamental Hermite-Gauss mode, \HG{00}) must accommodate the size of the atomic cloud as it thermally expands during the measurement whilst maintaining a geometrically stable configuration. In this section we study the limitations of the cavity as a spatial filter under this constraint. The requirement of having a large waist may lead the cavity to be pushed very close to the edge of geometrical instability, which carries the consequent problems of increased sensitivity to alignment errors, mirror surface imperfections, and coupling to higher-order spatial modes. In addition, there is an incompatibility between having a cavity with a large beam size and simultaneously good spatial filtering (Figure~\ref{figure:bandwidthlimit}). These findings, along with those from the previous section, allow us to establish upper bounds on the temperature of the atomic ensemble as a function of cavity length and three design parameters.
+
+We assume here a cavity with a symmetric two-mirror configuration. Having the beam waist at the center of the cavity means that the curvature of the beam is symmetric with respect to it, allowing the possibility of running the interferometric sequence along the optical axis (\emph{on-axis} sequence). In this configuration the cavity can be used to simultaneously interrogate two clouds launched vertically in a juggling atomic fountain. The cavity can also be used to interrogate several atom interferometers running in parallel along the optical axis with the clouds being loaded perpendicularly into the cavity, as proposed for MIGA (\emph{perpendicular} sequence). In on-axis sequences the total measurement time scales with $\sqrt{L}$, as the atoms explore some fraction of the cavity length, whereas in perpendicular sequences the total measurement time is a parameter independent of cavity length.
+
+Having established a lower bound on the cavity bandwidth on the previous section, we determine the maximum level of spatial filtering achievable by the cavity as a function of beam size. This will help in understanding the limitations of the cavity given the constraint imposed on beam size by the expanding atomic cloud. 
+
+Let us recall that the round-trip Gouy phase shift in a Fabry-Perot cavity is given by (Equation~\ref{equation:RT-Gouy-phase-FP})
+\begin{equation}
+	\zeta = 2 \arccos\left(\pm \sqrt{g_1g_2}~\right), \nonumber
+\end{equation}
+where $g_i = 1-L/\mathcal R_i$, with $\mathcal R_i$ the mirrors' radii of curvature, and the sign $\pm$ is given by the sign of $g_1$. For symmetric cavities $\mathcal R_1 = \mathcal R_2 \Rightarrow g_1 = g_2$. The total cavity $g$ factor $g = g_1 g_2$ is an important parameter quantifying the cavity's geometrical stability. A strictly stable cavity verifies $0 < g < 1$, but in practice the cavity $g$ factor should not exceed a certain threshold $g_{\rm{max}}$ in order to maintain controllability~\cite{Wang2018}. The round-trip Gouy phase shift is an even more powerful parameter ($0 < \zeta < 2\pi$ for a strictly stable cavity) because it is useful in quantifying if a particular set of higher order modes will be co-resonant with the fundamental mode. The additional Gouy phase accumulated by \added[remark={Added note on notation}]{the $nm$-th}\footnote{{Note that the indices $n$ and $m$ used here refer to the order of the optical transverse mode, and not the electronic or momentum states of the atom $\ket{n}$ and $\ket{m}$ or the Bragg diffraction order $m$. It is assumed that the reader can infer the meaning of $n$ and $m$ from the context.}} mode with respect to the fundamental mode is $\left( n+m \right) \zeta$ in a cavity round-trip, leading to an optical suppression factor of that mode of~\cite{Araya1997}
+\begin{equation}
+	S_{nm} \equiv \left[ 1+\left(\frac{2\finesse}{\pi} \right)^2 \sin^2\left( \left[ n+m \right] \frac{\zeta}{2} \right) \right]^{-\frac{1}{2}}.
+	\label{equation:HOM_suppression}
+\end{equation}
+By setting a constraint of the type $S_{01,02} \leq S_{\rm{max}}$, we introduce a design requirement on the quality of the cavity as a spatial filter, as a low suppression factor of the first and second order modes means that the cavity will present a cleaner wavefront.
+
+The local Gouy phase shift of the cavity's fundamental Guassian mode, referenced to the location of the waist at the centre of the cavity, is given by (Equation~\ref{equation:local-Gouy-phase} for $z_0 = 0$)
+\begin{equation}
+	\zeta(z) = \arctan \left( \frac{z}{z_R}\right),
+	\label{equation:local_gouy_phase}
+\end{equation}
+where $z$ is the position along the optical axis with respect to the centre, $z_R = \pi w_0^2 / \lambda$ is the Rayleigh range, and $w_0$ is the beam waist radius. Using Equations~\ref{equation:HOM_suppression} and \ref{equation:local_gouy_phase} we derive an expression for the optical suppression of higher-order modes in terms of the cavity finesse, length, and beam waist
+\begin{empheq}[box=\fbox]{equation}
+	S_{nm} = \left[ 1+\left(\frac{2\finesse}{\pi} \right)^2 \sin^2\left(  2 \left(n+m\right) \arctan \left[ \frac{\lambda L}{2\pi w_0^2} \right]  \right) \right]^{-\frac{1}{2}},
+\label{equation:HOM_suppression_waist}
+\end{empheq}
+\added[remark={Added clarification.}]{where we have used $\zeta = 2 \left[ \zeta\left(\frac{L}{2}\right) - \zeta\left(-\frac{L}{2}\right) \right]$ (the factor 2 to compute the roundtrip phase shift). Note that $\zeta(z) - \zeta(-z) = 2 \zeta(z)$.}
+
+\afterpage{
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-cavity-spatial-filtering.pdf}
+  \clearpage
+  \caption[Spatial filtering and geometrical parameters vs beam size]{Continued on the following page.}% First caption
+  \label{figure:HOM_suppression}
+\end{figure}
+\begin{figure}[ht!]
+  \contcaption{Spatial filtering and geometrical properties of the cavity. The optical suppression factor of the first and second TEM modes serve as indication of the quality of the laser wavefronts as a function of beam waist size (a). Cavities with the same bandwidth (16~kHz here, the limit for $m=1,4$) have the same spatial filtering properties in the large waist limit. Also plotted: variation of the total cavity $g$ factor (b), the round-trip Gouy phase shift (c) and the mirror radii of curvature (d) of each cavity. As the beam waist varies from $10^{-2}$ to $10^2~$mm, the cavity geometries (e) go from near-unstable concentric ($\mathcal R \rightarrow L/2$, $g_{1,2} \rightarrow -1$, $\Delta \phi_G \rightarrow 2\pi$) through critically stable confocal ($\mathcal R \rightarrow L$, $g_{1,2} \rightarrow 0$, $\Delta \phi_G \rightarrow \pi$) and up to near-unstable plane-parallel ($\mathcal R \rightarrow +\infty$, $g_{1,2} \rightarrow +1$, $\Delta \phi_G \rightarrow 0$).}% Continued caption
+\end{figure}}
+
+We consider, as an example, three cavities of different length ---~1, 10, and 100~m~--- all having the same bandwidth of $16~$kHz, which is the lower limit for Bragg diffraction orders $m=1$ and $m=4$ (Figure~\ref{figure:HOM_suppression}). In the limit where the waist of the cavity is in the order of interest for atom interferometry, the suppression factors are approximately the same for all cavities having the same bandwidth,
+\begin{equation}
+	\mathop {\lim}\limits_{\left( \substack{\rm{large} \\ \rm{waist}} \right)} S_{nm} = 
+1-\frac{(n+m)^2 c^2 \lambda ^2 }{2 \pi ^4 \Delta \nu_{\rm{min}} ^2 w_0^4} + O\left(\frac{1}{w_0}\right)^8,
+\end{equation}
+as evidenced by the overlapping curves to the right of Figure~\ref{figure:HOM_suppression}~a. That is, for the large beam sizes needed in order to accommodate the thermally expanding clouds, the spatial filtering properties of cavities having the same bandwidth are approximately the same. When the cavity bandwidth is limited for design reasons, the wavefront quality is therefore also limited. Note that despite the fact that the bandwidth limits obtained in the previous section set a very high bar for the finesse of short cavities (e.g., roughly 10000 for $m=1,4$ at $L=1~$m), they have very similar performance as longer cavities with much smaller finesse (e.g., the $L=100$~m, $\finesse=100$ finesse cavity) for beam waist sizes on the order of a few millimetres. And of course, short cavities with finesses below the limit would have even worse performance in the region of interest than longer cavities operating at the limit.
+
+One always has to ensure that the round-trip Gouy phase shift is not a ratio of $\pi$ so as to avoid bunching of higher-order modes. For example, $S_{02}$ peaks when $S_{01}$ is minimum indicating confocality for a round-trip Gouy phase shift of $\zeta = \pi$ [Figure~\ref{figure:HOM_suppression}(a)]; all even modes bunch together at this point. Note that, e.g., for a beam waist size of $w_0 = 5$~mm, the 1 and 10~m cavities are near-unstable plane-parallel ($\zeta \approx 0.006~\pi$ and $0.063~\pi$, respectively), while the 100~m cavity is clearly stable ($\zeta \approx 0.587 \pi$) (Figure~\ref{figure:HOM_suppression}~b).
+
+The spatial filtering effect improves the quality of the beam inside the cavity regardless of the origin of the beam distortion, and applies in addition to other means of improving the input beam quality, such as pre-filtering, alignment, and mode matching. Here we do not consider specific input beam properties nor any fluctuations of the cavity parameters. Figure~\ref{figure:HOM_suppression}(a) indicates the relative difference in the intra-cavity build-up of the first and second order spatial modes, which represents the additional improvement in spatial filtering provided by the cavity.
+
+\FloatBarrier
+\section[Atom temperature and cavity length limits for interferometers]{Atom temperature and cavity length limits\\ for interferometers}
+	
+We distinguish two different limiting factors affecting the maximum allowed beam waist size in the cavity. The first one is the requirement of having a geometrically stable cavity, i.e., having a total $g$ factor\index{g factor} of less than what would be experimentally unrealisable. The second one stems from the requirement of achieving a certain level of spatial filtering while staying within the bandwidth bound established in the previous section. We introduce this requirement by constraining the optical suppression factor of the first and second order spatial modes $S_{01}$ and $S_{02}$.
+
+\begin{enumerate}
+	\item Geometrical limit:
+	\begin{empheq}[box=\fbox]{equation}
+		g \leq g_{\rm{max}}.
+	\end{empheq}
+	\item Optical limit:
+	\begin{empheq}[box=\fbox]{align}
+		S_{01,02} &\leq S_{\rm{max}}, \\
+		\Delta \nu &\geq \Delta \nu_{\rm{min}}.
+	\end{empheq}
+\end{enumerate}
+
+Short cavities will operate in the geometrical limit, as the smaller length comes at the price of putting the cavity very near the edge of geometrical instability. Larger cavities, on the other hand, will be optically limited, while easily maintaining a stable configuration despite the large waist. These upper bounds on beam waist size yield upper bounds on cloud temperature in order to keep the cloud within the confines of the beam (Figure~\ref{figure:cavity_limits}).
+
+Using Equations~(\ref{equation:local_gouy_phase}) and~(\ref{equation:RT-Gouy-phase-FP}) we derive an expression for the maximum beam waist given a maximum cavity $g$ factor $g_{\rm{max}}$:
+\begin{equation}
+	w_{0,\rm{geo}}\left(L\right) = \sqrt{ \frac{L \lambda}{2 \pi } \cot \left( \frac{\arccos \sqrt {g_{\rm{max}}}}{2} \right)}.
+\end{equation}
+Using Equation~\ref{equation:HOM_suppression_waist} we derive an expression for the maximum beam waist given a maximum suppression factor of the 1st order spatial mode $S_{\rm{max}}$:
+\begin{align}
+	w_{0,\rm{opt}}\left(L\right) =  \left[ \frac{\lambda ^2}{4 \pi^4 \Delta \nu_{\rm{min}}^2} \left( \frac{2c^2S_{\rm{max}}^2 +\pi^2 L^2 \Delta \nu_{\rm{min}}^2 \left( S_{\rm{max}}^2 - 1 \right) }{1-S_{\rm{max}}^2} \right. \right. +~~~~~~~~~~~~~~~ \nonumber \\
+	~~~~~~~~~~~~~~~  \left. \left. \frac{2c S_{\rm{max}} \sqrt{c^2S_{\rm{max}}^2 + \pi^2 L^2 \Delta \nu_{\rm{min}}^2 \left( S_{\rm{max}}^2 - 1 \right)} }{1-S_{\rm{max}}^2} \right) \right]^{1/4} ,
+	\label{equation:geo_waist}
+\end{align}
+where we have solved for $w_0$ in Equation~\ref{equation:HOM_suppression_waist} by setting $S_{01} = S_{\rm{max}}$, which gives eight complex solutions, four corresponding to real beams, and we have kept only the solution corresponding to the largest beam. In order to include the second order mode in our analysis, we repeat the same procedure setting $S_{02} = S_{\rm{max}}$ and solving for $w_0$ to find 16 complex solutions, eight corresponding to real beams, and we keep only one corresponding to the largest beam. We find that the largest beam possible under the $S_{02}$ constraint is always larger than that under the $S_{01}$ constraint within the interval
+\begin{equation}
+	L \in \left( 0 , \frac{\sqrt{3} c }{2 \pi  \Delta \nu_{\rm{min}}  } \frac{S_{\rm{max}}}{\sqrt{1-S_{\rm{max}}^2}} \right].
+\end{equation}
+except at the upper limit, where they are the same size. In other words, the optical suppression of the first order mode for a given beam waist is better than that of the second order mode within this interval, except at the upper limit where the suppression for both modes is the same and equal to $S_{\rm{max}}$. At larger $L$ both $S_{01}$ and $S_{02}$ violate the imposed constraint, and thus this upper limit will constitute the cavity length limit under the optical constraints.
+
+In the geometrical limit $w_{0,\rm{geo}} < w_{0,\rm{opt}}$, whereas in the optical limit $w_{0,\rm{opt}} < w_{0,\rm{geo}}$.
+
+The size of the atomic ensemble after a time $t$ during the experiment is characterized by a Gaussian distribution of width
+\begin{equation}
+	\sigma_t \equiv \sqrt{\sigma_0^2 + \sigma_v^2 t^2},
+	\label{equation:cloud_position_distribution}
+\end{equation}
+where $\sigma_0$ is the width of the initial position distribution, $\sigma_v \equiv (k_B \mathcal T_e/M)^{1/2}$ is the width of the velocity distribution of temperature $\mathcal T_e$ and mass $M$, and $k_B$ is the Boltzmann constant. Assuming that $\sigma_v t$ is much larger than $\sigma_0$, we can approximate Equation~\ref{equation:cloud_position_distribution} by
+\begin{equation}
+	\sigma_t \approx \sqrt{\frac{k_B \mathcal T_e}{M}} t.
+\end{equation}
+The size of the cloud at time $t$ must be, at most, equal to the size of the cavity waist. Thus, the temperature of the atomic ensemble is limited by the maximum waist sizes in either the geometrical or the optical limits,
+\begin{equation}
+	\mathcal T_e \leq \frac{M w_0^2}{k_B t^2}.
+	\label{equation:t_limit}
+\end{equation}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-cavity-limits.pdf}
+\clearpage
+\caption{Continued on the following page.}
+\label{figure:cavity_limits}
+\end{figure}
+\addtocounter{figure}{-1}
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-cavity-limits-2.pdf}
+\caption[Geometrical and optical limits of the cavity-assisted atom interferometer]{Geometrical and optical limits of the cavity-assisted atom interferometer. Beam waist size (b) and cloud temperature limits (a) are derived from a series of constraints. In the geometrical limit the upper bounds are set by the maximum cavity $g$ factor that is experimentally realisable (c). Longer cavities sit more comfortably within geometrical stability but in turn offer worse suppression of higher order spatial modes due to the bandwidth limit. In this region the upper bounds are set by the requirement of achieving a certain level of suppression of the first and second order spatial modes. The maximum cavity finesse is indicated in (d); cavities in the optical limit are by definition at the bandwidth limit, and thus also at the finesse limit. The temperature limits are calculated for two types of interferometric sequences (e). For on-axis sequences we show a case in which the atomic trajectories explore the entire cavity length and one in which they only use 1/10 of the length. For the perpendicular sequence type we show the limits for total measurement times of 100 and 250~ms.}
+\label{figure:cavity_limits}
+\end{figure}
+\FloatBarrier
+\clearpage}
+
+A cavity-assisted interferometer operating in the geometrical limit will have the temperature of the atomic ensembles limited by
+\begin{empheq}[box=\fbox]{equation}
+\mathcal T_e \leq \frac{M\lambda L}{ 2 \pi k_B t^2} \cot \left( \frac{1}{2} \arccos \sqrt{g_{\rm{max}}}\right)
+\label{equation:geometrical_limit}
+\end{empheq}
+whereas an interferometer operating in the optical limit requires, to first order in $L$,
+\begin{empheq}[box=\fbox]{equation}
+\mathcal T_e \lessapprox \frac{M c \lambda  }{\pi^2  k_B t^2 \Delta \nu_{\rm{min}} } \frac{S_{\rm{max}}}{\sqrt{1-S_{\rm{max}} ^2}}.
+\label{equation:optical_limit}
+\end{empheq}
+The approximation given here is valid to first order in $L$. For the exact expression, see Equations~(\ref{equation:geo_waist}) and~(\ref{equation:t_limit}). Lastly, the maximum cavity length allowed under the optical constraints is given by
+\begin{empheq}[box=\fbox]{equation}
+L_{\rm{max}} \equiv \frac{\sqrt{3} c  }{ 2 \pi \Delta \nu_{\rm{min}} } \frac{S_{\rm{max}}}{\sqrt{1-S_{\rm{max}} ^2}}.
+\label{equation:max_length}
+\end{empheq}
+This length limit is independent of the temperature of the atomic ensemble and is a consequence of the bandwidth and spatial filtering constraints. There are, thus, two factors at play limiting the length of cavities for atom interferometry, and when designing long cavities a sacrifice on either of these limits must be made: either the cavity bandwidth is chosen smaller than $\Delta \nu_{\rm{min}}$, with the consequent problem of increased interaction times and higher power requirements; or the requirements on spatial filtering are relaxed, losing part of the advantage of incorporating the cavity in the first place.
+
+\added[remark={Added remark.}]{Note that constraint set in Equation~\ref{equation:t_limit} is somewhat extreme: for a cloud of radius $\sigma_t$ being interrogated by a field of radius $w_0 = \sigma_t$, the intensity distribution of the field across the cloud is far from uniform. Assuming that transition probabilities average out within the cloud (as considered in~\cite{Riou2017}), this will lead to a contrast reduction in the interferometer. If it is considered that the cloud size should instead be a fraction of the beam size $\sigma_t = w_0/a$, then the temperature limits would scale by a factor $1/a^2$. For example, if we restrict the cloud size to be $\frac{1}{3}$ of the beam size, it would result in temperature limits nine times lower. A future iteration of this analysis should consider the impact of the $\sigma_t / w_0$ ratio on the performance of the interferometer, e.g., by including the transverse dimensions of the cloud and the optical field in the atom-optics model.}
+
+Owing to how the measurement time scales differently with cavity length for the two types of interferometers considered, the upper bound on cloud temperature scales differently too. In on-axis sequences it scales with 1 in the geometrical limit and $L^{-1}$ in the optical limit, whereas in perpendicular sequences it scales with $L$ and 1 respectively. The value $g_{\rm{max}}=0.999$ used here has been determined experimentally to be a safe choice in order to maintain controllability and good mode-filtering behaviour of the cavity~\cite{Wang2017, Wang2017phd}. For this choice, an interferometer running on-axis sequences and using the entire cavity length requires sub-$\mu$K temperatures throughout the range. When restricting the atomic trajectories to use only a fraction of the total cavity length, these limits are relaxed: if the atoms explore a fraction $1/\alpha$ of the length, the upper bound on cloud temperature scales with $\alpha$. Note that for on-axis interferometers the temperature limits in the optically-limited region are always lower than those in the geometrical limit, independent of the value of $S_{\rm{max}}$.
+
+For running perpendicular sequences the temperature bounds are more forgiving, specially for larger, optically-limited cavities. We have presented two cases with total measurement times of 250 and 100~ms, and the value $S_{\rm{max}}=0.02$ is chosen to obtain substantial suppression of higher order modes. This yields $w_{0,\rm{opt}} \approx 5~$mm, which is a typical design value~\cite{Riou2017}. Under these constraints large cavities put an upper temperature limit of $4.9~\mu$K at $L=10~$m and $3.8~\mu$K at $L=100~$m for the $t=250~$ms case, and $30.9~\mu$K at $L=10~$m and $23.8~\mu$K at $L=100~$m for the $t=100~$ms case. For perpendicular sequences cavity stability yields $w_{0,\rm{geo}} \approx 2.8~$mm at $L=1~$m, giving upper temperature limits of $ 1.3~\mu$K and $8.1~\mu$K for the $t=250~$ms and $t=100~$ms cases respectively. However, regardless of $t$, $\mathcal T_e$, or the sequence type, the maximum cavity length is $L_{\rm{max}} \approx 100~$m, and longer cavities would lie in the forbidden region under these constraints. The higher the order of the diffraction process, the more strict the temperature and length limits are due to the increasing value of $\Delta \nu_{\rm{min}}$. 
+
+These limits are conservative in the sense that the cavity is constrained to accommodate the size of the cloud at the centre, where the beam size is smallest. However, both in the geometrical limit and most of the optical limit (when the $g$ factor is close to 1), the cavity is in a near-unstable plane-parallel configuration and thus the size of the beam at the mirrors is approximately equal to the size of the beam waist.
+
+We have assumed that Doppler shifts between atom states are less than the cavity bandwidth. If the cavity is subject to accelerations along the optical axis, the bandwidth must be large enough so as to compensate for the Doppler detuning of the interferometric pulses. The larger bandwidth will result in worse spatial filtering, and therefore in lower upper bounds to cloud temperature in order to maintain the same level of suppression of higher-order modes. To compensate for an increase over the minimum cavity bandwidth, the constraint on the optical suppression of the first and second order spatial modes would have to be relaxed by approximately the same amount. E.g., the situation presented in Figure~\ref{figure:cavity_limits} is analogous for a cavity with bandwidth 160~kHz and $S_{\rm{max}}=0.2$.
+
+\section{Summary and future work}
+
+To summarise, we have shown that there is a lower bound on the cavity bandwidth below which the photon-atom interaction time increases substantially. Cavities with bandwidths below the minimum parametrically push the atomic diffraction process into the long-interaction Bragg and channeling regimes. A cavity operating at the bandwidth limit for the specific diffraction process provides: ($i$) Maximum power enhancement of the atom optics pulses. ($ii$) Minimum elongation of the interaction time, potentially minimizing the degradation of atomic flux due to velocity selectivity. ($iii$) Best spatial filtering of the interferometric beams.
+
+We have derived the spatial filtering properties of cavities operating at this bandwidth limit as a function of beam waist size. We have further derived beam waist size limits for the interferometer as a function of cavity length, which are divided into what we call the geometrical and optical limits. These limits allow us to determine the maximum temperatures of the atomic ensemble so that the atoms fit within the confines of the beam. A cavity operating with a beam waist size in these limits guarantees that: ($i$) the cavity is stable, and ($ii$) the 1st and 2nd order spatial modes are suppressed below the desired threshold. In the geometrical limit ---affecting short cavities--- the maximum beam waist size scales with $\sqrt{L}$, whereas in the optical limit --- affecting long cavities --- it stays approximately constant.
+
+A length limit emerges from the optical constraints, restricting the practicality of long-baseline detectors. This limit is independent of temperature, scales inversely with the cavity bandwidth and, to first order, scales directly with the maximum suppression factor of higher-order modes. These findings should assist the design of current and future detectors using two-mirror cavities (see Chapter~\ref{chap:AIFO-3}), and pave the way towards alternative cavity designs (see Chapter~\ref{chap:AIFO-4}).
+

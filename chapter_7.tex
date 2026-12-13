@@ -1,0 +1,376 @@
+\minitoc
+\newpage
+
+\section[A novel resonator design for enhanced atom interferometry]{A novel resonator design\\for enhanced atom interferometry}
+
+\lettrine{I}{n} Chapters~\ref{chap:AIFO-1} and~\ref{chap:AIFO-2} we calculated a series of design constraints for employing Fabry-Perot cavities to assist the large momentum transfer beam splitter pulses in an atom interferometer based on multi-photon Bragg diffraction. One of the fundamental limitations of cavities for this application, regardless of the number of elements in the cavity, is the cavity bandwidth limit, below which the cavity provides significant degradation of the interferometric pulses. The bandwidth limit, however, is of no concern in experiments employing short cavities, as the short length means that the cavity finesse can be made relatively large whilst maintaining the cavity bandwidth above such limit.
+
+Short cavities, however, are challenged by the requirement of maintaining a stable configuration whilst supporting a fundamental Gaussian mode capable of accommodating the size of the atomic ensembles as they thermally expand during the measurement. By setting a maximum cavity $g$ factor $g_{\rm{max}}$ for a symmetric cavity, we derived the maximum allowed beam waist radius in the \emph{geometrical limit} as a function of cavity length as (Equation~\ref{equation:geo_waist})
+\begin{equation}
+	w_{0,\rm{geo}}\left(L\right) = \sqrt{ \frac{L \lambda}{2 \pi } \cot \left( \frac{\arccos \sqrt {g_{\rm{max}}}}{2} \right)}, \nonumber
+\end{equation}
+which in turn translates into a temperature limit for the atomic ensembles of (Equation~\ref{equation:geometrical_limit})
+\begin{equation}
+\mathcal T_e \leq \frac{M\lambda L}{ 2 \pi k_B t^2} \cot \left( \frac{1}{2} \arccos \sqrt{g_{\rm{max}}}\right), \nonumber
+\end{equation}
+\added[remark={Added remark, see footnote.}]{assuming that the radius of the optical field inside the cavity must match the size of the expanding atomic ensemble}\footnote{{This is a very relaxed constraint, as in reality the radius $w_0$ of the beam should be larger than the radius of the atomic ensemble $\sigma_t$ to yield a more uniform intensity profile across the cloud. For a ratio $w_0/\sigma_t = a$, the temperature limit scales with $1/a^2$.}}. See Figure~\ref{figure:cavity-limits-geo} for an example with $g$ factors of $0.999$ and $0.99999$ (the latter is an extreme example that would be exceedingly difficult to implement experimentally).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-cavity-limits-geo.pdf}
+\caption[Atom temperature limits in the geometrical limit]{Atom temperature limits in Fabry-Perot cavities for $g$ factors of $0.999$ (blue) and $0.99999$ (red), for full-length on-axis sequences (solid lines) and perpendicular sequences with $2T = 250$~ms (dashed lines). Short cavities are limited by the need to be configured near the edge of geometrical instability in order to accommodate the size of the atomic ensemble as it expands during the measurement. See Figure~\ref{figure:cavity_limits}~e for a depiction of the two types of interferometer sequence considered. The vertical dotted lines represent the boundary between the geometrical limit and the optical limit, derived in Chapter~\ref{chap:AIFO-2}. The red lines, corresponding to a near-unstable cavity with $g = 0.99999$, represent an extreme case that is not experimentally feasible. These limits represent the somewhat extreme case where the size of the beam waist is constrained to be equal to the size of the cloud. }
+\label{figure:cavity-limits-geo}
+\end{figure}
+
+
+To get around this limitation, we present the design of an optical cavity capable of sustaining a very large beam ($w(z) > 8$~mm through a 1~m region) with tuneable stability. The ability to engineer the cavity's round-trip Gouy phase shift means that the cavity will provide improved Gaussian mode non-degeneracy up to a certain order. This experiment is a demonstrator for a large-waist cavity for enhanced atom interferometry with low wavefront distortions. The 4-mirror setup allows for a stable configuration with substantially greater beam sizes than those that can be obtained in a Fabry Perot cavity of the same path length whilst maintaining stability. The 4-mirror cavity can be used to interrogate clouds of up to 10~mm in size along a region of 1~m.
+
+The setup makes use of four mirrors in a ``beam expander'' configuration: $M_1$ (input convex mirror), $M_2$ (inner convex mirror), $M_3$ (inner concave mirror), and $M_4$ (end plane mirror). $M_1$ and $M_2$ expand the input beam, $M_3$ nearly collimates it, and $M_4$ closes the resonator. The region between $M_4$ and $M_3$ is the ``science region'', where the resulting resonator configuration yields a very large beam. The length $d_3$ of this region is set to 1 m to allow for sufficient space for running an interferometer sequence. For example, the cavity can be used to run several interferometers in parallel along the optical axis with the clouds being loaded perpendicularly into it. The distance $d_1$ between $M_1$ and $M_2$ can be modified to tune the round-trip Gouy phase shift between 0$^{\circ}$ and 180$^{\circ}$, hence effectively tuning the stability of the cavity and the amount of suppression of higher order transverse modes. The setup is illustrated in Figure~\ref{4-mirror-setup}.
+
+To greatly simplify a possible experimental iteration of this design, we adopt a laser wavelength of $1064$~nm, which makes many of the required components readily available and/or cheaper. This will influence the cavity's design parameters, i.e., the distances between mirrors and the radii of curvature of the mirrors. Note that when designing a cavity for atom interferometry the laser wavelength will be different, according to the atomic transition of interest, and the cavity parameters will need to be re-computed.
+
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/4-mirror-setup.pdf}
+\caption[Scheme of the 4-mirror cavity setup]{The 4-mirror cavity setup depicted here (not to scale) offers the possibility of accommodating a very large beam whilst maintaining a stable configuration in a relatively compact setup. The input and second mirrors expand the input beam, the third mirror nearly-collimates it, and the end mirror closes the resonator. The distance between the input mirror and the second mirror can be modified to tune the round-trip Gouy phase shift between 0$^{\circ}$ and 180$^{\circ}$.}
+\label{4-mirror-setup}
+\end{figure}
+
+
+
+\section{Eigenmode size and stability}
+
+We start by computing the cavity's fundamental Gaussian mode by applying the self-consistency condition to a Gaussian beam of complex beam parameter $q(z)$. We recall from Section~\ref{section:resonator-stability} that this condition can be expressed as
+\begin{equation}
+	\hat M(z) \*{q}(z) = \*{q}(z), \nonumber
+\end{equation}
+where $\*{q}(z)$ is the column vector $(q(z), 1)^T$, and $\hat M(z)$ is the resonator's round-trip transfer matrix referenced to a plane at position $z$ in the optical axis. Solving for the complex beam parameter and imposing a confined solution yields
+\begin{equation}
+	\frac{1}{q(z)} = \frac{ M_{22}(z)- M_{11}(z)}{2 M_{12}(z)} - \frac{\sqrt{1-m^2}}{\abs{ M_{12}(z)}} = \frac{1}{R(z)} - i \frac{\lambda}{\pi w^2(z)}, \nonumber
+\end{equation}
+where $R(z)$ is the radius of curvature of the beam, $w(z)$ is the beam radius, and $m = \tr \hat M(z) / 2$ is known as the resonator's $m$ value, from which we define the $g$ factor as $g = (m+1)/2$. If $m$ is real and $\abs{m} \leq 1$ (i.e., if $0 \leq g \leq 1$), the resonator is real and geometrically stable and therefore the solution is confined and has a real and positive radius given by (Equation~\ref{equation:beam-waist-M12})
+\begin{equation}
+	w^2(z) = \frac{\lambda}{\pi} \frac{ \abs{ M_{12}(z)} }{ \sqrt{1-m^2} } . \nonumber
+\end{equation}
+The cavity's round-trip Gouy phase shift can be cast in terms of $q(z)$ as
+\begin{equation}
+	\zeta = \arctan \left( \frac{\Re \left[ q(z) \right] }{\Im \left[ q(z) \right]} \right) = \sgn \left[ M_{12}(z)\right] \arccos \left( m \right).
+\end{equation}
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/4-mirror-matrices.pdf}
+\caption[Transfer matrices of the 4-mirror cavity setup]{Diagram of the 4-mirror cavity showing the corresponding transfer matrices for a complete round-trip referenced to an arbitrary point in the science region.}
+\label{4-mirror-matrices}
+\end{figure}
+
+\begin{table}
+\centering
+\begin{tabular}{ cc }
+\toprule
+Parameter & metres \\
+\midrule
+$d_2$ & $1.6$ \\
+$d_3$ & $1$ \\
+$\mathcal{R}_1$ & $-1$ \\
+$\mathcal{R}_2$ & $-1$ \\
+$\mathcal{R}_3$ & $4$ \\
+$d_1^{(g=1)}$ & $1$ \\
+$d_1^{(g=0)}$ & $2$ \\
+$d_1+d_2+d_3$ & $3.6-4.6$ \\
+%$g$ & $-0.41d_1^2+0.23d_1+1.18$ \\
+%$\zeta$ & $\pi \arccos(-0.82d_1^2+0.46d_1+1.36)$ \\
+\bottomrule
+\end{tabular}
+\caption{Cavity parameters for the eigenmode represented in Figure~\ref{4-mirror-eigenmode}. By changing the distance $d_1$ between the input mirror and the second mirror from $1$ to $2$~m, the cavity $g$ factor goes from $1$ to $0$. The range of $d_1$ over which the cavity's round-trip Gouy phase changes by $180^{\circ}$ is exactly equal to $\abs{\mathcal R_1}$}
+\label{tab1}
+\end{table}
+
+In a multi-element resonator the round-trip transfer matrix needs to be defined piecewise along the propagation direction, with each piece corresponding to a region between two elements. As such, in the 4-mirror cavity $\hat M(z)$ is defined as
+\begin{align}
+\hat M(z) \equiv \left\{ 
+\begin{array}{l} 
+\hat M^{(a)}(z), \qquad 0 \le z < d_1 \\
+\hat M^{(b)}(z - d_1), \qquad d_1 \le z < d_1 + d_2 \\
+\hat M^{(c)}(z - d_1 - d_2), \qquad d_1 + d_2 \le z \le d_1 + d_2 + d_3
+\end{array} \right.
+\end{align}
+where the planes $z=0$, $z=d_1$, $z=d_1+d_2$, and $z=d_1+d_2+d_3$ correspond to the positions of the mirrors $M_1$, $M_2$, $M_3$, and $M_4$ respectively. The matrices $\hat M^{(a)}(z)$, $\hat M^{(b)}(z)$, and $\hat M^{(c)}(z)$ give the round-trip transfer to a point at a distance $z$ from mirrors $M_1$, $M_2$, and $M_3$ respectively. For example, the round-trip transfer matrix referenced to an arbitrary point in the science region, $\hat M^{(c)}(z)$, is given by (see Figure~\ref{4-mirror-matrices})
+\begin{empheq}[box=\fbox]{equation}
+	\hat M^{(c)}(z) \equiv \hat S(d_3-z) \hat M_4 \hat S(d_3) \hat M_3 \hat S(d_2) \hat M_2 \hat S(d_1) \hat M_1 \hat S(d_1) \hat M_2 \hat S(d_2) \hat M_3 \hat S(z),
+\end{empheq}
+where $\hat M_i$ is the transfer matrix of the $i$-th mirror with radius of curvature $\mathcal R_i$, given by
+\begin{equation}
+	\hat M_i \equiv \left( {\begin{array}{*{20}{c}}
+			1&0\\
+			{ - \frac{2}{{{{\mathcal R}_i}}}}&1
+\end{array}} \right)
+\end{equation}
+and $\hat S(z)$ is the transfer matrix for a free space propagation of length $z$, given by
+\begin{equation}
+\hat S(z) \equiv \left( {\begin{array}{*{20}{c}}
+1&z\\
+0&1
+\end{array}} \right)
+\end{equation}
+
+We can characterise the stability of the cavity as a function of the mirror's radii of curvature and the distances between mirrors by calculating the trace of $\hat M(z)$, which is independent of $z$. The cavity's $g$ factor is given by\index{g factor}
+\begin{align}
+g = &\frac{4d_1d_2+\mathcal{R}_2(\mathcal{R}_3-2d_2)-2d_1(\mathcal{R}_2+\mathcal{R}_3)}{\mathcal{R}_1\mathcal{R}_2^2\mathcal{R}_3^2} \cdot \nonumber \\
+& \begin{array}{l}
+  \left[ {4{d_2}({{\cal R}_1} - {d_1}) + 2({d_1} + {d_2} - {{\cal R}_1}){{\cal R}_2}} \right.\\
+\left. { ~~~~~~~~~~~~~~~~~~~~+ 2(1 + {d_2})({d_1} - {{\cal R}_1}){{\cal R}_3} - (1 + {d_1} + {d_2} - {{\cal R}_1}){{\cal R}_2}{{\cal R}_3}} \right]
+\end{array}
+\end{align}
+where we have set $d_3=1$ m (all parameters given in metres).
+
+Of special interest are the beam spots at each mirror, given by
+
+\begin{minipage}{.4\linewidth}
+\begin{align}
+\begin{split}
+	w_1^2 \equiv \frac{\lambda}{\pi} \frac{ \abs{ M^{(a)}_{12}(0)} }{ \sqrt{1-m^2} }, \nonumber \\
+w_2^2 \equiv \frac{\lambda}{\pi} \frac{ \abs{ M^{(b)}_{12}(0)} }{ \sqrt{1-m^2} }, \nonumber 
+\end{split}
+\end{align}
+\end{minipage}
+\begin{minipage}{.1\linewidth}
+\centering and
+\end{minipage}
+\begin{minipage}{.4\linewidth}
+\begin{align}
+\begin{split}
+w_3^2 \equiv \frac{\lambda}{\pi} \frac{ \abs{ M^{(c)}_{12}(0)} }{ \sqrt{1-m^2} }, \\
+w_4^2 \equiv \frac{\lambda}{\pi} \frac{ \abs{ M^{(c)}_{12}(d_3)} }{ \sqrt{1-m^2} }.
+\end{split}
+\end{align}
+\end{minipage}
+\\
+
+The complete expressions of $w_{1,2,3,4}$ as a function of the cavity parameters \{$d_1$, $d_2$, $d_3$, $\mathcal{R}_1$, $\mathcal{R}_2$, $\mathcal{R}_3$\} are too long to be reproduced here. Note that due to the particularity of this setup $w_3 \approx w_4$, \added[remark={Added remark.}]{and the beam maintains a large size in the 1~m long science region, which is one of the main features of this cavity.}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/4-mirror-eigenmode.pdf}
+\caption[Eigenmode size and stability as a function of the $d_1$ length.]{Eigenmode size (beam spots $w_1$ and $w_4$ at the input and end mirrors respectively) and stability (cavity's $g$ factor and round-trip Gouy phase shift $\zeta$) as a function of the distance $d_1$ between the input mirror and the second mirror, for the cavity parameters collected in Table~\ref{tab1}.}
+\label{4-mirror-eigenmode}
+\end{figure}
+
+\begin{table}[b!]
+\centering
+\begin{tabular}{ ccccccc }
+\toprule
+& & & \multicolumn{3}{c}{ Beam spots (mm) } & \\
+$d_1$ & $g$ & $\zeta~(^{\circ})$ & $w_1$ & $w_2$ & $w_4$ & $w_4/w_1$ \\
+\midrule
+1 & 1 & 0 & $+\infty$ & $+\infty$ & $+\infty$ & n/a \\
+1.001 & 0.999 & 2.78 & 2.87 & 5.74 & 28.7 & 10.0 \\
+\rowcolor{gray!30} 1.080 & 0.950 & 25.8 & 0.944 & 2.00 & 10.0 & 10.1 \\
+\rowcolor{gray!30} 1.100 & 0.937 & 29.1 & 0.889 & 1.91 & 9.57 & 10.8 \\
+\rowcolor{gray!30} 1.200 & 0.866 & 43.0 & 0.731 & 1.70 & 8.50 & 11.6 \\
+\rowcolor{gray!30} 1.315 & 0.773 & 56.8 & 0.631 & 1.62 & 8.11 & 12.8 \\
+\rowcolor{gray!30} 1.410 & 0.689 & 67.8 & 0.572 & 1.61 & 8.05 & 14.1 \\
+\rowcolor{gray!30} 1.500 & 0.602 & 78.2 & 0.524 & 1.63 & 8.14 & 15.5 \\
+\rowcolor{gray!30} 1.680 & 0.409 & 100 & 0.438 & 1.75 & 8.75 & 20.0 \\
+\rowcolor{gray!30} 1.720 & 0.363 & 106 & 0.418 & 1.80 & 8.99 & 21.5 \\
+\rowcolor{gray!30} 1.745 & 0.333 & 110 & 0.405 & 1.83 & 9.17 & 22.6 \\
+\rowcolor{gray!30} 1.828 & 0.230 & 123 & 0.359 & 2.00 & 10.0 & 27.9 \\
+1.999 & 0.00141 & 176 & 0.0950 & 7.13 & 35.7 & 376 \\
+2 & 0 & 180 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\caption{Optical parameters of the cavity for different values of the distance $d_1$ between the input mirror and the second mirror, for the parameters listed in Table~\ref{tab1}. The values in grey correspond to viable choices of $d_1$ with improved Guassian mode non-degeneracy (see Section~\ref{section:4-mirror-FOM}).}
+\label{tab2}
+\end{table}
+
+In order to understand the behaviour of the setup it is useful to trace the beam back from $M_4$ to $M_1$, in the direction opposite to incidence. We start with a beam with a very large spot size at the end mirror, $w_4 \approx 10$ mm. As the beam propagates freely to $M_3$, it accumulates only a small amount of Gouy phase due to the very large Rayleigh range in this region. Let us recall that the local Gouy phase of the beam is given by
+\begin{equation}
+	\eta(z) = \frac{\Re \left\{q(z) \right\} }{\Im \left\{q(z) \right\} } = \arctan \left( \frac{z-z_0}{z_R} \right),
+\end{equation} 
+where $z_R = \Im{q(z)} = \pi w_0^2/\lambda$ is the Rayleigh range, which is independent of $z$ for any real Gaussian beam propagating in free space, $z_0$ is the location of the beam waist ($z_0 = z:R(z)\rightarrow +\infty$), and $w_0$ is the radius of the beam at the waist. Note that as the beam propagates in the cavity, $z_R$ suffers step changes at every interface, which changes the rate of change of $\zeta$, but $\zeta$ itself never suffers a step change. A beam will accumulate a large amount of Gouy phase if it propagates close to the location of its waist.
+
+The beam has a large Rayleigh range relative to $d_3$ as it propagates in the science region, so the accumulated Gouy phase in this region is only a small fraction of $\zeta$. The beam is then reflected from the concave mirror $M_3$, which places an image waist at a distance $\mathcal{R}_3/2$ from that mirror. The convex mirror $M_2$ is then placed at a distance $d_2 < \mathcal{R}_3/2$ from $M_3$ so that, once again, the beam accumulates only a small amount of phase as it propagates far from the location of its waist. The reflection from $M_2$ of a beam with a virtual waist outside the cavity, expands the beam and places an image waist at a certain distance from it. Finally, $M_1$ is placed conveniently at a point before the image of $M_2$, where it will match the radius of curvature of the beam in order to \emph{close} the resonator, yielding a beam spot $w_1$ at the position of $M_1$ much smaller than the beam spot $w_4$ at the position of $M_4$. In the resulting configuration, the distance $d_1$ between $M_1$ and $M_2$ can be modified to tune $\zeta$ from $\zeta = 0^{\circ}~(g=1)$ to $\zeta=180^{\circ}~(g=0)$.
+
+Under the set of assumptions used here, the critical points in $d_1$ are given by
+\begin{equation}
+	d_{1}^{(g=1)} \equiv \mathcal{R}_1 + \frac{\mathcal{R}_2}{2}+\frac{\mathcal{R}_2^2}{4d_2 -2(\mathcal{R}_2+\mathcal{R}_3)}, \qquad d_{1}^{(g=0)} \equiv \frac{\mathcal{R}_2 (2d_2-\mathcal{R}_3)}{4d_2 -2 (\mathcal{R}_2+\mathcal{R}_3)},
+\end{equation}
+which reveals that the total tuneable $d_1$ range is
+\begin{empheq}[box=\fbox]{equation}
+	\abs{d_{1}^{(g=1)}-d_{1}^{(g=0)}}= \abs{\mathcal{R}_1}.
+\end{empheq}
+
+\added[remark={Added RT Gouy phase units.}]{Figure}~\ref{4-mirror-eigenmode} shows $w_1$, $w_4$, $g$ and $\zeta$ for the set of parameters specified in Table~\ref{tab1}. Note how very large values of $w_4$ can be obtained in a relatively compact setup and with a tuneable round-trip Gouy phase shift, starting from a relatively small spot size in the input mirror. In this example the total cavity length varies from 3.6 to 4.6~m, with the largest section varying from 1.6 to 2~m. More compact configurations may be achieved in future iterations of the experiment, at the expense of a lower magnification $w_4/w_1$ and less common mirror radii of curvature.
+
+In this configuration the spot size at the end mirror $w_4$ never falls below 8~mm for any value of $d_1$. For values of $d_1$ close to instability ($d_1 \rightarrow d_{1}^{(g=0)}$ or $d_1 \rightarrow d_{1}^{(g=1)}$) $w_4$ grows exponentially. We will consider the `usable' $d_1$ range to be that where $w_4$ falls below 10~mm, which for this configuration is the $(1.080, 1.828)$~m interval, corresponding to a $g$ interval of $(0.95,0.23)$ approximately. Table~\ref{tab2} displays the relevant optical parameters for several values of $d_1$.
+
+
+\section{Transient response}
+
+The 4-mirror cavity will have a response to short pulses similar to that of a Fabry-Perot cavity of the same optical path length, with the difference being that the cavity bandwidth (and hence the finesse) of the four mirror setup is different due to the four additional internal reflections per round-trip owned to the two extra mirrors.
+
+We build a time domain model of the cavity and derive expressions for the reflected, transmitted and circulating field amplitudes. We then assume a constant driving field and derive expressions for the cavity's reflected, transmitted and circulating intensity response functions, the cavity bandwidth, and the finesse, as well as the optical suppression factor of higher order modes in the circulating field. We use the same notation and conventions as in Section~\ref{section:time-domain-model}, using complex phasors $a(t)$ in units of $\sqrt{\rm{W}}$ and $90^{\circ}$ phase shifts on transmission.
+
+\begin{figure}
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/4-mirror-fields.pdf}
+\caption[Fields in the 4-mirror cavity]{The incident field with amplitude $a_{\rm{in}}(t)$ is reflected and/or transmitted by the cavity mirrors.}
+\label{4-mirror-fields}
+\end{figure}
+
+Assuming that the cavity is subject to an input excitation of time-varying amplitude $a_{\rm{in}}(t)$ in near-normal incidence, and considering only the on-axis variation of the field, it is possible to write a series of difference equations by following the beam through a round-trip in the resonator (Figure~\ref{4-mirror-fields}),
+%\begin{minipage}{.5\linewidth}
+%\begin{align}
+%a_1(t) &= it_1a_{\rm{in}}(t)+r_1a_{12}(t), \nonumber \\
+%a_3(t) &= r_2a_2(t), \nonumber \\
+%a_5(t) &= r_3a_4(t), \nonumber \\
+%a_{\rm{trans}}(t) &= it_4a_6(t), \nonumber \\
+%a_8(t) &= a_7(t-\tau_3)e^{-i\phi_3}, \nonumber \\
+%a_{10}(t) &= a_9(t-\tau_2)e^{-i\phi_2}, \nonumber \\
+%a_{12}(t) &= a_{11}(t-\tau_1)e^{-i\phi_1}, \nonumber
+%\end{align} 
+%\end{minipage}
+%\begin{minipage}{.5\linewidth}
+%\begin{align}
+%a_2(t) &= a_1(t-\tau_1)e^{-i\phi_1}, \nonumber \\
+%a_4(t) &= a_3(t-\tau_2)e^{-i\phi_2}, \nonumber \\
+%a_6(t) &= a_5(t-\tau_3)e^{-i\phi_3}, \nonumber \\
+%a_7(t) &= r_4a_6(t), \nonumber \\
+%a_9(t) &= r_3a_8(t), \nonumber \\
+%a_{11}(t) &= r_2a_{10}(t), \nonumber \\
+%a_{\rm{refl}}(t) &=r_1a_{\rm{in}}(t) + it_1a_{12}(t),
+%\end{align} 
+%\end{minipage}
+%\\
+\begin{align}
+a_1(t) &= it_1a_{\rm{in}}(t)+r_1a_{12}(t), \nonumber \\
+a_2(t) &= a_1(t-\tau_1)e^{-i\phi_1}, \nonumber \\
+a_3(t) &= r_2a_2(t), \nonumber \\
+a_4(t) &= a_3(t-\tau_2)e^{-i\phi_2}, \nonumber \\
+a_5(t) &= r_3a_4(t), \nonumber \\
+a_6(t) &= a_5(t-\tau_3)e^{-i\phi_3}, \nonumber \\
+a_{\rm{trans}}(t) &= it_4a_6(t), \nonumber \\
+a_7(t) &= r_4a_6(t), \nonumber \\
+a_8(t) &= a_7(t-\tau_3)e^{-i\phi_3}, \nonumber \\
+a_9(t) &= r_3a_8(t), \nonumber \\
+a_{10}(t) &= a_9(t-\tau_2)e^{-i\phi_2}, \nonumber \\
+a_{11}(t) &= r_2a_{10}(t), \nonumber \\
+a_{12}(t) &= a_{11}(t-\tau_1)e^{-i\phi_1}, \nonumber \\
+a_{\rm{refl}}(t) &=r_1a_{\rm{in}}(t) + it_1a_{12}(t),
+\end{align} 
+where $\tau_i = d_i/c$ is the photon transit time between successive mirrors, and $\phi_i = k d_i$ the corresponding acquired phase. The total $M_1$ to $M_4$ photon transit time is $T=L/c$, and the total phase delay is $\phi = k L$, with $L = d_1 +d_2 +d_3$. The total forward propagating field inside the resonator at the position of the end mirror is
+\begin{equation}
+	a_6(t) = i t_1 r_2r_3 a_{\rm{in}}(t-T)e^{-i\phi}+r_1r_2^2r_3^2r_4a_6(t-2T)e^{-i2\phi},
+\end{equation}
+and the transmitted and reflected field amplitudes are given by
+\begin{align}
+	a_{\rm{trans}}(t) &= -t_1t_4 r_2r_3 a_{\rm{in}}(t-T)e^{-i\phi}+r_1r_2^2r_3^2r_4a_{\rm{trans}}(t-2T)e^{-i2\phi}, \\
+	a_{\rm{refl}}(t) &= r_1 a_{\rm{in}}(t) + r_2^2 r_3^2 r_4 \left[- \left(t_1^2 + r_1^2 \right) a_{\rm{in}}(t-2T) + r_1 a_{\rm{refl}}(t-2T) \right]e^{-i2\phi}
+\end{align}
+These equations can be easily iterated using a for-loop to compute the response of the cavity to an arbitrary time-varying input. The time step of the simulation should be chosen carefully (see Section~\ref{section:time-domain-model}). 
+
+\section{Over-coupling and transverse mode filtering}
+
+When designing optical cavities for laser systems, an important consideration is whether the cavity should be \emph{under-coupled}, \emph{over-coupled}, or \emph{impedance matched} for the particular application. These terms refer to the relationship between the cavity's input power transmissivity and all other resonator losses per round-trip, and the choice has a strong impact on the performance of the cavity. When the cavity is over-coupled, the circulating field power on resonance is enhanced, and thus spatial mode filtering is enhanced too. The impedance matching condition is found by calculating the reflection intensity response of the cavity, which is zero when the cavity is impedance matched and on resonance.
+
+Taking the static solutions of the fields, considering a constant driving field $a_{\rm{in}} = \rm{const}$, yields
+\begin{align}
+	a_6 &= \frac{ i t_1 r_2r_3 a_{\rm{in}} e^{-i\phi}}{1-r_1r_2^2r_3^2r_4 e^{-i2\phi}}, \\
+	a_{\rm{trans}} &= \frac{-t_1t_4 r_2r_3 a_{\rm{in}} e^{-i\phi} }{ 1-r_1r_2^2r_3^2r_4 e^{-i2\phi} }. \\
+	a_{\rm{refl}} &= \frac{ r_1 a_{\rm{in}} - r_2^2 r_3^2 r_4(r_1^2 + t_1^2) a_{\rm{in}} e^{-i2\phi} } { 1-r_1 r_2^2 r_3^2 r_4 e^{-i2\phi} }.
+\end{align}
+
+We can now calculate the transmission intensity response function by casting $\abs{a_{\rm{trans}}/a_{\rm{in}}}^2$, which takes the form of the Airy distribution\index{Airy function}
+\begin{equation}
+	\mathcal T(\phi) \equiv \abs{\frac{a_{\rm{trans}}}{a_{\rm{in}}}}^2 = \abs{\frac{-t_1t_4r_2r_3e^{-i\phi}}{1-r_1r_2^2r_3^2r_4e^{-i2\phi}}}^2=\frac{1}{\frac{(1-r_1r_2^2r_3^2r_4)^2}{t_1^2t_4^2r_2^2r_3^2}+\frac{4r_1r_4}{t_1^2t_4^2}\sin^2\left(\phi\right)}.
+\end{equation}
+This function peaks when the cavity is on resonance, i.e.\ when $\phi = k L = m \pi$, with $m \in \mathbb Z$. Let $\epsilon$ be the phase width of the resonance peaks,
+\begin{equation}
+	\mathcal T\left(m\pi \pm \frac{\epsilon}{2}\right) = \frac{1}{2} \quad \Rightarrow \quad \frac{(1-r_1r_2^2r_3^2r_4)^2}{t_1^2t_4^2r_2^2r_3^2}+\frac{4r_1r_4}{t_1^2t_4^2}\sin^2\left(\pm \frac{\epsilon}{2}\right) = 2 \nonumber \\
+\end{equation}
+In the case of the Fabry-Perot cavity we obtain an explicit expression for $\epsilon$ as a function of the mirrors' electric parameters by expanding $\sin^2(\pm \frac{\epsilon}{2})$ to second order in $\epsilon$. In the 4-mirror resonator it is no longer practical to truncate to second order in $\epsilon$, as the obtained result is far from accurate. Including the fourth order term brings us closer to a meaningful solution. The cavity finesse is then obtained as the ratio of the separation of adjacent peaks to the peak width,
+\begin{equation}
+	\finesse \equiv \frac{\pi}{\epsilon}.
+\end{equation}
+The explicit expression of $\finesse$ as a function of the cavity parameters is too long to be reproduced here. Treating the four mirrors as identical and lossless, with amplitude reflection coefficients $r$, and truncating to fourth order in $\epsilon$, yields
+\begin{equation}
+\textstyle
+\finesse \approx \frac{{\pi \sqrt {{r^5} + 10{r^{11}} + {r^{17}}} }}{{\left| {{r^6} - 1} \right|\left( {6{r^5} + \sqrt 6 \sqrt {{r^{20}} + 2{r^{18}} + {r^{16}} + 12{r^{14}} + 21{r^{12}} + 16{r^{10}} + 21{r^8} + 12{r^6} + {r^4} + 2{r^2} + 1} } \right)}}. \nonumber
+\end{equation}
+However, this expression is still off by a factor of about $1.5$ when compared to a FINESSE simulation~\cite{FINESSE} of the cavity. Therefore expanding to fourth order in $\epsilon$ is still inaccurate. When compared to a Fabry-Perot cavity with identical mirrors, the finesse of the 4-mirror cavity is a factor of $\approx 3$ lower.
+
+The reflection amplitude transfer function is given by
+\begin{equation}
+	R(\phi) \equiv \frac{a_{\rm{refl}}}{a_{\rm{in}}} = \frac{r_1 - r_2^2 r_3^2 r_4(r_1^2 + t_1^2) e^{-i2\phi} }{1-r_1 r_2^2 r_3^2 r_4 e^{-i2\phi}}.
+\end{equation}
+Let $T_i = t_i^2$, $R_i=r_i^2$, and $L_i = 1 - r_i^2 - t_i^2$ be the power transmitted, reflected, and lost at mirror $M_i$. For a cavity on resonance, $R(m\pi)$ takes the form
+\begin{equation}
+	R(m \pi) = \frac{\sqrt{1-T_1-L_1} - R_2 R_3 \sqrt{R_4} (1 - L_1) }{1- \sqrt{R_1 R_4} R_2 R_3 }.
+\end{equation}
+Solving $R(m\pi) = 0$ for $T_1$ gives the condition for impedance matching,
+\begin{align}
+	T_1^{(\rm{im})} &\equiv L_1 - 1 + (1 - L_1)^2 R_2^2 R_3^2 R_4 \nonumber \\
+					&= L_1 - 1 + (1 - L_1)^2 (1-T_2-L_2)^2 (1-T_3-L_3)^2 (1-T_4-L_4).
+\end{align}
+The cavity is impedance matched if $T_1 = T_1^{(\rm{im})}$, under-coupled if $T_1 < T_1^{(\rm{im})}$, and over-coupled if $T_1 > T_1^{(\rm{im})}$. The resonance effect is greater in over-coupled cavities, i.e., the cavity's circulating field power transfer function is greater for cavities with $T_1 > T_1^{(\rm{im})}$. Therefore, the optical suppression of higher order transverse modes is also greater in over-coupled cavities.
+
+The circulating field intensity transfer function at the end mirror differs from the transmitted field transfer function by a factor $1/t_4^2$,
+\begin{equation}
+	\mathcal C(\phi) \equiv \frac{1}{t_4^2} \mathcal T(\phi) = \frac{1}{\frac{(1-r_1r_2^2r_3^2r_4)^2}{t_1^2r_2^2r_3^2}+\frac{4r_1r_4}{t_1^2}\sin^2\left(\phi\right)}.
+\end{equation}
+The optical suppression ratio of the $nm$-th order transverse mode inside the cavity is therefore given by
+\begin{equation}
+	S_{nm} \equiv \frac{1}{\sqrt{ \frac{(1-r_1r_2^2r_3^2r_4)^2}{t_1^2r_2^2r_3^2}+\frac{4r_1r_4}{t_1^2}\sin^2\left[(n+m)\frac{\zeta}{2} \right]}},
+\end{equation}
+which is lower (i.e., better suppression) for $T_1 > T_1^{(\rm{I-M})}$.
+
+
+
+
+
+\section{Gaussian mode non-degeneracy}
+\label{section:4-mirror-FOM}
+
+The round-trip Gouy phase shift of the cavity can be tuned from $0^{\circ}$ to $180^{\circ}$ by modifying the separation $d_1$ between mirrors $M_1$ and $M_2$. When choosing $d_1$ to complete the configuration of the cavity, it is important to check whether in the resultant configuration no higher order spatial modes up to a certain order $N$ are co-resonant with the fundamental mode. The problem of choosing $d_1$ to yield improved Guassian mode non-degeneracy can be simplified by introducing a figure of merit for mode non-degeneracy up to order $N$, as a function of $d_1$, with the rest of the cavity parameters as constants. As we saw in Chapter~\ref{chap:AIFO-3}, we have defined the function $\Theta_N$ to help us do this (Equation~\ref{equation:Theta-N}),
+\begin{equation}
+	\Theta_N \equiv \frac{1}{\sqrt{\sum\nolimits_{k=1}^{N} {\frac{1}{k! \Psi^2_k}} }}, \nonumber
+\end{equation}
+where $\Psi_k$ is the mode non-degeneracy of the $k$-th order transverse mode
+\begin{equation}
+	\Psi_k \equiv \left|\frac{\Delta \phi_k}{2\pi} - \rm{round}\left(\frac{\Delta \phi_k}{2\pi} \right) \right| , \nonumber
+\end{equation}
+and $\phi_k$ is the extra phase acquired by the $k$-th order mode with respect to the fundamental mode in a resonator round-trip, given by the round-trip Gouy phase shift
+\begin{equation}
+	\Delta \phi_k \equiv k \zeta = 2 k ~\sgn \left[ \hat M_{12}(z)\right] \arccos \left( m \right). 
+\end{equation}
+
+Figure~\ref{4-mirror-FOM} shows $\Theta_{15}$ as a function of $d_1$ for the cavity parameters specified in Table~\ref{tab1}. The function has dips when a certain mode (or set of modes) is co-resonant with the fundamental mode. We find that the cavity will generally be a worse mode filter for the lower values of $d_1$ (as $d_1 \rightarrow d_1^{(g=1)}$), and will perform better for larger values (as long as the value is chosen carefully). See Figure~\ref{4-mirror-HOM-detail} for a more detailed view of a smaller $d_1$ interval, indicating the particular transverse modes that become co-resonant with the fundamental mode in the resulting cavity configuration.
+
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/4-mirror-FOM.pdf}
+\caption[Mode non-degeneracy vs the $d_1$ length]{Figure of merit of mode non-degeneracy up to order 15 as a function of the distance $d_1$ between the input mirror and the second mirror. The function $\Theta_{15}$ indicates the level of Gaussian mode non-degeneracy, with larger values indicating that the resulting cavity configuration is better in terms of spatial filtering. The function presents dips when a particular mode or set of modes of order $\leq 15$ is co-resonant with the fundamental mode.}
+\label{4-mirror-FOM}
+\end{figure}
+
+\begin{figure}[b!]
+\centering
+\includegraphics[scale=0.95]{Chapters/AIFO/figures/4-mirror-HOM-detail.pdf}
+\caption[Mode non-degeneracy vs the $d_1$ length, detail]{Same as Figure~\ref{4-mirror-FOM}, indicating the higher order transverse modes that become co-resonant with the fundamental mode in the resulting cavity configuration.}
+\label{4-mirror-HOM-detail}
+\vspace*{5cm}
+\end{figure}
+
+
+\section{Summary and future work}
+
+We have put forward the design of a large waist cavity with tuneable stability. The cavity features four mirrors in a beam expander configuration: two convex mirrors expand the input beam, a concave mirror nearly collimates it, and a flat end mirror closes the resonator. The cavity will provide a magnification of the input beam waist of a factor $10$ to $30$, always resulting in a beam radius larger than $8$~mm in the science region of $1$~m. The distance $d_1$ between the input mirror and the second mirror can be modified to tune the cavity's round-trip Gouy phase shift from $0^{\circ}$ to $180^{\circ}$, and therefore it can be used to select a cavity configuration that yields improved Gaussian mode non-degeneracy. The cavity can thus act as a mode cleaner of the input beam, providing an interrogation field with low wavefront distortions, which are a leading source of noise in state-of-the-art atom interferometric sensors.
+
+The proposed cavity gets around the geometrical limitations of Fabry-Perot cavities for atom interferometry, which place a tight constraint on the temperature of the atomic ensembles due to the requirement of maintaining a stable configuration~\cite{Dovale2017}. Another solution to the limitation of the Fabry-Perot cavity is using an intra-cavity lens, as reported in~\cite{Riou2017}. However, the resulting cavity is marginally stable, and therefore performs poorly as a mode filter. 
+
+The $d_1$ range over which the cavity is stable is given by the absolute value of the radius of curvature of the input mirror $\abs{\mathcal R_1}$, which is chosen to be $1$~m for practical reasons. For the parameters specified in Table~\ref{tab1}, the total cavity length is $3.6$ to $4.6$~m depending on the chosen setting of $d_1 \in \left[1,~2 \right]$~m, and it is folded so that the longest section is $1.6$ to $2$~m. More compact configurations can be obtained by using mirrors with lower radii of curvature. \added[remark={Added remark.}]{Due to the non-zero angles of incidence of the beam at mirrors $M_2$ and $M_3$ ($\approx 3$ degrees for the parameters listed in Table~\ref{tab1}), the cavity will suffer a certain degree of astigmatism, which leads to changes in the resonance conditions of higher order modes, as well as to warping of the spatial profiles of the modes~\cite{Abitan2004, Habraken2007}. These deviations from an ideal resonator need to be taken into consideration in future iterations of this design.}
+
+
+

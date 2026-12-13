@@ -1,0 +1,337 @@
+\bigskip
+
+\minitoc
+
+\clearpage
+
+\section{Parametric instabilities}
+
+\subsection{Optomechanical interaction of light and mirrors}
+
+\lettrine{P}{arametric} instabilities in Fabry-Perot cavities were first introduced in 2001 as a potential pitfall and serious problem for laser interferometer gravitational-wave detectors~\cite{Braginsky2001, Braginsky2002}. Parametric instabilities emerge from the optomechanical interaction between the high power optical field resonating in the cavity and the cavity mirrors which act as test masses. In Advanced LIGO each test mass is a $\sim 40$~kg fused silica cylinder, and at design levels they are subject to $\sim 800$~kW of optical power. Under some conditions the optical field will yield energy to the test mass in a way that excites a particular mechanical resonance. If the amplitude of such excitation grows exponentially in time, it is referred to as an oscillatory parametric instability (PI). These perturbations are of purely dynamical nonlinear origin. If not addressed, they can saturate the interferometer control systems and displace the instrument away from a suitable operating point.
+
+\begin{figure}[b!]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/optomech.pdf}
+\caption[Optomechanical interaction: Stokes and anti-Stokes processes.]{Quantum picture of the optomechanical interaction between the cavity field and the test mass. The optical field can yield energy to the test mass by scattering a phonon belonging to a particular mechanical resonance (a). It is also possible for the optical field to absorb energy from the test mass in the inverse process (b).}
+\label{figure:optomech}
+\end{center}
+\end{figure}
+
+The optomechanical interaction can be explained in terms of coupling between optical and mechanical waves or quanta (Figure~\ref{figure:optomech}). A quantum $\hbar \omega_0$ from the optical field will be scattered by a quantum $\hbar \omega_m$ belonging to a mechanical resonance of the test mass, and give rise to a so-called \emph{Stokes sideband} $\hbar \omega_s$ (Stokes process). In this process the optical field yields energy to the mechanical wave (energy conservation yields $\hbar \omega_0 = \hbar \omega_s + \hbar \omega_m  = \hbar (\omega_0 - \omega_m) + \hbar \omega_m$). In other words, the circulating \HG{00} field in the cavity can scatter inelastically from the acoustic motion of the test mass, dividing its energy between the test mass and a lower frequency transverse mode of the optical field. The inverse process, in which the optical field absorbs energy from the mechanical wave, will also take place (anti-Stokes process). The parametric gain of the mechanical mode is defined as~\cite{Evans2010}
+\begin{equation}
+	R_m \equiv - \frac{\gamma_{\rm{opt}}}{\gamma_m},
+\end{equation}
+where $\gamma_{\rm{opt}}$ is the optical-to-mechanical damping rate, and $\gamma_m$ is the mechanical damping rate. If the Stokes process takes preference over the anti-Stokes process, $\gamma_{\rm{opt}} > \gamma_m$, and therefore $R > 1$, the amplitude of the mechanical wave grows without bounds and the system is unstable (PI). If these perturbations are not mitigated in some way, they will limit the detector sensitivity by limiting the maximum circulating power.
+
+
+\subsection{Parametric instability in a Fabry-Perot cavity}
+
+The parametric gain of a mechanical mode $m$ interacting with a single optical mode $n$ of a Fabry-Perot cavity is given by~\cite{Green2018phd}
+\begin{equation}
+	R_{m,n} = \frac{4 P_c }{M c L} \frac{Q_m Q_n}{\omega_m^2 } \Lambda_{\omega} \Lambda_s, 
+\end{equation}
+where $P_c$ is the power circulating in the cavity of length $L$ and mirrors of mass $M$, $Q_m$ is the mirror material's mechanical quality factor associated with that particular resonance, $Q_n = \omega_n / 2 \gamma_n$ is the optical $Q$-factor associated with the optical mode of order $n$, frequency $\omega_n$, and halfwidth $\gamma_n$, and $\Lambda_{\omega}$ and $\Lambda_s$ are dimensionless factors describing the frequency and the spatial overlap between the mechanical mode and the optical mode. 
+
+The frequency overlap factor is given by
+\begin{equation}
+	\Lambda_{\omega} = \frac{1}{1+\frac{\Delta \omega}{\gamma_n}},
+\end{equation}
+where $\Delta \omega = \omega_0 - \omega_n - \omega_m$ is the detuning, and $\gamma_n = \pi c / 2 L \finesse_n$ is the halfwidth of the $n$-th order optical mode with finesse $\finesse_n$. In general the finesse $\finesse_n$ of a higher order mode will be different from the cavity finesse associated with the fundamental mode due to the clipping loss at the finite mirror surfaces, which depends on the spatial distribution of the mode. 
+
+The spatial overlap factor for a mirror with its surface at $z=0$ in the optical axis $\*{e}_z$ is given by
+\begin{equation}
+	\Lambda_s = \frac{V \abs{\iint u_0 u_n w_m dxdy }^2 }{\iint \abs{ u_0}^2 dxdy \iint \abs{ u_n}^2 dxdy \iiint \abs{(u_m, v_m, w_m)}^2 dxdydz } ,
+\end{equation}
+where $V$ is the volume of the test mass, $u_0 = u_0(x,y,z=0)$ and $u_n = u_n(x,y,z=0)$ are the spatial profiles of the fundamental and the $n$-th order optical modes at the mirror surface, and $u_m=u_m(x,y,z)$, $v_m=v_m(x,y,z)$ and $w_m=w_m(x,y,z)$ are the $x$, $y$ and $z$ components respectively of the displacement field of the mirror vibrating in the $m$-th mechanical resonance. The surface and volume integrals are over the entirety of the test mass' surface and volume respectively.
+
+The total parametric gain of each mechanical mode is obtained by adding the contributions of all the optical modes. Hence, the condition of parametric instability for the $m$-th mechanical resonance is given by
+\begin{empheq}[box=\fbox]{equation}
+	\sum \limits_{n=0}^{+\infty} R_{m,n} > 1.
+\end{empheq}
+
+\subsection[Observation of parametric instabilities\\and mitigation strategies]{Observation of parametric instabilities\\and mitigation strategies}
+
+The observation of parametric instabilities at Advanced LIGO was first reported in 2015~\cite{Evans2015}. The 15538~Hz mechanical resonance of one of the test masses was observed ringing up and saturating the primary output electronics at the LIGO Livingston Observatory. At the time of the observation the circulating power in the arms was $\sim 50$~kW. The growth time of the excitation was long enough ($e$-fold time constant of 240 seconds) that operators were able to lower the power to $16$~kW and observe the excitation ringing down. The threshold power (i.e., the circulating arm power to yield a parametric gain of unity for that mechanical mode) was estimated to be $\sim 25$~kW. Parametric instabilities have since become a regular occurrence at both LIGO sites, and as the detectors shift towards higher power they are expected to become more common and disruptive.
+
+Parametric instabilities depend on a number of parameters. As such, the parameter space has been explored and some mitigation strategies have been proposed for reducing the impact of PI's on the detectors:
+
+\begin{itemize}
+	\item \textbf{Optical power:} A trivial solution is using lower power, as the total parametric gain of each mechanical resonance $R_m$ scales directly with the total circulating power in the cavity $R_m \propto P_c$. Of course, this solution comes at the price of decreased detector sensitivity due to increased shot noise.
+	\item \textbf{Optical wavelength:} The parametric gain scales with the $Q$-factor of the optical modes $Q_n$, which in turn scale inversely with the optical wavelength $\lambda$. Using a larger wavelength (e.g., 1550~nm as planned for LIGO Voyager) would in principle help mitigate parametric instabilities. However, the increase in wavelength would also incur an increase in shot noise, which could only be averted by the same increase in optical power.
+	\item \textbf{Cavity length and mirror ROC:} The parametric gain seems at first only weakly dependent on the cavity length $L$, as $R_m \propto Q_n \Lambda_{\omega} / L$ with $Q_n \propto L$ and $\Lambda_{\omega} \propto 1/(1+L)$, so that $R_m \propto 1/(1+L)$. However, a change of the cavity length --- or similarly a change of the radii of curvature (ROC) of the mirrors --- would induce changes to the modal structure of the optical field in the cavity, the overall geometrical stability of the cavity, and the size of the beam. Hence, it is not at all trivial how these changes could affect the total parametric gains of mechanical modes. Some studies have shown that thermal tuning of the mirror ROC can help mitigate parametric instabilities~\cite{Ju2006, Zhao2005}.
+	\item \textbf{Higher order mode finesse:} We have briefly introduced the finesse of a higher order mode $\finesse_n$, and seen that $R_m \propto \finesse_n$. Decreasing $\finesse_n$ by increasing the loss of higher order modes is an effective way of reducing the impact of parametric instabilities. This idea is currently being explored in our group, and a possible mitigation strategy is using an \emph{extraction cavity} to effectively increase the bandwidth of higher order modes~\cite{ExtractionCavities}.
+	\item \textbf{Spatial overlap:} The parametric gain is directly proportional to the spatial overlap factor, which measures the amount of overlap between the transverse profile of the optical mode at the mirror surface and the vibrating test mass' deformation field in the direction of the optical axis. Some work has been made into analysing the possibility of using beams with alternative shapes, such as Laguerre-Gauss modes~\cite{Strigin2010} and even non-Gaussian beams~\cite{Gras2015}.
+	\item \textbf{Test mass dimensions:} The parametric gain is inversely proportional to the mass $M$ of the test mass. The mass can be altered by modifying the test mass dimensions, and hence the total test mass volume. However, increasing the volume of the test mass will yield a larger number of mechanical modes in the frequency range of interest. In addition, depending on the test mass' radius to thickness ratio $r / h$ the mechanical resonances can shift up or down in frequency. In general the test mass structure --- which will deviate from a perfect cylinder --- needs to be analysed, and its vibrational modes calculated, by means of a numerical model. The test mass' flats and suspension ears break the axial symmetry of the cylinder and introduce extra modes with azimuth displacement components. The density of mechanical modes increases with frequency, and along with it so does the probability of the onset of PI's.
+	\item \textbf{Test mass material:} The magnitude of the test mass' resonant frequencies scales with the speed $c_t$ of the transverse elastic waves in the material, which in turn scales with the material's mechanical parameters (i.e., its Young's modulus $Y$, Poisson's ratio $\sigma$, and density $\rho$). To add to the complexity of the problem, these parameters will also have a slight dependency with the overall temperature of the test mass. Alternative materials to fused silica, such as sapphire, have been proposed~\cite{Zhao2005, Ju2006}. The parametric gain is also directly proportional to the mechanical quality factor $Q_m$, and both passive and active damping strategies have been proposed in order to significantly reduce it~\cite{Gras2008, Miller2011, Gras2015}. The dependence of fused silica's Young's modulus with temperature has been used to use mechanical resonances as accurate test mass thermometers~\cite{Wang2017b}.
+\end{itemize}
+
+Parametric instabilities are also expected to impact next generation detectors, such as the Einstein Telescope (ET)~\cite{Strigin2012, Strigin2015}, which is currently in design phase~\cite{ET2011}. In order to achieve an order of magnitude greater sensitivity than previous generation detectors, ET will employ $10$~km Fabry-Perot arm cavities, much larger and heavier $200$~kg test masses, and up to $3$~MW of circulating power. As a result of these technology improvements, ET is expected to experience more parametric instabilities than Advanced LIGO. The detector will also operate at cryogenic temperatures ($\sim 10$~K) in order to reduce various sources of thermal noise of the test masses and suspension fibres. Silicon is chosen over fused silica for the cryogenic test masses because of its superior mechanical qualities at low temperature.
+
+
+
+
+\section{Finite element modelling}
+
+\subsection[Introduction to eigenmode analysis using the finite element method]{Introduction to eigenmode analysis\\using the finite element method}
+
+\begin{table} 
+\centering
+\begin{tabular}{ ccccc }
+\toprule
+\multirow{2}{2cm}{\centering Mesh size} & \multirow{2}{2cm}{\centering Number of elements} & \multirow{2}{2cm}{\centering Degrees of freedom} & \multirow{2}{2cm}{\centering Solution time (s)} \\
+& & & & \\
+\midrule
+Extremely Coarse & 97 & 606 & 1 \\
+Extra Coarse & 311 & 1752 & 2 \\
+Coarser & 1067 & 5166 & 4 \\
+Coarse & 2300 & 10767 & 9 \\
+Normal & 7377 & 32358 & 29 \\
+Fine & 14972 & 64419 & 75 \\
+Finer & 46636 & 195123 & 100 \\
+Extra Fine & 185328 & 763053 & $\dagger$ \\
+Extremely Fine & 1003425 & 4075812 & $\ddagger$ \\
+\bottomrule
+\end{tabular}
+\caption{Simulation statistics of a finite element model of a 3D cylinder with the same dimensions and material parameters as an Advanced LIGO test mass. Results are given for tetrahedral meshes of the 9 standardised mesh sizes available in COMSOL. The solution time corresponds to a simulation job that finds the 3 mechanical modes closest to $10$~kHz with $\omega_m < 2 \pi \cdot 10$~kHz. Machine used: Intel Core i7-7700 at 2.80 GHz (turbo boost to 3.4 GHz) quad-core processor with 16 GB of physical memory and 100 GB of virtual memory. $\dagger$ The solution time is not given because it is greatly influenced by disk speed due to the large amount of virtual memory used during the simulation. $\ddagger$ The solution time is not given because the simulation could not complete due to insufficient system memory.}
+\label{table:COMSOL-mesh-stats}
+\end{table}
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/mesh-size.pdf}
+\caption[Mesh size in the finite element model of a cylinder.]{Meshed 3D geometry of a cylinder with the same dimensions as an Advanced LIGO test mass. The 9 meshes depicted are different standard size options of the tetrahedral mesh type. The total number of degrees of freedom of the system scales with the total number of nodes in the mesh and the number of independent variables. With the number of degrees of freedom scale both the model accuracy and the required computational resources of time and memory.}
+\label{figure:mesh-size}
+\end{center}
+\end{figure}
+
+A key part of the problem of analysing PI's in a gravitational-wave detector is performing an accurate eigenmode analysis of the test masses. The analysis is carried out in order to compute the mechanical mode frequencies $\omega_m$, as well as the amplitude of the displacement field $\*\psi_m = (u_m,v_m,w_m)$ which is needed to compute the spatial overlap factors $\Lambda_s$ between the cavity's optical field and the test mass' mechanical modes.
+
+If the test masses were ideal cylinders (perfectly symmetrical and isotropic), analytic expressions for $\omega_m$ and $\*\psi_m$ would be readily available~\cite{Hutchinson1980}. Moreover, exact solutions are known for certain values of the cylinder's radius to thickness ratio in the form of Chree-Lamb modes~\cite{Chree1886, Lamb1917}. However, the test mass' geometry deviates from the ideal cylinder due to the flats and ears for suspension. These features break the cylindrical symmetry of the test mass and introduce additional mechanical modes with azimuth displacement components. Therefore, carrying out an eigenmode analysis of the test masses requires using the \emph{finite element method} (FEM), where the geometry of the structure under study is discretised into small elements, and the equations of motion of the system are formed by the coupled equations of motion of the constituting elements. A finite element model of the test masses can be developed using a computer and commercially available FEM software, such as COMSOL Multiphysics~\cite{COMSOL}.
+
+In the finite element model, the geometry of the test mass can be defined or imported using a CAD interface. The 3D geometry is subsequently meshed using one of the available mesh types, typically a tetrahedral mesh. The meshed geometry contains a number of nodes that depends on the number of mesh elements that form the whole structure (hence depending on the size of each element and the dimensions of the structure) as well as the element type, and if the element is a \emph{boundary element} or an \emph{edge element}. For each mechanical mode, the motion of the test mass at an arbitrary point is described by the \emph{displacement vector} $\*r(t) = \*\psi_m e^{i\omega_m t}$. The model will solve the equations of motion and evaluate the displacement vector at each node in the mesh $\left\{ \*r_i(t) \right\}_{i=1}^{N}$~\cite{Brown2015phd}. Therefore, the number of degrees of freedom of the system is given by $\Sigma_{i=1}^{N} \Theta_i$, where $N$ is the total number of mesh nodes and $\Theta_i$ is the number of independent variables at the $i$-th node. In our problem, $\Theta_i$ is equal to $3$ ($x$, $y$ and $z$ displacement) for all nodes except for those that may be constrained by added symmetry boundary conditions. Without symmetry boundary conditions, the number of degrees of freedom would be $3N$. The number of degrees of freedom of the system will have an impact on both the accuracy of the model and the computational resources needed to perform the simulation. However, the number of degrees of freedom is not the only factor affecting computational resources. Other factors of the model, notably the solver configurations, will have a big impact on both the simulation time and memory required to perform specific jobs. See Table~\ref{table:COMSOL-mesh-stats} and Figure~\ref{figure:mesh-size} for a comparative of different mesh sizes and simulation statistics.
+
+%The equation of motion at an arbitrary point is given by
+%\begin{equation}
+%	\hat M \ddot{\*r(t)} + \hat C \dot{\*r(t)} + \hat K \*r(t) = \*F(t),
+%\end{equation}
+%where $\hat M$ is the \emph{mass matrix}, $\hat C$ is the \emph{damping matrix} and $\hat K$ is the \emph{stiffness matrix}, and $\* F$ is the resultant force acting on the point. The dots in $\dot{\*r(t)}$ and $\ddot{\*r(t)}$ indicate first and second derivatives of $\* r(t)$ with respect to time. Substituting $\*r(t)$ for a mechanical mode $m$ in the equation of motion for a system free of any external forces yields
+%\begin{equation}
+%	\left[ -\omega_m^2 \hat M + i \omega_m \hat C + \hat K \right] \psi_m = 0.
+%	\label{equation:modal-equation-of-motion}
+%\end{equation}
+%The eigenfrequencies $\omega_m$ are obtained by solving the characteristic equation
+%\begin{equation}
+%	\det \left[ \hat K - \omega_m^2 \hat M + i \omega_m \hat C \right] = 0,
+%\end{equation}
+%whereas the eigenvectors $\psi_m$ for each eigenfrequency, which describe the spatial shape of the mode, are obtained by solving Equation~\ref{equation:modal-equation-of-motion}. The mode shapes $\psi_m$ are orthogonal.
+
+
+
+
+\subsection{Accuracy of the model}
+
+When developing a finite element model of Advanced LIGO test masses for simulating parametric instabilities --- or for any other application --- we must determine the accuracy of the model. This will help us establish whether this method is suitable for the task at hand, as well as the requirements in terms of mesh size in order to maintain accuracy throughout the parameter space. In an eigenmode analysis, model accuracy for a given mesh size will be a function of the eigenfrequency, with higher frequencies leading to lower accuracy. This is in part due to the higher order modes featuring more complex spatial shapes, which require denser meshes in order to be resolved by the model. For analysing parametric instabilities the tightest accuracy requirement is in the value of the eigenfrequencies $\omega_m$, and not in the shapes of the eigenmodes~\cite{Strigin2008,Meleshko2009}.
+
+Normally the accuracy of FEM models is estimated by running simulations with varying number of mesh elements, and hence varying number of degrees of freedom of the system, and comparing the differences in the results. The differences become smaller as the number of mesh elements and degrees of freedom is increased (Figure~\ref{figure:eigenfrequency-mesh-elements}). It is also useful to compare simulations using regular (uniform) meshes with simulations using \emph{adaptive mesh refinement}, which adjusts the mesh element size dynamically in those regions where the displacement field is greater. However, the best method of determining the accuracy of the model is by comparing the results against known solutions.
+
+To estimate the accuracy of our finite element model, we will make use of the known analytical solutions for the Chree-Lamb waves of an elastic cylinder. We can compare our results with the known exact solutions for cylinders with given ratios of radius to thickness. For a cylinder with radius $r$ and thickness $h$, the eigenfrequencies of Chree-Lamb eigenmodes are given by~\cite{Strigin2008}
+\begin{equation}
+	\omega_m \equiv \sqrt{2} \beta c_t, \qquad \beta r \equiv a_i, \qquad \beta h \equiv b_j,
+	\label{equation:chree-lamb}
+\end{equation}
+where $\beta$ is an arbitrarily introduced variable, $a_i$ and $b_j$ are parameters taking restricted values,
+\begin{equation}
+	a_i J_0(a_i) -J_1(a_i) = 0, \qquad b_j \equiv \pi + 2 \pi j,
+\end{equation}
+where $i,j \in \mathbb{N}$, and $J_0$ and $J_1$ are the zeroth and first order Bessel functions of the first kind (see Figure~\ref{figure:Chree-Lamb-coefficients} and Table~\ref{table:Chree-Lamb-coefficients}), and
+\begin{equation}
+	c_t \equiv \sqrt{\frac{Y}{2 \rho (1+\sigma)}}
+	\label{equation:c_t}
+\end{equation}
+is the speed of the acoustic wave, $Y$ is Young's modulus, $\sigma$ is Poisson's ratio, and $\rho$ is the density of the material. Finally, the shape of the eigenmodes is given by
+\begin{equation}
+\*\psi_m \equiv A_m \left( {\begin{array}{*{20}{c}}
+{-J_1(\beta \varrho)\cos \beta \zeta}\\
+{J_0(\beta \varrho)\sin \beta \zeta}\\
+{0}
+\end{array}} \right)
+\end{equation}
+in cylindrical coordinates $(\varrho, \zeta, \phi)$, where $A_m$ is the amplitude of the displacement of the $m$-th mode (arbitrarily scalable). Note that there is no azimuth displacement due to the complete cylindrical symmetry.
+
+We simulate Chree-Lamb modes in 7 cylinders with the radii and thicknesses listed in Table~\ref{table:Chree-Lamb-parameters}. These cylinders have $r/h$ ratios close to the ratio for Advanced LIGO test masses, as well as the same volume and material parameters. The resulting mechanical mode frequencies $f_m = \omega_m/2\pi$ and eigenmode shapes $\*\psi_m$ are presented in Figure~\ref{figure:cylinder-modes}, and the relative error between the COMSOL model and the known analytical solutions are depicted in Figure~\ref{figure:COMSOL-accuracy-Chree-Lamb}. For each cylinder we developed 2 models: a 2D model using an axisymmetric boundary condition, and a full 3D model. The 2D model is considerably more accurate than the 3D model when using mesh elements of comparable size, in addition to being many times more efficient due to the reduced number of degrees of freedom modelled.
+
+\begin{table}
+\centering
+\begin{tabular}{ cccccccc }
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+$a_k$ & 0 & 1.8412 & 5.3314 & 8.5363 & 11.7060 & 14.8636 & 18.0155 \\
+$b_k$ & 3.1416 & 9.4248 & 15.7080 & 21.9911 & 28.2743 & 34.5575 & 40.8407 \\
+\bottomrule
+\end{tabular}
+\caption{Approximate values of the first 7 Chree-Lamb coefficients $a_i$ and $b_j$.}
+\label{table:Chree-Lamb-coefficients}
+\end{table}
+
+\begin{table}
+\centering
+\scalebox{0.82}{
+\begin{tabular}{ cccccccc }
+\toprule
+\# & $a_i$ & $b_j$ & $r/h = a_i/b_j$ & $r$~(m) & $h$~(m) & $\beta = a_i/r = b_j/h$ & $f_m = \omega_m / 2 \pi$~(Hz) \\
+\midrule
+1 & $a_1$ & $b_0$ & 0.58606700 & 0.14763852 & 0.25191407 & 12.47088993 & 10570.0267660 \\
+2 & $a_2$ & $b_0$ & 1.69705094 & 0.21043383 & 0.123999715 & 25.33548294 & 21473.7467984 \\
+3 & $a_3$ & $b_1$ & 1.24204570 & 0.18963993 & 0.15268354 & 61.72753086 & 52318.7724940 \\
+4 & $a_4$ & $b_1$ & 1.57707574 & 0.20535319 & 0.13021137 & 72.38060724 & 61348.0641516 \\
+5 & $a_5$ & $b_2$ & 1.14690412 & 0.18466857 & 0.16101482 & 97.55600677 & 82686.1280879 \\
+6 & $a_6$ & $b_2$ & 1.34736563 & 0.19485539 & 0.14461954 & 108.61577750 & 92060.1241844 \\
+7 & $a_7$ & $b_3$ & 1.24855009 & 0.18997040 & 0.15215280 & 144.53331200 & 122502.9637160 \\
+\bottomrule
+\end{tabular}}
+\caption{Parameters relevant to the Chree-Lamb modes simulations presented in Figure~\ref{figure:cylinder-modes}. To produce test models that are as close to the Advanced LIGO test masses as possible, we model cylinders with $r/h$ ratios close to the value for Advanced LIGO (0.85), as well as the same volume (0.0172505~m$^3$) and material parameters. }
+\label{table:Chree-Lamb-parameters}
+\end{table}
+
+\begin{figure}[!htbp]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/Chree-Lamb-coefficients.pdf}
+\caption[Chree-Lamb coefficients]{Chree-Lamb coefficients $a_i$ and $b_j$: For cylinders with certain radius to thickness ratios $r/h = a_i/b_j$ there exist a series of mechanical modes known as Chree-Lamb modes with eigenfrequencies proportional to $\beta = a_i / r = b_j / h$. The coefficients $a_i$ are obtained by numerically solving $a_i J_0(a_i) - J_1(a_i)=0$, whereas $b_j = \pi + 2 \pi j$.}
+\label{figure:Chree-Lamb-coefficients}
+\end{center}
+\end{figure}
+
+\begin{figure}[htbp!]
+\begin{center}
+\includegraphics[scale=0.9]{Chapters/GW/figures/cylinder-modes.pdf}
+\caption[Chree-Lamb modes in ideal cylinders]{Chree-Lamb modes in ideal cylinders of the radii and thicknesses specified in Table~\ref{table:Chree-Lamb-parameters} as modelled in COMSOL. These results can be compared against the known analytical solutions for Chree-Lamb modes. }
+\label{figure:cylinder-modes}
+\end{center}
+\end{figure}
+
+We find that using the Normal mesh in the 2D model is about as accurate as using the Extra Fine mesh in the 3D model, but many times more efficient. Unfortunately it is not possible to model Advanced LIGO test masses using a 2D model due to the flats made for suspension of the optic. In both cases the model accuracy scales inversely with eigenfrequency, with higher order mechanical modes leading to a larger relative error between the COMSOL results and the analytical solution. Note that in the 3D case we are only able to simulate the first $3-4$ modes; the higher order modes featured a more intricate displacement field that the 3D meshes were not able to resolve. Perhaps the 3D model with the Extremely Fine mesh size would have been able to resolve those modes with an accuracy comparable to the Fine or Finer meshes in the 2D model, but we are not able to run the 3D model with that mesh option and our available computational resources. All the 3D models are able to compute the eigenfrequencies below $50$~kHz with relative errors better than $10^{-2}$, with the Extra Fine mesh size giving the best results at $10$~kHz (relative error $< 10^{-6}$). While the Normal mesh option should provide enough accuracy for the first few mechanical modes of the Advanced LIGO test masses, we recommend using the Extra Fine or Extremely Fine mesh options for anything above $50$~kHz. For even higher order mechanical modes (e.g., up to $f_m = 100$~kHz), a custom mesh with an even smaller mesh element size may be necessary.
+
+
+\begin{figure}[htbp!]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/COMSOL-accuracy-Chree-Lamb.pdf}
+\caption[Accuracy of the FEM model vs eigenfrequency]{Accuracy of 2D and 3D finite element models of Chree-Lamb modes in ideal cylinders as a function of eigenfrequency and for different mesh sizes. The 2D models are significantly more accurate than the 3D models with mesh elements of comparable size. In both the 2D and 3D cases the accuracy decreases linearly with increasing eigenfrequency (in this plot the abscissa axis is $f_m = \omega_m/2\pi$).}
+\label{figure:COMSOL-accuracy-Chree-Lamb}
+\end{center}
+\end{figure}
+
+
+\FloatBarrier
+\section[Eigenmode analysis of Advanced LIGO and ET test masses]{Eigenmode analysis of Advanced LIGO\\and ET test masses}
+
+\subsection{Advanced LIGO test masses}
+
+\begin{figure}[htbp!]
+\begin{center}
+\includegraphics[scale=0.85]{Chapters/GW/figures/test-mass.pdf}
+\caption[Geometry of an Advanced LIGO test mass.]{Geometry of an Advanced LIGO test mass. The test mass consist of a $\sim 40$~kg cylinder made of fused silica, with the sides flattened in order to provide a surface to bond the suspension to ($r_1 = 17$~cm, $r_2 = 16.325$~cm, $h = 20$~cm). Mock suspension ears are depicted for reference, but not included in the model. The geometry is divided by the middle $xz$ symmetry plane; the model only considers solutions with zero displacement normal to this plane. Also depicted is the meshed geometry using COMSOL's Extra Fine tetrahedral mesh option.}
+\label{figure:test-mass-geometry}
+\end{center}
+\end{figure}
+
+The geometry of an Advanced LIGO test mass is depicted in Figure~\ref{figure:test-mass-geometry}. It deviates from an ideal cylinder due to the flats and ears for suspension, which break the cylindrical symmetry of the structure. The material properties of fused silica used in the model are listed in Table~\ref{table:fused-silica}. The mirror is symmetric with respect to the middle $xz$ plane, and thus a symmetry boundary condition is defined in that plane which discards solutions which have nonzero displacement normal to that boundary. The flats and ears introduce additional modes with respect to the ideal cylinder with azimuth displacement components, therefore increasing the total number of modes and the mode density, specially at higher frequency.
+
+\begin{table}[htbp!]
+\centering
+\begin{tabular}{ cc }
+\toprule
+Poisson's ratio & $0.17$ \\
+Young's modulus & $72.6$ GPa \\
+Density & 2203 kg/m$^3$ \\
+\bottomrule
+\end{tabular}
+\caption{Mechanical properties of fused silica at room temperature.}
+\label{table:fused-silica}
+\end{table}
+
+
+We carry out a modal analysis of the mirror using COMSOL Multiphysics’ structural mechanics module. The model solves for the eigenfrequencies and the shape of the eigenmodes of the unperturbed 3D mirror geometry governed by the equations of linear elasticity. Because only the shape and not the size of the modes have physical significance, the computed modes can be scaled arbitrarily. The most common scaling method is modal mass normalisation, which means that the eigenmodes are orthogonalised with respect to the mass matrix. 
+
+We restrict our computation to eigenfrequencies between $1$~Hz and $60$~kHz, where we are able to achieve relative accuracies between $10^{-6}$ and $10^{-2}$ with mesh sizes up to the Extra Fine mesh option, according to our estimates from the previous section. To further test the accuracy of the model, we track the frequency of the well known ``butterfly'' mode at $\sim 15.54$~kHz as we change the size of the mesh and use adaptive mesh refinement (Figure~\ref{figure:eigenfrequency-mesh-elements}). This is the mode responsible for the first observed parametric instability at Advanced LIGO~\cite{Evans2015}. The corresponding mode shape is depicted in Figure~\ref{figure:butterfly-mode}. A concise note on how to export surface displacement data from COMSOL can be found in~\cite{Dovale2017c}. This mode has a large spatial overlap with the \HG{03} and \HG{21} optical modes.
+ 
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/eigenfrequency-mesh-elements.pdf}
+\caption[Accuracy of the FEM model and number of mesh elements]{Eigenfrequency of the butterfly mode (related to the first observed parametric instability in Advanced LIGO) obtained from our finite element model of the test mass as a function of the number of mesh elements in the model. Mesh sizes: C: Coarse, N: Normal, F: Fine, FF: Finer, FFF: Extra Fine, N$^{(k)}$: Normal mesh + $k$ iterations of adaptive mesh refinement. Usually the accuracy of finite element models is estimated by varying the number of mesh elements and measuring the difference in the results. Where possible, it is always better to compare the model against known analytical solutions.}
+\label{figure:eigenfrequency-mesh-elements}
+\end{center}
+\end{figure}
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/butterfly-mode.pdf}
+\caption[Shape of the 15538~Hz mechanical mode]{Mode shape of the 15538~Hz eigenmode associated with the first observed parametric instability in Advanced LIGO. Colour indicates relative displacement (arbitrarily scalable) in the direction of the optical axis.}
+\label{figure:butterfly-mode}
+\end{center}
+\end{figure}
+
+We found a total of 800 mechanical modes between between $1$~Hz and $60$~kHz, with the first ``drumhead'' mode at approximately 8.1~kHz. To compute the parametric gain of each mechanical mode, the test mass' eigenmode data (i.e., its eigenfrequencies and corresponding mode shapes) is exported from COMSOL and input into a FINESSE model of the interferometer that includes both power and signal recycling~\cite{FINESSE, Green2018phd}. The inclusion of the power- and signal-recycling cavities shapes the interferometer's response to parametric instabilities and results in up to four times as many PI's. We found that the round-trip Gouy phase shift in the signal-recycling cavity has a particularly significant impact on the parametric gains of mechanical modes, and therefore on which modes require suppression.
+
+
+\subsection{ET test masses}
+
+The Einstein Telescope is a European proposal for developing an underground gravitational-wave detector with a sensitivity roughly 10 times better than current second generation detectors. The ET design study~\cite{ET2011} proposed a ``xylophone'' configuration using 3 nested detectors, each in turn composed of 2 dual-recycled Michelson interferometers with $10$~km Fabry-Perot arms, one devoted to low-frequency signals (ET-LF) and one to high frequency signals (ET-HF). More recently, another proposal for ET to build a single broadband interferometer (ET-120K) with a bandwidth similar to the xylophone configuration at the expense of a lower peak sensitivity has been put forward, with plans to later advance towards ET's design sensitivity over future upgrades.
+
+Parametric instabilities are a main concern in both the ET-HF and the ET-120K designs, where the circulating intra-cavity power is planned at $3$~MW to reduce quantum shot noise, which is the limiting source of noise at high frequency. This is in contrast with the relatively low power of ET-LF, planned at $18$~kW, which in conjunction with cryogenic cooling of the test masses to $10$~K will reduce thermal noise and radiation pressure noise, which are the limiting sources of noise at low frequency in addition to seismic noise.
+
+The geometry of the proposed ET-120K test masses is very similar to that of ET-LF, also employing crystalline silicon as the substrate material, which provides better thermal performance at low temperature compared to fused silica. The ET-120K test masses will be cooled to around $123$~K instead of $10$~K as proposed for ET-LF, and hence the ET-120K design can be viewed as a ``warmer ET-LF''. The geometrical and material parameters of the proposed ET-HF and ET-120K test masses are collected in Table~\ref{table:ET-parameters}. Both test masses are $\approx 200$~kg, in contrast with Advanced LIGO's $40$~kg test masses, which will improve the radiation pressure noise performance.
+
+Crystalline silicon is an anisotropic material, meaning that its mechanical properties depend on the orientation relative to the crystal lattice. Its Young's modulus varies from $130$ to $169$~GPa~\cite{Hopcroft2010}. We simplify our analysis by treating the material as isotropic, with a Young's modulus of $156$~GPa, as it is done for the LIGO Voyager design~\cite{Voyager}. Future models should include the material's variation of Young's modulus with direction.
+
+The exact geometry of the ET test masses (i.e., the size and shape of the flats and ears for suspension) is still unknown, and as such they are modelled as simple cylinders (Figure~\ref{figure:ET-test-masses}). However, they are modelled in 3D in order to allow solutions with non-zero azimuth displacement. The models should be updated in the future once the final geometrical parameters are known. The ET-HF test masses have the same radius to thickness ratio as Advanced LIGO test masses, while the ET-120K test masses are slightly thicker due to restrictions of the manufacturing techniques.
+
+\begin{table}
+\centering
+\begin{tabular}{ ccc }
+\toprule
+& ET-HF & ET-120K \\
+\midrule
+Temperature (K) & $293$ & $123$ \\
+Material & Fused silica & c-Silicon \\
+Poisson's ratio & 0.17 & 0.22 \\
+Young's modulus (GPa) & 72.6 & 156 \\
+Density (kg/m$^3$) & 2203 & 2330 \\
+Diameter (cm) & 62 & 45 \\
+Thickness (cm) & 30 & 55 \\
+\bottomrule
+\end{tabular}
+\caption{Geometrical and material parameters of the ET-HF and ET-120K test masses.}
+\label{table:ET-parameters}
+\end{table}
+
+\begin{figure}[!ht]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/ET-test-masses.pdf}
+\caption[Geometry of the proposed ET test masses]{Geometry of the proposed test masses in the ET-HF and ET-120K designs. The ET-HF fused silica test mass has the same radius to thickness ratio as the Advanced LIGO test masses, but with larger dimensions to increase the mass to $200$~kg. The ET-120K silicon test mass is also $200$~kg, but is made much thicker due to manufacturing limitations.}
+\label{figure:ET-test-masses}
+\end{center}
+\end{figure}
+
+\begin{figure}[!ht]
+\begin{center}
+\includegraphics[scale=1]{Chapters/GW/figures/ET-HF-drumhead.jpg}
+\caption[~ET-HF drumhead mode]{Mode shape of the 4170~Hz drumhead mode of the ET-HF test masses. Colour indicates surface displacement in the direction of the optical axis (arbitrarily scalable). The large $200$~kg masses that will be used in ET will incur a reduction of the radiation pressure noise performance with respect to Advanced LIGO. However, the increased mass means that the values of the eigenfrequencies will decrease overall, and the higher eigenmode density will result in an increased risk of parametric instabilities. In ET-HF, the fundamental drumhead mode depicted here is particularly low in frequency and falls within the gravitational-wave detection band.}
+\label{figure:ET-HF-drumhead}
+\end{center}
+\end{figure}
+
+The accuracy of the ET models should be analogous to that of the Advanced LIGO models, with the caveat that the ET models are preliminary because ($i$) the geometry of the test masses is not final, and ($ii$) we did not model the variation of Young's modulus with orientation in crystalline silicon. We simulate the same $1$~Hz to $60$~kHz frequency range in order to compare results with the Advanced LIGO model. The results show 3838 modes in ET-HF and 1497 in ET-120K, in contrast with Advanced LIGO's 800 modes in the same frequency range. 
+
+The increased number of mechanical modes within the measured interval is primarily due to the increase of mass, which yields an overall decrease in the values of the eigenfrequencies. While Advanced LIGO's first drumhead mode is measured at $8.1$~kHz, in ET-HF it is measured at $4.2$~kHz, and in ET-120K at $7.2$~kHz. The increased eigenmode density will result in more mechanical modes overlapping with an optical resonance, and hence an increased risk of parametric instabilities. The ET-120K test masses display a much lower number of modes compared to the ET-HF test masses within the measured range, despite having the same mass. This is due to the increase of Young's modulus in crystalline silicon with respect to fused silica (see Equation~\ref{equation:c_t}).
+
+Note that in ET-HF the frequency of the first drumhead mode is particularly low at $4.2$~kHz, and in fact it falls within the gravitational-wave detection band for probing the neutron star equation of state ($1-5$~kHz)~\cite{Read2009}. This type of mode (Figure~\ref{figure:ET-HF-drumhead}) is of great importance for parametric instabilities because the resulting displacement of the test mass cannot be subtracted by using linear or angular alignment control systems, unlike the fundamental DC motion (i.e., the ``piston'' mode). 
+
+
+\section{Summary and future work}
+
+Parametric instabilities are a main concern in the design of gravitational-wave detectors employing optical cavities with suspended mirrors and very high laser power. They originate from the optomechanical coupling between the high power optical field circulating in the cavity and the cavity mirrors which act as test masses for gravitational-wave detection. Under some conditions, the cavity's optical field will excite a mechanical resonance of the test mass and result in a parametric oscillatory instability, which can saturate the interferometer control systems. Parametric instabilities can therefore effectively reduce the sensitivity of the detectors by limiting the amount of power that is feasible to adopt.
+
+Simulating parametric instabilities in the detectors is a crucial step towards developing mitigation strategies to reduce their impact in current and future experiments. A critical part of this effort is carrying out an accurate eigenmode analysis of the test masses, which requires developing finite element models to compute the eigenfrequencies and the shape of the eigenmodes of the unperturbed structure. This chapter discussed the simulation techniques that we have developed in order to do this, as well as their accuracy. We carried out analysis of Advanced LIGO test masses, as well as the proposed ET-HF and ET-120K test masses, which we then incorporated into realistic FINESSE models of the interferometers to simulate parametric instabilities~\cite{Green2017, Green2018phd}.
+

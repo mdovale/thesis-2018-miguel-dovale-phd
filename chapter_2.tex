@@ -1,0 +1,360 @@
+\minitoc
+\newpage
+
+\section[Pressure and temperature fluctuations and vibrations]{Pressure and temperature fluctuations\\and vibrations}
+\label{section:pressure-temperature-vibrations}
+
+\lettrine{I}{n} addition to the fundamental noise floor of thermodynamical origin discussed in the previous chapter, the cavity's length stability is challenged by pressure changes, temperature fluctuations and vibrations. In this chapter we detail the design of several isolation systems to keep these sources of noise below the cavity's thermal noise floor.
+
+\subsection{Pressure sensitivity}
+\label{section:pressure-fluctuations}
+
+Changes in the local pressure $P$ in the cavity bore produce fluctuations of the cavity's optical path length $nL$ via a change of the local refractive index $n$. Consequently, the cavity's length and resonance frequency fluctuate. A pressure change $\Delta P$ couples to relative cavity length change as~\cite{Roberts1999}
+\begin{equation}
+	\frac{\Delta L}{L} = - \frac{dn}{dP}\Delta P.
+	\label{equation:dndp}
+\end{equation}
+For dry air at room temperature, $dn/dP \approx 3 \cdot 10^{-7}$~mbar$^{-1}$, leading to a relative frequency fluctuation of $\frac{\Delta \nu}{\nu} =  (3\cdot 10^{-7}~\text{mbar}^{-1}) \Delta P$. Therefore, in order to achieve a relative length instability below $10^{-16}$ in air, the local air pressure has to be stabilised to better than $\approx 3.3 \cdot 10^{-10}$~mbar. The effects of pressure fluctuations are greatly minimised by mounting the cavity in vacuum. In a completely sealed vacuum system the gas mixture inside the cavity bore consists of mainly N$_2$, H$_2$O, and O$_2$. For an ideal gas, a pressure change $\Delta P$ causes a fractional change of the index of refraction given by~\cite{Liu2008}
+\begin{equation} \label{equation:dn-n}
+	\frac{\Delta n}{n} \approx \frac{a}{2 k_B T} \cdot 100 \cdot \Delta P,
+\end{equation}
+where $a$ is the gas particle polarisability, $k_B$ is Maxwell's constant, $T$ is the temperature of the system in K, and $\Delta P$ is in mbar. For the common vacuum gases, $a \equiv a_{\rm{vacuum}} \approx 1.4 \cdot 10^{-30}$~m$^3$. Therefore, to achieve a relative length instability below $10^{-16}$ for a cavity mounted in vacuum, the pressure has to be stabilised to $\Delta P < 1.5 \cdot 10^{-9}$~mbar (a requirement five times less strict than mounting the cavity in air). A vacuum system is designed for this purpose, as described in Section~\ref{section:vacuum}.
+
+\subsection{Temperature sensitivity}
+\label{section:temperature-fluctuations}
+
+Temperature fluctuations contribute to the cavity's length change by directly modifying the distance between the two mirrors through thermal expansion and deformation of the spacer and mirror substrates. A temperature change $\Delta T$ couples to the cavity's relative length change as
+\begin{equation}
+	\frac{\Delta L }{L} = - \alpha(T) \Delta T,
+	\label{equation:thermal-expansion}
+\end{equation}
+where $\alpha(T)$ is the system's coefficient of thermal expansion (CTE), and is in general a function of the system's temperature $T$. While a cavity spacer typically consists of ULE, with its characteristically small CTE with a zero crossing value at around room temperature, the fused silica substrates (required for acceptable thermal noise performance, as stated in the previous chapter) have a considerably larger CTE. If the system were comprised of the ULE spacer only (or a ULE spacer and ULE mirror substrates), it would be possible to cancel any length changes due to temperature fluctuations by fixing the temperature of the system to the zero crossing value $T_0$ of ULE, hence achieving a cavity design that is virtually insensitive to temperature changes (i.e., with its $\Delta T$-induced length instability determined by the performance of the temperature control and isolation systems). 
+
+In our system, with a ULE spacer and fused silica mirror substrates, the mirrors experience a much larger thermal expansion than the spacer they are contacted to. The front face of the mirror is constrained by the optical contact to the spacer face, while the back face is unconstrained and expands outwards, resulting in a bulging of the mirror. The effective CTE $\alpha_{\rm{eff}}$ of the composite system is given by~\cite{Legero2010}
+\begin{equation} \label{equation:CTE-effective}
+	\alpha_{\rm{eff}} \approx \alpha_{\rm{ULE}} + \delta \frac{d_{\rm{sb}}}{L} \left(\alpha_{\rm{FS}} - \alpha_{\rm{ULE}} \right),
+\end{equation}
+where $\alpha_{\rm{ULE}}$ and $\alpha_{\rm{FS}}$ are the CTEs of the ULE spacer and the fused silica substrates respectively, $d_{\rm{sb}}$ is the substrate diameter, $L$ is the spacer length, and $\delta$ is a geometry-dependent coefficient relating the radial expansion of the mirrors to their longitudinal displacement due to the thermal deformation. Typical CTE values for ULE and fused silica around room temperature are $\alpha_{\rm{ULE}} = 2.4 \cdot 10^{-9}(T-T_0)$ and $\alpha_{\rm{FS}} = 500 \cdot 10^{-9} + 2.2 \cdot 10^{-9}(T-294.15~\text{K})$ respectively, in units of K$^{-1}$.
+
+Combining Equations~\ref{equation:thermal-expansion} and~\ref{equation:CTE-effective} we find the relative cavity length change due to the thermal expansion of the system, with a term given by the expansion of the spacer and an additional term due to the thermal deformation of the mirrors. Contacting ULE annuli to the back of a fused silica mirror is a well-known method used to reduce this effect~\cite{Legero2010}. The effectiveness of this technique is dependent on various dimensions: the size of the mirror relative to the spacer, the thickness of the annulus, and the inner diameter of the annulus.
+
+Our simulations show that the ability of the annulus to shift the zero-crossing temperature back towards that of the spacer increases with its thickness up to a certain point at which the effect levels off. Similarly, decreasing the inner diameter of the annulus shifts the zero-crossing temperature back to higher values, but the minimum inner diameter is limited by the extent of the anti-reflection coating on the back surface of the mirror. For long cavities such as this, however, the largest contribution to the total $\Delta T$-induced length change comes from the expansion of the spacer, and not from the deformation of the mirror. Hence, contacting the ULE annuli to the back of the mirrors provides only a minor improvement.
+
+The effects of temperature fluctuations are greatly minimised by ($i$) using heat shields to isolate the cavity from external temperature changes, and ($ii$) mounting the system (cavity and heat shields) in vacuum, as heat transfer via convection is largely eliminated. Great effort is also put into minimising conductive and radiative heat transfer inside the cavity enclosure, as described in Section~\ref{section:heat-shields}.
+
+
+\afterpage{
+\begin{figure}[t!]
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/vibrations}
+\caption[Vibration levels at the National Physical Laboratory]{Vibration levels measured at the National Physical Laboratory in Teddington (UK), at the laboratory floor, at an optical table, and at an optical table with an active vibration isolation system. The AVI system provides an improvement in the $1-50$~Hz range, and works best at around $11$~Hz, where we see the fundamental resonance of the optical table.}
+\label{figure:seismic}
+\end{figure}
+\begin{quote}
+The spectrum of seismic noise is very dependent on site location and time. Below $50$~mHz, the main source of noise is atmospheric pressure fluctuations caused by wind turbulence and infrasonic waves. From $50$ to $500$~mHz, the main source of noise is ocean waves generating surface and body waves in the earth’s crust at coastal areas with most of the energy coming from coastlines in the vicinity of large storms. In this frequency range, there are two dominant features, one at roughly $60-90$~mHz, corresponding to the fundamental ocean wave frequency. Another is at twice the fundamental  $120-160$~mHz , coming from the interaction of the reflected and incoming ocean waves, known as the microseismic peak. Above $500$~mHz, along with oceanic and coastal body waves, the main sources of noise are local, such as wind-blown vegetation and human activity. \\--- D.B.~Newell \textit{et al}~\cite{Newell1997}.
+\end{quote}
+\clearpage}
+
+\subsection{Vibration sensitivity}
+\label{section:vibrations}
+
+The cavity is subject to vibrations in all directions, resulting in a source of noise that needs to be studied, and consequent attempts at vibration isolation need to be made. Different sources of vibration (e.g., atmospheric pressure fluctuations, ocean waves, and human activity) have effects in different spectral regions, typically falling below $100$~Hz. Since low frequency components of the spectral density have a bigger influence on laser linewidth than high frequency components, the system is mounted on an active vibration isolation (AVI) system.
+
+Active vibration isolation is a powerful way to reduce vibration noise levels, therefore extending the low frequency isolation capabilities of the cavity. An AVI system consists of a passive isolation system (typically a block or array of springs that serves as mount for an optical table) to which a feedback circuit is applied. The feedback circuit is composed of a sensor (e.g., a piezoelectric accelerometer), a controller, and an actuator. The acceleration signal detected in the sensor is processed by the controller, amplified and fed back to the system via the actuator. The cavity is rigidly coupled to the AVI system through the heat shields and vacuum chamber (the AVI system can support up to 400~kg of load). The AVI system is in turn resting on the floor to avoid low frequency mechanical resonances introduced by any additional supporting structures. 
+
+Measurements of the vibration levels in a laboratory at the National Physical Laboratory were performed and the results are shown in Figure~\ref{figure:seismic}. The measurements show the acceleration spectral densities measured at the laboratory floor, at the surface of an optical table, and at the same table with an AVI system engaged. \added[remark={Corrected text.}]{Notice that the table has its fundamental resonance at around $11$~Hz, where it enhances the vibration levels, and begins to provide suppression above $\sim 15$~Hz. The AVI system offers considerable improvement at low frequencies starting at $1$~Hz, specially in the $3-20$~Hz range, and works best at around $11$~Hz, achieving vibration levels almost two orders of magnitude lower than the floor levels.} While it is possible to damp out most of these vibrations actively and passively, even greater suppression can be achieved by optimising the way in which the cavity is mounted, as we have seen in the previous chapter.
+	
+\FloatBarrier
+\section{Design of the cavity enclosure}
+
+\subsection{Heat shields}
+\label{section:heat-shields}
+
+In order to minimise temperature fluctuations the cavity is surrounded by a system of three aluminium heat shields and an aluminium vacuum chamber, greatly minimising the impact of exterior temperature variations. Initially we planned for the temperature of the system to be servo-controlled to the system's null CTE temperature by placing peltiers on the outside of the outermost shield (shield 1). This would make the cavity virtually insensitive to temperature changes. Following thermal modelling and tests in vacuum, it is decided that the amount of thermal isolation provided by the heat shields and the vacuum chamber is sufficient to allow the system to reach thermal-noise-limited performance without having to risk placing active heating elements inside the vacuum system. Instead, the temperature of the system is controlled from outside of the vacuum chamber. In addition, the laboratories at NPL are temperature controlled to $\pm 100$~mK.
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.25]{Chapters/NPL/figures/heat-shields.jpg}
+	\caption[Aluminium heat shield system]{3D view of the aluminium heat shields that surround the cavity using a transparency. The shields provide a great amount of passive thermal isolation. Each shield is supported by three small glass spheres that rest on conical cuts made to each of the baseplates, hence greatly reducing thermal contact between shields and minimising conductive heat transfer in the system.}
+	\label{figure:Heat_shields}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/heat-shields-photo.jpg}
+	\caption[Photo of the aluminium heat shields]{Photo of the three heat shields (without topplates nor the shield 1 baseplate) with the wedged laser windows attached to the endplates. Note the large specular reflectivity of the aluminium surfaces due to the special polishing technique to bring the surface emissivity down.}
+	\label{figure:Heat_shields-photo}
+\end{figure}
+\clearpage}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.55]{Chapters/NPL/figures/wedged-window-1.jpg}
+	\includegraphics[scale=0.55]{Chapters/NPL/figures/wedged-window-2.jpg}
+	\caption[Wedged laser windows and wedged aluminium annulus]{Wedged laser windows attached to a wedged aluminium annulus. These are then attached to a socket at each of the heat shields' endplates to prevent back reflections or parasitic etalons.}
+	\label{figure:windows}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.2]{Chapters/NPL/figures/glass-sphere.jpg} \qquad \qquad
+	\includegraphics[scale=0.14]{Chapters/NPL/figures/thermal-contact.jpg}
+	\caption[Heat conduction between shields through the glass spheres]{Photo of a glass sphere sitting on its conical cut (left) and a simulation showing heat transfer between the baseplates via conduction through the glass sphere (right). The only thermal contact between successive shields is through the glass spheres. Heat transfer between shields is primarily due to surface-to-surface radiation. The gap between shields is 15~mm for all surfaces except baseplates, where the gap is 4.14~mm.}
+	\label{figure:Heat_transfer_spheres}
+\end{figure}}
+
+The shields are manufactured by Atlas Technologies, and their surfaces treated with the {\em Emissivac} surface polishing technology\footnote{We used Atlas Technologies' Emissivac Grade 2 surface polish.} by the same company~\cite{Atlas}. \added[remark={Added clarification.}]{The polished plates have a very low emissivity, which helps slow radiative heat transfer in the cavity enclosure (see Section~\ref{section:thermal-modelling})}. Each shield consists of six 10~mm plates made of aluminium, joined together by a series of vented screws (Figures~\ref{figure:Heat_shields},~\ref{figure:Heat_shields-photo}). The company polished all the surfaces of the shield plates and the interior surfaces of the vacuum chamber. The finished surfaces provide less outgassing surface area and hence reduced outgassing rates (thus minimising both pressure and temperature fluctuations due to outgassing), achieving a surface emissivity of $\epsilon \approx 0.04$, with rms surface imperfections in the 0.2 to 0.4~$\mu$m level.
+
+The shields are designed so that the sideplates are fastened to the baseplate first, then the endplates and lastly the topplate. The topplates can then be removed with ease for quick access to the contents. Shield 1's sideplates and endplates have a lip that protrudes out 1~cm and allows for vertical fastening of these plates to the baseplate. This is designed so that shield 1 can be taken apart and put together without having to remove its baseplate from the interior of the vacuum chamber. The baseplates of shields 2 and 3 have a small lip that protrudes out and serves as a base for mounting the rest of the shield plates.
+
+A small circular hole is drilled to the six endplates so that the laser beam can enter and exit the cavity (beam holes). All six beam holes have wedged laser windows attached to them to help prevent back reflections and parasitic etalons. Thorlabs's wedged laser windows have a wedged face and a flat face at an angle of $0.5^{\circ}$~\cite{Thorlabs}. A simple solution to obtain a double wedged element is attaching the window to an aluminium annulus that has a wedged face and a flat face at a certain angle (Figure~\ref{figure:windows}). The flat face of the annulus can then be attached to a socket on the endplate so that the angle of incidence of the beam in the optical surfaces is never zero. A rotatable mount is designed to attach a zero-order quarter-waveplate to the endplates of shield 3.
+
+Each shield is supported by three 10~mm glass spheres that rest on 5~mm-deep conical cuts that are made to each of the baseplates. The mechanical contact between the aluminium and the glass spheres is a very thin ring where the spheres touch the walls of the conical cuts as they are elastically compressed against them due to gravity (Figure~\ref{figure:Heat_transfer_spheres}). As a result the thermal contact between successive shields is greatly reduced, and heat transfer via conduction is minimised. The gap between successive shields is 15~mm, except for the baseplates where it is 4.14~mm, given by the radius of the glass spheres and the depth of the conical cuts. All the conical cuts are vented to avoid the generation of pockets of air underneath the glass spheres. The shields need to have additional ventilation holes drilled for vacuum purposes (see Section~\ref{section:holes}).
+
+\FloatBarrier
+\subsection{Vacuum chamber}
+\label{section:vacuum}
+	
+The vacuum chamber for this system is designed to be made of two pieces that are fastened together vertically: the bottom piece and the top piece. Each piece is manufactured from a single block of aluminium and the interior surfaces are polished to the same grade as the heat shield plates. The chamber is sealed with lead wire and pumped by a noble diode ion pump to avoid argon instability. The ion pump current is recorded and converted to pressure. As stated in Section~\ref{section:pressure-fluctuations}, in order to achieve thermal-noise-limited performance the pressure of the system has to be stable to below the $3 \cdot 10^{-9}$ level.
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.18]{Chapters/NPL/figures/vacuum-chamber.JPG}
+	\caption[3D rendering of the vacuum chamber]{3D rendering of the vacuum chamber as modelled in SolidWorks. The chamber is made of two pieces, each machined from a single block of aluminium. The interior walls of the chamber are polished with the same technique as the heat shield plates to reduce the surface's emissivity.}
+	\label{figure:Vacuum_chamber}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.82]{Chapters/NPL/figures/vacuum-chamber-photo.jpg}
+	\caption[Photo of the top piece of the vacuum chamber]{Photo of the top piece of the vacuum chamber, featuring a Gamma Vacuum TiTan 10S ion pump. The vacuum chamber is completely surrounded by a heating jacket to actively control the temperature of the system.}
+	\label{figure:Vacuum_chamber-photo}
+\end{figure}}
+
+The bottom piece is short and the top piece is tall so that when the top piece is removed the contents of the chamber are easily accessible. The bottom piece has three rectangular islands protruding from the floor to provide elevation for the contents and allow the feedthrough connections to go underneath. Four Atlas flush-mount bimetallic DN16CF flanges of 16~mm of inner diameter are located at each side of the bottom piece for feedthroughs and other connections. The bottom piece weighs approximately 23~kg and rests on the AVI system, which in turn rests on the floor.
+
+The lid features a flush-mount bimetallic DN40CF flange on top for vacuum pump connections. It also features two weld-neck bimetallic DN40CF flanges for the optical viewports, with the necks at a 3 degree angle to the chamber face to avoid back reflections. When lowering the lid to close the chamber, eight $30$~cm long Thorlabs posts serve as a guide to align the two pieces together and avoid contact with the contents (two posts at each corner are fastened to the bottom piece and go through clearance holes in the top piece). The top piece weighs around 40~kg and requires two people to handle it; two handles at each side are included for this purpose.
+
+The inside corners of both pieces have a 1.05" radius to facilitate material removal during machining. Both pieces have a 2~cm lip for fastening with M6 screws, and the gasket-lay is polished for a lead wire seal. The top piece's lip has an M6 tapped hole in every corner for force-separation of the two pieces; a small cut into the corner of the bottom piece's lip is made so that a piece of stainless steel can be placed to protect the aluminium during a force-separation procedure.
+
+ In a completely sealed vacuum system, changes in pressure are attributable to outgassing of elements inside the system. To reduce this problem the components inside the vacuum system are cleaned in order to reduce outgassing rates. Each shield plate, screw, glass sphere, and all parts of the cavity, cavity mount and 
+
+\FloatBarrier
+\section{Heat transfer in the cavity enclosure}
+
+\subsection{Thermal modelling}
+\label{section:thermal-modelling}
+	
+A finite element model of the heat shield system is developed using COMSOL Multiphysics~\cite{COMSOL}. To greatly simplify the simulations, no screws or screw holes are considered; the model consists only of the three aluminium shields and the nine glass spheres that make up the thermal isolation system. Due to the vacuum system and the minimal thermal contact between the shields, radiative heat transfer from surface to surface becomes the predominant means of heat transfer in the system.
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/heat-transfer.pdf}
+	\caption[Temperature response of the heat shields]{{Simulated temperature response} of shields 2 and 3 over time after a temperature difference of $+1$~K is applied to the outer surface of shield 1. The blue curves represent a simulation considering only heat conduction through the thermal contacts between shields (i.e., through the glass spheres). The red curves include the effect of surface-to-surface radiative heating, leading to a much faster response.}
+	\label{figure:Heat_transfer}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/time-constant-1.pdf}
+	\caption[Thermal impact of the shield plate thickness]{{Simulated variation} of the shield 1 to shield 3 time constant with the thickness of the aluminium plates, showing a linear trend. We use 10~mm thick plates, resulting in a time constant of about $6$~days.}
+	\label{figure:time-constant-1}
+\end{figure}
+\clearpage}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/time-constant-2.pdf}
+	\caption[Thermal impact of the beam hole radius]{{Simulated variation} of the vacuum chamber to mirror time constant as a function of the beam hole radius. One of the main concerns while designing the heat shield system is that the radiative heating of the cavity would not be uniform, but rather faster on the cavity mirrors due to the beam holes at each of the shields' endplates. We find, however, that this is not the case, even for rather large beam holes.}
+	\label{figure:time-constant-2}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+\includegraphics[scale=0.9]{Chapters/NPL/figures/thermal-windows.pdf}
+	\caption[Thermal impact of the laser windows]{{Simulated variation} of the vacuum chamber to mirror time constant for different configurations of the laser windows. The number next to each point indicates the window configuration: each digit represents an endplate socket, with a $0$ indicating that there is no window in the socket, and a $1$ indicating otherwise. For example, $100-001$ represents a simulation where the windows are placed only in the outer shield's endplates; $001-100$ a simulation with the windows placed only in the inner shield, etc. The error bars are obtained from fitting the temperature response of the back surface of the mirror. The variation of the time constant is negligible in all cases.}
+	\label{figure:thermal-windows}
+\end{figure}}
+
+To test this, we run a simulation in which we apply a temperature change to the outer shield (shield 1), and measure the response of the inner shields (shields 2 and 3). We ran simulations including and ignoring radiative effects (\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:Heat_transfer}). The shield 1 to shield 3 time constant in the simulation with no radiative heat transfer (only conduction) is $\approx 21$~days, whereas when considering both radiative and conductive heat transfer, the time constant is $\approx 6$~days, more than 3 times \added[remark={Changed text.}]{shorter}. Surface to surface heat radiation is evidently playing the major role in heating the system. See \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:time-constant-1} for the variation of the time constant with shield plate thickness. The 10~mm shield plates are already quite thick, and the system is very heavy, so we decided to stick with that value.
+
+\added[remark={Added clarification. The heating here refers only to radiative heat transfer.}]{With the system being dominated by radiative heat transfer, we have two concerns: ($i$) heating on the mirror via radiative transmission through the beam holes, and ($ii$) radiative transmission through the shields' ventilation holes.} The second concern is addressed in the next section. To investigate the first concern we include the vacuum chamber in the thermal model and measure the average temperature on the back surface of the mirrors after a temperature of $+1$~K is applied to the outer surface of the 2~cm thick chamber walls. We do this as we vary the beam hole radius to enlarge or reduce the aperture the radiation needs to pass through to impinge on the mirror. As expected, the mirrors heat up faster as the beam hole diameter increases, but the effect is rather slow compared to the overall heating of the cavity (\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:time-constant-2}). The beam hole radius should then be made as small as possible, but we decide to go with 5~mm in order to be safe from the tolerances of the cavity mounting mechanism. We are also interested in the effect that including the wedged laser windows has on the heating of the mirror. We simulate the following configurations: ($i$) windows in shield 1 only, ($ii$) windows in shield 2 only, ($iii$) windows in shield 3 only, ($iv$) no windows, ($v$) windows in all shields. In order to reduce computation time the windows are modelled as simple N-BK7 cylinders filling the endplate holes. The simulations show negligible variation in all 5 configurations, indicating that the windows are effectively invisible to the passing radiation (\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:thermal-windows}).
+
+
+\FloatBarrier
+\subsection{Radiative heat transfer through the ventilation holes}
+\label{section:holes}
+
+The three heat shields need additional ventilation holes drilled to them for vacuum purposes. This will of course have an impact on the system's thermal response, which is dominated by radiative heat transfer. Therefore, in order to obtain the best possible passive thermal isolation, the amount of vent holes and their size should be minimised, as far as the system meets the pressure requirements described in Section~\ref{section:pressure-temperature-vibrations}. We wish to determine, however, if it is possible to minimise radiative heat transfer through the vent holes by having them drilled in ways other than simply straight through. We suspect that this optimisation will not make a significant improvement to our specific system's overall thermal response, as our shields will not need many holes in order to be properly vented, and their size will be small anyway. However, we carry on to answer this question for the sake of other thermal isolation systems currently being developed at NPL that might benefit from the results of this investigation.
+
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.7]{Chapters/NPL/figures/hole-geometries.pdf}
+	\caption[Proposed ventilation hole geometries to minimise radiative heat transfer]{Hole geometries under consideration. Type A: straight hole;  type B: 45 degree hole; type C: 45 degree hole with 90 degree horizontal turn; type D: 45 degree hole with 90 degree vertical turn. {Note that the type D hole has its entry and exit boundaries at different heights of the heat shield plate it is drilled to, as opposed to the other geometries.}}
+	\label{figure:Hole_geometries}
+\end{figure}
+
+We consider four different hole geometries that can be easily be machined in-house to any of the shield plates (\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:Hole_geometries}). Geometries A (straight hole) and B (45 degree hole) involve just one drilling direction. Geometries C (45 degree hole with 90 degree horizontal turn) and D (45 degree hole with 90 degree vertical turn) involve drilling from two directions, one from each side of the plate. We develop finite element models of each of the proposed holes in COMSOL using the Mathematical Particle Tracing module.
+
+The model solves for the spacetime trajectories of a set of particles emitted diffusely from the hole's \emph{entry boundary}. A total $N_T = N_v \cdot N$ non-interacting particles are emitted from $N$ points on a regular grid at this boundary. At each launch point, $N_{\text{v}}$ particles are emitted in all directions of a hemisphere at constant speed (Figure~\ref{figure:Particle_launch}). \added[remark={Added clarification.}]{As a result, the model simulates the worst case scenario of the hole being thermally radiated by an infinite-plane source.}
+
+The boundary conditions at the hole walls are mixed specular and diffuse reflection, with \emph{surface emissivity} $\epsilon$ and \emph{specular reflectivity} $\gamma_s$. The emissivity equals the \emph{absorptivity} by Kirchhoff's law~\cite{Modest}. Since the material has non-zero emissivity, it has a non-zero absorptivity as well, and a number of particles will be absorbed at the hole surface, hence contributing to the heating of the shield where the hole is located. Therefore, for hole walls with emissivity $\epsilon$ and specular reflectivity $\gamma_s$, a fraction $\epsilon$ of the incident radiation is absorbed and the rest reflected or transmitted. Out of the amount of radiation that is reflected, a fraction $\gamma_s$ will be reflected specularly and the rest will be reflected diffusely. The particles that are not absorbed will either be transmitted through the hole's \emph{exit boundary}, contributing to the heating of the next shield, or back through the hole's entry boundary, hence contributing to the heating of the previous stage of the thermal isolation system. The simulation terminates when all the particles have been either absorbed at the hole walls or transmitted through the exit or entry boundaries. The hole geometry which minimises transmission through its exit boundary will be the optimal in terms of isolation, as it will help slow heat transfer in the system.
+
+\begin{figure}
+\centering
+	\includegraphics[scale=0.2]{Chapters/NPL/figures/particle-launch.jpg}
+	\caption[Particle tracing simulation emission point example]{Emission of 50 particles from a single point (colour represents emission angle). In the average simulation $10^{4}$ particles are emitted from a grid of 100 points ($10^6$ total particles).}
+	\label{figure:Particle_launch}
+\end{figure}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/particle-tracing.png}
+	\caption[Particle tracing simulation examples using the type A geometry]{Particle tracing simulations for the type A hole geometry (dummy simulation with $N = 10$ and $N_v = 100$ for demonstration purposes only) for different values of the hole walls' emissivity $\epsilon$ and specular reflectivity $\gamma_s$.
+	(a) $\epsilon = 0.05$, $\gamma_s = 0.9$;
+	(b) $\epsilon = 0$, $\gamma_s = 0$;
+	(c) $\epsilon = 0$, $\gamma_s = 1$;
+	(d) $\epsilon = 1$, $\gamma_s = $~(any). {Note that in the $\epsilon = 1$ case the specular reflectivity plays no role in the problem, as the probability of absorption at the hole wall is 1.}}
+	\label{figure:0deg_tracing}
+\end{figure}
+
+\added[remark={Added remark to figure caption.}]{Figure}~\ref{figure:0deg_tracing} presents results of four particle tracing simulations for the type A hole using different values of $\epsilon$ and $\gamma_s$. Each particle's position is registered once it has \emph{frozen}, meaning that it has either been transmitted out of the hole or it has been absorbed. The small ``comet tail'' of each particle represents its momentum vector at the time it is frozen, and the colour represents the emission angle with respect to the normal of the entry boundary, from 0$^{\circ}$ (green) to $>80^{\circ}$ (dark red). Figure~\ref{figure:0deg_tracing}~a depicts a realistic scenario in which the emissivity is small, $\epsilon =$ 0.05, and the specular reflectivity is high, $\gamma_s = 0.9$. Figure~\ref{figure:0deg_tracing}~b depicts a case with zero emissivity and where all reflections are diffuse. In this case, since the emissivity of the hole walls is zero, there is no absorption, and all the particles make it out of the hole either through the exit boundary or back through the entry. Figure~\ref{figure:0deg_tracing}~c depicts a case with zero emissivity and where all reflections are specular, meaning that no radiation is absorbed at the walls, and because of the particularity of this geometry no particles return to the entry boundary; hence, in this case the probability of transmission at the exit boundary is 100\%. Figure~\ref{figure:0deg_tracing}~d depicts a case with emissivity 1. In this case the probability of absorption at the hole walls is 100\%, i.e., whenever a particle hits the hole walls it is absorbed, and only the particles that are emitted with angles such that they travel directly towards the exit boundary make it out of the hole. Figure~\ref{figure:0deg_graphs} shows the statistics for the type A hole simulations as a function of $\epsilon$ and $\gamma_s$. Figure~\ref{figure:90deg_tracing} shows the result of a simulation of the type C hole.
+
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/hole-A-probabilities.pdf}
+	\caption[Particle statistics in the type A geometry]{Particle statistics in the type A hole. Probabilities as a function of wall emissivity for $\gamma_s = 0.9$ (left) and as a function of wall specular reflectivity for $\epsilon = 0.05$ (right).}
+	\label{figure:0deg_graphs}
+\end{figure}
+
+
+\begin{figure}[ht!]
+\centering
+	\includegraphics[scale=0.7]{Chapters/NPL/figures/particle-tracing-example.jpg}
+	\caption[Particle tracing simulation example in the type C geometry]{Particle tracing simulation in the type C hole geometry (dummy simulation with $N = 10$ and $N_v=100$ for demonstration purposes only) with $\epsilon = 0.05$ and $\gamma_s = 0.9$.}
+	\label{figure:90deg_tracing}
+\end{figure}
+
+We can see that the probability of a particle ending up being absorbed at the hole walls increases with the emissivity from 0 at $\epsilon = 0$ to nearly 100\% at $\epsilon = 1$, as expected. The reason for this probability not reaching 100\% at $\epsilon = 1$ is the small probability of the particles taking a trajectory that leads directly to the hole's exit (this is specially high in the type A geometry). As the probability of absorption at the hole walls increases, the probability of transmission decrease. The particles originated in a previous stage of the system that are absorbed at the hole walls contribute to the heating of the shield where the hole is located, just as though they hit the shield directly without entering the hole. The hole with the least exit transmission probability will be the one which contributes the least to the radiative heating of the next stage of the system. 
+
+The \emph{irradiance} at a boundary within an enclosure is proportional to the \emph{specular view factor} of that boundary with all other boundaries within the enclosure, integrated over the entire surface. We thus expect that the hole geometry whose exit boundary has the smallest specular view factor will be the one with the minimal transmission probability. The irradiance $H$ at a surface $A$ can be expressed as~\cite{Modest}
+\begin{equation}
+H \equiv \int\limits_A {J\left( {\bf r } \right)}~d{F^{\rm{s}}}_{dAdS},
+\end{equation}
+where $J(\bf r)$ is the \emph{surface radiosity} and $d{F^{\rm{s}}}_{dAdS}$ is the specular view factor of surface $A$, \added[remark={Fixed equation.}]{given by}
+\begin{equation}
+	d{F^{\rm{s}}}_{dAdS} \equiv \frac{ \left\{ \begin{array}{l}
+{\text{Diffuse energy leaving $dS$ intercepted by $dA$ by}}\\
+{\text{direct travel or any number of specular reflections}}
+\end{array} \right\} } {{{\text{Total diffuse energy leaving $dS$}}}}.
+\end{equation}
+where $dA$ is a surface element in surface $A$ and $dS$ is an arbitrary surface element in the enclosure. The specular view factor can be expressed as an infinite sum of diffuse view factors with different contributions for each possible direct path or reflection path. Our particle tracing method can be seen as a brute force way of determining which hole's exit boundary has the smallest specular view factor. It is possible to derive the specular view factor of simple enclosures analytically. However, our method is fast and can be applied to ever more complex geometries. A first approximation considering only the first diffuse term would point to the type C as the geometry whose exit boundary has the smallest specular view factor. 
+
+Figure~\ref{figure:transmission_hole_exit_0} shows the particle statistics results for the four geometries. The probability of a particle ending its trajectory at each of the three hole boundaries (entry, walls, and exit) is presented for each hole geometry as a function of the specular reflectivity for a typical emissivity of polished aluminium $ \epsilon = 0.05$. Exit transmission probabilities are depicted in blue.
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/hole-probabilities.pdf}
+	\caption[Particle statistics for all hole geometries]{Transmission probability at the exit (blue) and entry (red) boundaries, and absorption probability at the hole walls (green) as a function of specular reflectivity, $\gamma_s$, for the different hole geometries with emissivity $\epsilon =$ 0.05. The three probabilities add up to 1.}
+	\label{figure:transmission_hole_exit_0}
+\end{figure}
+
+Note that when $\gamma_s$ increases the exit transmission probability increases too, and less particles make it back through the hole's entry surface. This is due to the fact that the specular view factor $d{F^{\rm{s}}}_{dAdS}$ of the exit boundary increases with $\gamma_s$. Therefore, the ``rougher'' the walls of the holes are, the better the hole will be in blocking incoming radiation, as expected. The probability of absorption at the hole walls remains more or less constant with $\gamma_s$ due to the constant emissivity. The only exception to this is the type A geometry, which exhibits an increase in absorption probability for large values of $\gamma_s$. In this geometry when $\gamma_s=1$ the particles never make it back to the entry boundary, and they are either directly transmitted through the exit or will eventually arrive at the exit after a number of specular reflections. That is, the type A geometry is the only one which does not allow specular back reflections. For $\gamma_s = 0$ the type B, C, and D geometries have the same probabilities of exit and entry boundary transmission respectively. This is due to the effective mean distance between the entry and exit boundaries being the same in those geometries, but a bit shorter for the type A hole, which also explains why exit transmission probability is always higher for the straight hole than for any of the other types.
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/hole-comparison.pdf}
+	\caption[Comparison of radiative heat transmissivity in the different geometries]{Radiative heat transmissivity for the different hole geometries.}
+	\label{figure:transmission_hole_exit_1}
+\end{figure}
+
+The type C geometry presents the lowest exit transmission probability throughout the whole range of specular reflectivities, and therefore is the best option for minimising radiative heat transfer in the cavity enclosure. These probabilities are compared in Figure~\ref{figure:transmission_hole_exit_1} for the case $\epsilon = 0.05$ and $\gamma_s = 0.9$, in which the type C hole provides a factor $\approx 2.5$ less transmitted radiation than the straight through hole. Note that in order to drill this type of hole, the size of the drill head has to be carefully chosen. The maximum drill size that can be used to make a type C hole in our 10~mm thick plates is 3.5~mm. Many type C holes could be drilled to the plates in order to vent them, and the impact on the system's thermal performance would be minimised with respect to the other hole types.
+
+
+\FloatBarrier
+\clearpage
+\section{CAD drawings and photos of the system}
+\label{section:CAD-photos}
+
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-1.jpg}
+%    \captionof{figure}{3D view of the cavity and baseplates.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-2.jpg}
+%    \captionof{figure}{3D view of the cavity, shields and vacuum chamber. The top piece of the vacuum chamber and several shield plates are hidden to reveal the cavity.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-3.jpg}
+%    \captionof{figure}{Cross section of the system showing the optical path.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-4.jpg}
+%    \captionof{figure}{Top view of the system.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-5.jpg}
+%    \captionof{figure}{Transverse cross section of the system.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/cavity-photo-1.jpg}
+%    \captionof{figure}{Photo of the cavity assembly featuring all shield baseplates and the vacuum chamber's bottom piece.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/cavity-photo-2.jpg}
+%    \captionof{figure}{Photo of the cavity assembly featuring all shield plates except for the topplates.}
+%\end{minipage}}
+%\vspace{3cm}
+%\rotatebox{90}{\begin{minipage}{0.75\textheight}
+%    \includegraphics[scale=2.3]{Chapters/NPL/figures/cavity-photo-3.jpg}
+%    \captionof{figure}{Photo of the assembled cavity and heat shield system, and the bottom piece of the vacuum chamber.}
+%\end{minipage}}
+
+\vspace{3cm}
+\rotatebox{-90}{\begin{minipage}{0.75\textheight}
+    \includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-1.jpg}
+    \captionof{figure}{3D view of the cavity and baseplates.}
+\end{minipage}}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[scale=2.3]{Chapters/NPL/figures/CAD-2.jpg}
+\caption[3D view of the cavity, shields and vacuum chamber]{3D view of the cavity, shields and vacuum chamber. The top piece of the vacuum chamber and several shield plates are hidden to reveal the cavity.}
+\end{sidewaysfigure}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[scale=2.2]{Chapters/NPL/figures/CAD-3.jpg}
+\caption[Cross section of the system showing the optical path]{Cross section of the system showing the optical path.}
+\end{sidewaysfigure}
+\begin{figure}
+\centering
+\includegraphics[scale=2.1]{Chapters/NPL/figures/CAD-4.jpg}
+\caption[Top view of the system]{Top view of the system.}
+\end{figure}
+\begin{figure}
+\centering
+\includegraphics[scale=1.7]{Chapters/NPL/figures/CAD-5.jpg}
+\caption[Transverse cross section of the system]{Transverse cross section of the system.}
+\end{figure}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/cavity-photo-1.jpg}
+\caption[Photo of the cavity assembly]{Photo of the cavity assembly featuring all shield baseplates and the vacuum chamber's bottom piece.}
+\end{sidewaysfigure}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/cavity-photo-2.jpg}
+\caption[Photo of the cavity assembly and heat shields]{Photo of the cavity assembly featuring all shield plates except for the topplates.}
+\end{sidewaysfigure}
+\begin{sidewaysfigure}
+\centering
+\includegraphics[scale=1]{Chapters/NPL/figures/cavity-photo-3.jpg}
+\caption[Photo of the cavity assembly, heat shields and vacuum chamber]{Photo of the assembled cavity and heat shield system, and the bottom piece of the vacuum chamber.}
+\end{sidewaysfigure}

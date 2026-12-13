@@ -1,0 +1,156 @@
+
+\paragraph{Units.} Numerical results are mostly given in terms of the International System of Units. Two exceptions can be found in Part I of the thesis, where pressure is given in millibar (mbar), and accelerations are given in $g$ ($1g = 9.81$~m/s$^{2}$) .
+
+\paragraph{Notation.} Vectors in $\mathbb{R}^3$ are specified in bold font (e.g., $\*k$, $\*r$). We use Dirac notation for state vectors in Hilbert space (e.g., $\ket{\Psi}$, $\ket{m}$ or $\ket{\*p}$), and hats for linear operators in vector spaces (e.g., $\hat{\mathcal{H}}$, $\hat{\*p}$, or $\hat{M}$).
+
+\paragraph{Electric field.} We use the complex phasor notation for the electric field, defining the measurable quantity of the field as 
+\[
+\xi (t) \equiv \frac{1}{2} \sqrt{\epsilon_0 c} \left( E(t) + E(t)^{\ast} \right), \]
+in V/m, where $\epsilon_0$ is the vacuum permittivity, $c$ is the speed of light, and $E(t)$ is a complex quantity, in units of $\sqrt{\rm{W}}$, representing the amplitude and phase of the field. This greatly simplifies the electric field computations. Sometimes we will also drop the variable part of the phase of $E(t)$,
+\[
+E(t) \equiv a (t) e^{-i(\omega t - \*k \cdot \*r)},
+\]
+and use $a (t) \equiv a_0 (t) e^{i \phi_0} $, which contains the amplitude of the field and only the constant part $\phi_0$ of the phase.
+
+\paragraph{Atom optics.} We follow the conventions of Meystre~\cite{Meystre2001}, using the semiclassical formulation of a quantum-mechanical atom in a classical field. As often as possible, we use the adimensional interaction time $\tau \omega_r$ and intensity $\Omega / \omega_r$, where $\omega_r$ is the recoil frequency of the interaction of interest in units of radians per second. This makes all results readily scalable for the atomic transition of interest, with $\omega_r = \hbar k^2 / 2M$, where $k$ is the effective wave vector of the optical standing wave field, and $M$ is the mass of the atom. Wherever a result is given in terms of seconds or hertz, they will be referenced to either the rubidium-87 D$_2$ transition ($5^2$S$_{1/2}\rightarrow 5^2$P$_{3/2}$) with $\omega_r = 23694~$rad/s, or the caesium-133 D$_2$ transition ($6^2$S$_{1/2}\rightarrow 6^2$P$_{3/2}$) with $\omega_r = 12983~$rad/s.
+
+
+\paragraph{Acronyms.} Acronyms are defined as they are introduced in the text. See also Table~\ref{tab:acronyms}.
+
+\paragraph{Notations.} This thesis touches on many fields of physics, and sometimes the same notation is used in different contexts. See Table~\ref{tab:notations} for a list of some recurrent symbols used throughout the thesis. Wherever a different notation is used, or confusion is possible, it is stated clearly.
+\vspace{1cm}
+
+%\paragraph{Constants.} A list of the physical constants used in this thesis is is presented in Table~\ref{tab:constants}.
+%
+%\begin{table}[h!]
+%\centering
+%\begin{tabular}{|r|l|}
+%\hline
+%\rowcolor{lightgray} {\sf\bfseries Acronym} & {\sf\bfseries Signification} \\
+%\hline
+%$c$ & speed of light, 299792458 m/s \\
+%$\epsilon_0$ & vacuum permittivity, $8.854187817 \cdot 10^{-12}$~F/m \\
+%$\hbar$ & reduced Planck constant, $1.054571800 \cdot 10^{-34}$~Js \\
+%$\phi_{\rm{ULE}}$ & ULE loss angle, $1.6\cdot 10^{-5}$ \\
+%$\phi_{\rm{FS}}$ & fused silica loss angle, $1 \cdot 10^{-6}$ \\
+%$\phi_{\rm{ct}}$ & SiO$_2$ loss angle, $4 \cdot 10^{-4}$ \\
+%$Y_{\rm{ULE}}$ & ULE Young's modulus, $67.7\cdot 10^{9}$~Pa \\
+%$Y_{\rm{FS}}$ & fused silica Young's modulus, $73.1\cdot 10^{9}$~Pa \\
+%$\rho_{\rm{ULE}}$ & ULE density, $2210$~kg/m$^3$ \\
+%$\rho_{\rm{FS}}$ & fused silica density, $2203$~kg/m$^3$ \\
+%$a_{\rm{vacuum}}$ & polarisability of common vacuum gases, $1.4 \cdot 10^{-30}$~m$^3$ \\
+%$\alpha_{\rm{ULE}}$ & CTE of ULE around room temperature, $2.4\cdot 10^{-9}(T-T_0)~\rm{K}^{-1}$ \\
+%$\alpha_{\rm{FS}}$ & CTE of fused silica around room temperature, \\
+% & $500 \cdot 10^{-9} + 2.2\cdot 10^{-9}(T-294.15~\rm{K}^{-1})$ \\
+%\hline
+%\end{tabular}
+%\caption{List of acronyms and their signification.}
+%\label{tab:constants}
+%\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|r|l|}
+\hline
+\rowcolor{lightgray} {\sf\bfseries Acronym} & {\sf\bfseries Meaning} \\
+\hline
+AEI & Albert Einstein Institute \\
+AOM & acousto-optic modulator \\
+BS & beam splitter \\
+CAD & computer aided design \\
+CTE & coefficient of thermal expansion \\
+EOM & electro-optic modulator \\
+EM & end mirror \\
+ET & Einstein Telescope \\
+ETM & end test mass \\
+FEM & finite element method \\
+FP & Fabry-Perot \\
+FWHM & full width at half maximum \\
+HG & Hermite-Gauss \\
+HOM & higher order mode \\
+IM & input mirror \\
+IS & International System of Units \\
+ITM & input test mass \\
+LMT & large momentum transfer \\
+LG & Laguerre-Gauss \\
+LIGO &  Laser Interferometer Gravitational-wave Observatory \\
+LISA & Laser Interferometer Space Antenna \\
+NIST & National Institute of Standards and Technology \\
+NPL & National Physical Laboratory \\
+PBS & polarising beam splitter \\
+PD & photo-detector \\
+PDH & Pound-Drever-Hall \\
+PI & parametric instability \\
+rf & radio frequency \\
+rms & root mean square (quadratic mean) \\
+ROC & radius of curvature \\
+ULE & ultra-low expansion \\
+\hline
+\end{tabular}
+\caption{List of acronyms and their meaning.}
+\label{tab:acronyms}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{|r|l|}
+\hline
+\rowcolor{lightgray} {\sf\bfseries Notation} & {\sf\bfseries Description} \\
+\hline
+$\equiv$ & definition \\
+$c$ & speed of light (m/s) \\
+$\hbar = h/2\pi$ & reduced Planck constant (Js) \\
+$T$ & temperature (K), or intensity transmissivity \\
+$f$ & Fourier frequency (Hz) \\
+$y$ & normalised frequency \\
+$\nu,~\omega$ & frequency (Hz), frequency (rad/s)  \\
+$\Delta \nu,~\Delta \omega$ & bandwidth (Hz), bandwidth (rad/s) \\
+$\phi$ & phase (rad), or mechanical loss angle \\
+$\lambda$ & wavelength (m) \\
+$k$, $(\*k)$ & wave number and wave vector (1/m) \\
+$\*r$ & position vector (m) \\
+$\xi(t)$ & observable amplitude of the electric field (V/m) \\
+$E(t)$ & complex amplitude phasor ($\sqrt{\text{W}}$) \\
+$a(t)$ & complex amplitude phasor without time-varying phase ($\sqrt{\text{W}}$) \\
+$a_{\rm{in}}$, $a_{\rm{refl}}$, $a_{\rm{trans}}$, $a_{\rm{circ}}$ & input, reflected, transmitted, and circulating phasors ($\sqrt{\text{W}}$) \\
+$q(z)$ & complex beam parameter \\
+$w(z)$, $w_0$ & Gaussian beam radius and beam waist (m) \\
+$R(z)$ & Gaussian beam radius of curvature (m) \\
+$z_R$ & Rayleigh range (m) \\
+$\zeta(z)$, $\zeta$ & local and roundtrip Gouy phase shifts (rad) \\
+\HG{nm} & $(n+m)$-th order Hermite-Gauss transverse electric mode \\
+$L$ & cavity length (m) \\
+$\mathcal{R}$ & radius of curvature of lens or mirror (m) \\
+$r_{a,b}$, $t_{a,b}$ & amplitude and transmission reflection coefficients \\
+$g$ & cavity $g$-factors \\
+$g_{1,2}$ & input and end mirror $g$-factors \\
+$\finesse$ & cavity finesse \\
+$\FSR$ & free spectral range (Hz) \\
+$\tau$ & cavity photon transit time (or averaging time) (s) \\
+$\tau_p$ & cavity photon lifetime (s) \\
+%$\Delta \tau$ & simulation step-size (s) \\
+$\delta t$ & input pulse duration (s) \\
+$\delta t_{\pi}$ & mirror pulse duration for <5\% losses (s) \\
+$\tau_{\pi}$ & in-cavity mirror pulse duration for <5\% losses (s) \\
+$S_{nm}$ & optical suppression ratio of \HG{nm} \\
+$Y$ & Young's modulus \\
+$\sigma$ & Poisson's ratio \\
+$\rho$ & density \\
+$S_y$ & power spectral density of $y$ (units of $y^2$/Hz) \\
+$\sigma_y$ & Allan deviation of $y$ (units of $y$) \\
+$\hat{\mathcal{H}}$ & Hamiltonian \\
+$\Omega_0(t)$ & Rabi frequency (rad/s) \\
+$\Omega(t)$ & 2-photon Rabi frequency (rad/s) \\
+$\bar \Omega$ & Peak 2-photon Rabi frequency (rad/s) \\
+$f(t)$ & field amplitude envelope function \\
+$G(t)$ & field intensity envelope function \\
+$\omega_r$ & recoil frequency of atomic transition (rad/s) \\
+$\ket{g}$, $\ket{e}$ & ground and excited electronic eigenstates \\
+$\ket{p}$ or $\ket{m}$ & momentum eigenstate \\
+$J_m(x)$ & $m$-th order Bessel function of the first kind \\
+\hline
+\end{tabular}
+\caption{Description of the main notations used in this thesis.}
+\label{tab:notations}
+\end{table}

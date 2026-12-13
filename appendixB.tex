@@ -1,0 +1,113 @@
+Chapter~\ref{chap:AIFO-1} describes the physical model used to solve the problem of the deflection of atoms from an optical cavity's standing wave field. The problem was approached using a semiclassical treatment of the atom-field interaction. First, the excited electronic state is adiabatically elliminated by assuming a large detuning compared to the linewidth of the excited state. The atoms in the ground electronic state are then described by an equation of motion with a periodic potential $\propto \cos^2(kz)$, i.e., invariant under a spatial translation by an integer multiple of $1/k$. The ground electronic state is then decomposed into an infinite superposition of $\ket{m \hbar k} \equiv \ket{m}$ momentum plane waves with amplitudes $g_m(t) e^{imkz}$. The term $\cos^2(kz)$ acts as a $2 \hbar k$-momentum shift operator over the wave function of the atom, leading to an infinite set of coupled equations of motion of the momentum eigenstates. Lastly, the system is truncated and the Schr\"odinger wave equation is solved numerically by means of a computer model. 
+
+The cavity is modelled in the time domain and enters the problem through its effect on the envelope function of the interrogation pulse, i.e., through a modulation of the potential term in the Schr\"odinger equation. There are multiple degrees of freedom in the problem. Intrinsic to the photon-atom interaction problem are the interaction time and intensity, as well as the shape of the envelope function of the interrogation field. Then, indirectly, the cavity parameters (e.g., the cavity finesse and length), determine the cavity-induced deformation of the interrogation field, thus shaping all three intrinsic degrees of freedom of the interaction. As the evolution of the atomic state presents very different behaviour depending on the relationship between time and energy in the parameter space (i.e., depending on the region of the space spanned by the interaction time and intensity where the interaction takes place), as well as depending on the particular shape of the envelope function of the interrogation field, the effect of the cavity on these degrees of freedom is paramount to the problem, and its projection onto the transition probabilities of the atom is all that was done in Chapter~\ref{chap:AIFO-1}.
+
+ During the development of the numerical models to solve this problem, a parallel effort was invested into finding ways of solving the problem analytically without having to resort to numerical integration of the equations of motion. This could be very useful to gain a more explicit understanding of how the cavity parameters affect the atomic transitions without the need to run expensive simulations, which can take very long and also require a decent amount of data analysis. The M\"uller-Chiow-Chu method~\cite{Mueller2008a} was attempted. It consists in taking the adiabatic approximation that is valid in the Bragg regime as a starting point, eliminating the intermediate states and obtaining an effective Rabi frequency, and then using \emph{adiabatic expansion}. That is, reinserting the result into the Schr\"odinger equation to yield higher-order corrections to the effective Rabi frequency. By employing this method, M\"uller \etal obtain a closed expression for $\Omega_{\rm{eff}}$ for diffraction orders $m\leq 29$ (Equation~48 in~\cite{Mueller2008a}). Solving for $g_{\pm m}$ then requires doing the integral $\int_{-\infty}^{t}\Omega_{\rm{eff}}(t')dt'$, which they do for pulses having square and Gaussian envelope functions.
+
+In this section we describe more concisely and clearly the method of adiabatic expansion presented in~\cite{Mueller2008a}. This method is very difficult to apply in situations where the envelope function of the interrogation field is not a simple function (e.g., a Gaussian or a square function), due to having to integrate $\Omega_{\rm{eff}}(t)$, which includes a term $\propto \Omega^m$ as well as higher order corrections proportional to $\Omega$ and its time derivatives to arbitrary powers. When considering the field circulating in an optical cavity this method proves prohibitively difficult, and numerical integration of the equations of motion remains the method of choice for solving such systems.
+
+It is assumed that the evolution of all states other than $\ket{\pm m}$ can be described by the following equation
+\begin{equation}
+	\hat{\mathcal{H} }' \ket{\psi} \equiv \ket{c} + i \frac{d}{dt} \ket{\psi},
+	\label{equation:other_states}
+\end{equation}
+where $\ket{\psi}$ is $\ket{\Psi}$ with $\ket{\pm m}$ removed, $\hat{\mathcal{H}}'$ is $\hat{\mathcal{H}}$ with the rows and columns of $\ket{\pm m}$ removed, and $\ket{c}$ is a vector describing the coupling of states $\ket{\pm m}$ with states $\ket{\pm m \pm 2}$
+\begin{align}
+	\ket{\psi} \equiv ~&(...,g_{-m-2},g_{-m+2},...,g_{+m-2},g_{+m+2},...), \\
+	\ket{c}    \equiv -\frac{1}{2} &(...,\Omega g_{-m}, \Omega^* g_{-m},...,\Omega g_{+m}, \Omega^* g_{+m}...).
+\end{align}
+
+We expand $\wavefunc$ and its time derivative as an infinite series, each element an order of magnitude smaller than the previous
+\begin{align}
+	\wavefunc \equiv \wavefuncc{0} + \wavefuncc{1} + \wavefuncc{2} ... &= \sum\limits_{q=0}^{\infty} \wavefuncc{q}  \\
+	\frac{d}{dt}\wavefunc \equiv \wavefunct{0} + \wavefunct{1} + \wavefunct{2} ... &= \sum\limits_{q=0}^{\infty} \wavefunct{q}
+\end{align}
+where $\wavefuncc{q}$ and $\wavefunct{q}$ are functions of $g_{\pm m}$ and of $\Omega$ and its time derivatives only. Here $\Omega = \Omega(t)$ is a smooth and infinitely differentiable function of time. We express these vectors as
+\begin{equation}
+	\wavefuncc{q} \equiv \ketorder{D}{q} g_{-m} + \ketorder{E}{q}g_{+m},
+\end{equation}
+where the vectors $\ketorder{D}{q}$ and $\ketorder{E}{q}$ contain the dependency of $\wavefuncc{q}$ in $\Omega,\dot\Omega,\ddot\Omega...$ etc. The $q$-th order amplitude of a state is given by
+\begin{equation}
+	\braket{k|\psi}^{(q)} = \braket{k|D}^{(q)}g_{-m} + \braket{k|E}^{(q)}g_{+m},
+\end{equation}
+where $\braket{k|\psi}^{(q)} = g_{-m+2k}^{(q)}$ with $k=...-2,-1,+1,+2...$. We denote $\braket{k|D}^{(q)}$ and $\braket{k|E}^{(q)}$ with $D^{(q)}_k$ and $E^{(q)}_k$ respectively. Thus
+\begin{equation}
+	g_{-m+2k}^{(q)} = D^{(q)}_k g_{-m} + E^{(q)}_k g_{+m} . 
+\end{equation}
+Note that here $k$ points to the state with momentum $(-m+2k)\hbar k$.
+
+We first define $\wavefuncc{0}$ and then establish recursion relations for every other term. The zeroth order term in $\wavefunc$ is obtained by setting $\frac{d}{dt} \wavefunc = 0$ in Equation~\ref{equation:other_states}
+\begin{equation}
+	\wavefuncc{0} \equiv \hat{\mathcal{H}}'^{-1} \ket{c}
+\end{equation}
+This vector is a function of $g_{\pm m}$ and $\Omega$ only. To obtain $\wavefunct{q}$ we differentiate $\wavefuncc{q}$
+\begin{equation}
+	\wavefunct{q} = \ddt \wavefuncc{q}.
+\end{equation}
+For the zeroth order,
+\begin{equation}
+	\wavefunct{0} = \ddt \left( \ketorder{D}{0} \right) g_{-m} + \ketorder{D}{0} \dot g_{-m} + \ddt \left( \ketorder{E}{0} \right) g_{+m} + \ketorder{E}{0} \dot g_{+m} .
+\end{equation}
+Lastly, to obtain $\wavefuncc{q+1}$,
+\begin{align}
+	\hat{\mathcal{H}}' \wavefuncc{q+1} = i \wavefunct{q},  \nonumber &\\
+	&\Rightarrow \wavefuncc{q+1} = i \hat{\mathcal{H}}'^{-1} \wavefunct{q}.
+\end{align}
+By iterating this process we can therefore obtain $\wavefunc$ as a function of $g_{\pm m}$ and of $\Omega$ and its time derivatives, to arbitrary accuracy\footnote{Example of iteration
+\begin{align*}
+	\wavefuncc{0} &= \hat{\mathcal{H}}'^{-1} \ket{c} \\
+	\wavefunct{0} &= \ddt \wavefuncc{0} \\
+	\wavefuncc{1} &= i \hat{\mathcal{H}}'^{-1} \wavefunct{0} \\
+	\wavefunct{1} &= \ddt \wavefuncc{1} \\
+	\wavefuncc{2} &= i \hat{\mathcal{H}}'^{-1} \wavefunct{1} \\
+	&\quad...
+\end{align*}}.
+
+Now we obtain the corrected effective Rabi frequency. We begin by writing the equations of motion of $g_{\pm m}$ in the Bragg regime,
+\begin{equation} \label{equation:two_level}
+\begin{dcases}
+	i \dot g_{-m} &= \frac{\Omega^*}{2} g_{-m-2}+ \frac{\Omega}{2}g_{-m+2}, \\
+	i \dot g_{+m} &= \frac{\Omega^*}{2} g_{+m-2} + \frac{\Omega}{2} g_{+m+2},
+\end{dcases}
+\end{equation}
+and then replace $g_{-m\pm 2}$ and $g_{+m\pm 2}$ with the corresponding series of elements of $\wavefunc$,
+\begin{align}
+	g_{-m\pm 2} &= \braket{\pm 1|\psi} = \sum\limits_{q=0}^{\infty} g_{-m\pm 2}^{(q)} = \sum\limits_{q=0}^{\infty} \left( D_{\pm 1}^{(q)} g_{-m} + E_{\pm 1}^{(q)} g_{+m} \right), \\
+	g_{+m\pm 2} &= \braket{m \pm 1|\psi} = \sum\limits_{q=0}^{\infty} g_{+m\pm 2}^{(q)}= \sum\limits_{q=0}^{\infty} \left( D_{m \pm 1}^{(q)} g_{+m} + E_{m \pm 1}^{(q)} g_{-m} \right).
+\end{align}
+Substituting this into Equation~\ref{equation:two_level} we obtain a pair of coupled differential equations for $g_{\pm m}$, with the corrected effective Rabi frequency being the cross-coupling term.
+
+To zeroth order,
+\begin{align}
+	g_{-m\pm 2} &\approx g_{-m\pm 2}^{(0)} = D_{\pm 1}^{(0)} g_{-m} + E_{\pm 1}^{(0)} g_{+m}, \\
+	g_{+m\pm 2} &\approx g_{+m\pm 2}^{(0)} = D_{m+\pm 1}^{(0)} g_{-m} + E_{m+\pm 1}^{(0)} g_{+m}.
+\end{align}
+Substituting into Equation~\ref{equation:two_level},
+\begin{equation}
+\begin{dcases}
+	i \dot g_{-m} \approx \frac{\Omega^*}{2} (D_{- 1}^{(0)} g_{-m} + E_{- 1}^{(0)}) g_{+m} +   \frac{\Omega}{2} (D_{+ 1}^{(0)} g_{-m} + E_{+1}^{(0)} g_{+m}), \\
+	i \dot g_{+m} \approx \frac{\Omega^*}{2} (D_{m- 1}^{(0)} g_{-m} + E_{m- 1}^{(0)}) g_{+m} + \frac{\Omega}{2} (D_{m+ 1}^{(0)} g_{-m} + E_{m+1}^{(0)} g_{+m}), \\
+\end{dcases}
+\end{equation}
+that is,
+\begin{equation}
+\begin{dcases}
+	i \dot g_{-m} \approx \frac{1}{2} \left[ \left( \Omega^* D_{- 1}^{(0)} + \Omega D_{+ 1}^{(0)} \right) g_{-m} + \left(\Omega^* E_{- 1}^{(0)} + \Omega E_{+1}^{(0)} \right) g_{+m} \right], \nonumber \\
+	i \dot g_{+m} \approx \frac{1}{2} \left[ \left( \Omega^* D_{m- 1}^{(0)} + \Omega D_{m+ 1}^{(0)} \right) g_{-m} + \left( \Omega^* E_{m- 1}^{(0)} + \Omega E_{m+1}^{(0)} \right) g_{+m} \right].
+\end{dcases}
+\end{equation}
+The effective Rabi frequency (to zeroth order in this case) corresponds to the cross-coupling terms, with the other terms representing the AC stark shifts,
+\begin{equation}
+\begin{dcases}
+	i \dot g_{-m} \approx \Omega_{\rm{ac}}^{(0)} g_{-m} + \rabieff^{(0)} g_{+m}, \\
+	i \dot g_{+m} \approx \Omega_{\rm{ac}}^{(0)} g_{+m} + \rabieff^{*(0)} g_{-m},
+\end{dcases}
+\end{equation}
+where
+\begin{equation}
+	\rabieff^{(0)} = \frac{1}{2} (\Omega^* E_{-1}^{(0)} + \Omega E_{+1}^{(0)}), \qquad
+	\Omega_{\rm{ac}}^{(0)} = \frac{1}{2} (\Omega^* D_{-1}^{(0)} + \Omega D_{+1}^{(0)}).
+\end{equation}
+The leading order in $\Omega$ of $\rabieff^{(0)}$ is identical to Equation~\ref{equation:rabieff}. Note that in this zeroth order calculation we have taken the fast varying $\ket{\kappa}$ to be zero, thus ignoring its slowly varying part due to the adiabatic following. This is taken into account when carrying out the next order calculation of $\wavefunc$, which sets $\ket{\kappa} \approx \wavefunct{0}$.
+
+The main challenge presented by this method is evident now, as we try to solve for $g_{\pm m}$ by integrating the resulting differential equations. Doing so requires being able to integrate the resulting effective Rabi frequency, which is a function of $\Omega$ and $\dot \Omega$ to arbitrary power. Doing so proves challenging enough for pulses having square or Gaussian envelope functions, and extremely challenging (if at all possible) for the pulses temporally-distorted by an optical cavity. Numerical integration of the equations of motion remains the main method used throughout this work.

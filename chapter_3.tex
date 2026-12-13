@@ -1,0 +1,117 @@
+\begin{quote}
+	Of course, the real test of the achieved performance can only be accomplished with a second, independent detector system. Disappointment is the experimenters' first reward for this measurement. \\--- John L.~Hall~\cite{Harvey}.
+\end{quote}
+
+\bigskip
+
+\minitoc
+
+\newpage
+
+\section{Status of the experiment}
+
+\lettrine{T}{he} first build of the new optical reference cavity is complete and the cavity is operational at NPL. A commercial Nd:YAG laser is stabilised to it, and the ultra-stable laser system is serving as a master oscillator to transfer stability through a frequency comb to the multiple microwave and optical clocks at NPL~\cite{Nicolodi2014}.
+
+The major problem during construction of the cavity was the machining of the long spacer. We sent two blocks of ULE from Corning Inc.\ to Swedish company Microbas Precision AB for machining of the spacers for two identical systems. Unfortunately, the first spacer suffered from a few small cracks and dents, while the second spacer --- although not imperfection-free --- was returned in much better shape. We decided to build the first system using the slightly more damaged spacer, and reserve the pristine spacer for the second system. Despite the defects, the geometry of both spacers seemed to meet the dimension requirements and machining tolerances that we specified, and Microbas offered the job for free. However, with two significant chips of several millimetres in size at one of the end faces of the spacer, one near the central bore and another near the edge of the face (Figure~\ref{figure:spacer-defects}), our main concern was that the acceleration sensitivity of the system --- which was carefully investigated in Chapter~\ref{chapter:NPL-1} --- would be off and unable to be compensated for experimentally. 
+
+\begin{figure}[b!]
+\centering
+	\includegraphics[scale=0.8]{Chapters/NPL/figures/spacer-defects.pdf}
+	\caption[Manufacturing defects of the spacer]{The long cavity spacer was machined from a single block of ULE by Microbas Precision AB. One of the spacers was returned with several millimetre-size imperfections. Despite this the cavity achieved acceptable acceleration sensitivity performance, allowing it to reach its thermal noise floor.}
+	\label{figure:spacer-defects}
+\end{figure}
+
+While we have numerically determined a residual vertical acceleration sensitivity of $7~\cdot~10^{-12}~(g^{-1})$ in Section~\ref{section:optimal-configuration}, by driving the AVI system at 2~Hz we measure a vertical acceleration sensitivity of $5.9 \cdot 10^{-10}~(g^{-1})$. This is not far off from PTB's $1.5 \cdot 10^{-10}~(g^{-1})$ obtained on a similar system~\cite{Hafner2015}. We have not optimised the positions of the supports experimentally (as they do in~\cite{Hafner2015}), but instead we fixed the positions to the optimal configuration obtained from the model. For a spacer with a few un-modelled cracks and dents, and without any further experimental optimisation, we regard this measured sensitivity as a success.
+
+The ion pump current is continuously measured and recorded, and the readings converted into pressure (Figure~\ref{figure:vacuum-pressure}). The pressure at the ion pump was $\sim 2.574\cdot 10^{-7}$~mbar at the time of these measurements, and we measure a pressure instability of less than $3 \cdot 10^{-11}$~mbar from 1 to 1000~s of integration, yielding a relative frequency instability below $5 \cdot 10^{-18}$, an order of magnitude lower than the thermal noise floor. The system's temperature is stabilised to $302.970 \pm 0.001$~K by actuating on the outside surface of the vacuum chamber, which is surrounded by a heat blanket. The vacuum chamber and heat shields act as a low pass filter for external temperature fluctuations, providing a great amount of passive thermal insulation with a characteristic response time of $\sim 21$~days.
+
+\begin{figure}[t!]
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/vacuum-pressure.pdf}
+	\caption[Vacuum pressure stability]{Absolute pressure at the ion pump as a function of time, converted from ion pump current. Inset: Resulting relative frequency fluctuations.}
+	\label{figure:vacuum-pressure}
+\end{figure}
+
+A commercial monolithic Nd:YAG 1064~nm laser (Mephisto by Coherent) is frequency-stabilised to the cavity using a PDH loop\index{Pound-Drever-Hall method}. An electro-optic modulator is used to generate the rf sidebands for the PDH loop, with a locking bandwidth of 40~kHz (limited by the first resonance of the laser's piezo electric transducer). The performance of the PDH loop is characterised by analysing the stability of the locking signal, yielding an Allan deviation of $1.0\cdot 10^{-17}$, a few parts below the cavity's thermal noise floor of $\sim 6 \cdot 10^{-17}$. The residual amplitude modulation is actively stabilised~\cite{Zhang2014} so that the induced relative frequency fluctuations remain below the thermal noise floor. The finesse of the fundamental mode of the cavity is approximately $1.5\cdot 10^{5}$, as measured from optical ring down. This is lower than the $2.5\cdot 10^{5}$ expected from the specifications of the mirror coatings, and it is thought to be due to micro-imperfections or dust in the mirror surfaces. 
+
+\added[remark={Added clarification.}]{The absolute frequency of the laser is continuously measured and recorded using the femtosecond frequency comb systems that are used to realise the UK time scale at NPL~\cite{Johnson2015}. The drift rate of the laser was monitored from the beginning of March 2018 until the end of August of the same year, and the results are presented in Figure~\ref{figure:cavity-drift}. The drift rate is positive and is continuously and exponentially slowing down, which is consistent with the stress relaxation of the cavity spacer and optical contacts that result in an overall shrinking of the cavity. The drift rate was $700$~mHz/s (slowing down by $10$~mHz/s/day) at the end of March, and $150$~mHz/s (slowing down by $1$~mHz/s/day) at the end of August. The temperature control system experienced issues between the 15th of June and 12th of July, during which the cavity and laser system suffered some performance fluctuations.}
+
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=0.9]{Chapters/NPL/figures/cavity-drift.pdf}
+	\caption[Cavity drift rate]{Frequency drift rate of the laser locked to the ultra-stable cavity. The rate is slowing down with a decay time of approximately 2 months, consistent with an overall shrinking of the cavity due to the stress relaxation of the ULE spacer. The temperature control system suffered issues between June and July, leading to disruptions of the drift rate.}
+	\label{figure:cavity-drift}
+\end{figure}
+\clearpage
+
+\FloatBarrier
+\section{Three-corner hat measurement (March 31st 2018)}
+
+\begin{figure}[hb!]
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/three-corner-hat.pdf}
+	\caption[Three-corner hat measurement scheme]{Scheme of the three-corner hat measurement performed using the new cavity and two older reference cavities. In order for this method to yield meaningful results, the beat notes have to be taken simultaneously and the three systems have to be completely un-correlated (i.e., independent vibration isolation platforms, electronics, actuators, etc).}
+	\label{figure:three-corner-hat}
+\end{figure}
+
+Originally we planned to build two identical systems and measure their relative stability through beat note analysis. With identical systems we know that each system contributes half of the measured variance, so obtaining their individual variances is straightforward. Due to time restrictions this could not be achieved yet. An alternative to this is to use the so-called three-corner hat method~\cite{Gray1974}, which allows us to measure the relative stability of our system by comparing it with two other reference cavities already operational at NPL (Figure~\ref{figure:three-corner-hat}). Assuming total un-correlation between the three systems, the individual variances can be separated algebraically. Let us denote with `A' the system under test --- our new reference cavity ---, and with `B' and `C' the two older reference cavities. Since the three systems are completely different, and they are mounted on completely independent vibration isolation platforms, we can assume that their signals are completely un-correlated, therefore
+\begin{align}
+	\sigma_{A-B}^2(\tau) &\equiv \sigma_A^2(\tau) + \sigma_B^2(\tau), \nonumber \\
+	\sigma_{A-C}^2(\tau) &\equiv \sigma_A^2(\tau) + \sigma_C^2(\tau), \nonumber \\
+	\sigma_{B-C}^2(\tau) &\equiv \sigma_B^2(\tau) + \sigma_C^2(\tau),
+\end{align}
+where $\sigma_{A-B}$, $\sigma_{A-C}$, and $\sigma_{B-C}$ are the Allan deviations of the beat notes of system A with B, system A with C, and system B with C, respectively. The individual variances may be obtained algebraically as
+\begin{align}
+	\sigma_{A}^2(\tau) &= \frac{1}{2} \left( \sigma_{A-B}^2(\tau) + \sigma_{A-C}^2(\tau) - \sigma_{B-C}^2(\tau) \right), \nonumber \\
+	\sigma_{B}^2(\tau) &= \frac{1}{2} \left( \sigma_{A-B}^2(\tau) + \sigma_{B-C}^2(\tau) - \sigma_{A-C}^2(\tau) \right), \nonumber \\
+	\sigma_{C}^2(\tau) &= \frac{1}{2} \left( \sigma_{A-C}^2(\tau) + \sigma_{B-C}^2(\tau) - \sigma_{A-B}^2(\tau) \right).
+\end{align}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/beat-notes.pdf}
+	\caption[Three-corner hat measurement beat note signals]{Beat notes between the three reference cavities being compared in the three-corner hat measurement (a). A 2000~s window is used for the measurement due to the spikes of unknown origin introduced by unit C (b). {A cleaner A-C beat note can be obtained by adding the other two beat notes to create a virtual signal that is algebraically equivalent, which smoothes some irregularities introduced by unit C.}}
+	\label{figure:beat-notes}
+\end{figure}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/three-corner-hat-stability.pdf}
+	\caption[Modified Allan deviations of the three-corner hat measurement]{Modified Allan deviations of the three beat notes used in the three-corner hat measurement (a) and calculated Modified Allan deviations of each reference cavity. The error bars are obtained through propagation of the error of averaging. The errors are large at long averaging times due to the reduced number of samples in the small $2000$~s time window that is used in the measurement.}
+	\label{figure:three-corner-hat-stability}
+\end{figure}
+
+A three-corner hat measurement is performed using an older 1064~nm cavity and a 934~nm cavity as the two additional references, both 28~cm ULE cavities. The frequency difference between the two 1064~nm references and the 934~nm reference is bridged using a fibre-based optical frequency comb as a transfer oscillator, which does not introduce noise into the measurement~\cite{Telle2002, Johnson2015}. Fibre phase-noise cancellation~\cite{Ma1994} is used in all three links. These three reference cavities are the best in terms of stability at NPL to date. Three beat notes are extracted simultaneously as shown in Figure~\ref{figure:three-corner-hat}. The frequency instabilities $y_A(t)-y_B(t)$, $y_A(t)-y_C(t)$, and $y_B(t)-y_C(t)$ of the three signals (with linear frequency drifts removed) are presented in \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:beat-notes}. The unit C seemed to introduce a number of spikes for reasons that are still unknown. In order to carry out this measurement, a short time window of 2000~s is selected. The short time window will result in a large uncertainty at large values of the averaging time in the Allan deviations of the beat notes, and through propagation of error this will incur even greater uncertainty in the individual deviations. Therefore, this measurement will only provide useful results at low averaging times, but this will be sufficient to have a first indication of the new system's performance. In a three-corner hat measurement, one of the beat notes can be derived algebraically from the other two. We used this fact to obtain a cleaner A-C beat note,
+\begin{equation}
+	y_A(t) - y_C(t) = \left[ y_A(t)-y_B(t) \right] + \left[ y_B(t)-y_C(t) \right].
+\end{equation}
+which smoothes some irregularities introduced by unit C. Figure~\ref{figure:three-corner-hat-stability} shows the Allan deviations of the beat notes $\sigma_{A-B}$, $\sigma_{A-C}$, and $\sigma_{B-C}$, and the resulting individual deviations $\sigma_{A}$, $\sigma_{B}$, and $\sigma_{C}$, corresponding to the new 1064~nm cavity, the old 1064~nm cavity, and the 934~nm cavity respectively. Note the large uncertainty at averaging times $\tau > 100$~s due to the reduced number of such samples in the 2000~s time window used. Finally Figure~\ref{figure:NPL-vs-PTB} compares the relative instability of the new cavity obtained from the three-corner hat method with the relative instability of the beat note between the new cavity and PTB's cryogenic silicon cavity (measured over fibre link). The relative instability of the new cavity at averaging times between 1~s and 100~s looks very good, and the cavity seems to be operating just above its thermal noise floor. The new cavity's best performance is found at $\tau = 2$~s, where the measured Allan deviation is
+\begin{empheq}[box=\fbox]{equation}
+	\sigma_y (\tau = 2~\rm{s}) = 8.86_{-2.19}^{+2.37} \cdot 10^{-17}
+\end{empheq}
+just a few parts in $10^{17}$ above its estimated thermal noise floor of $6 \cdot 10^{-17}$, corresponding to a laser linewidth of $\sim 25$~mHz, offering a considerable improvement over previous reference cavities at NPL. The instability is below $1.5 \cdot 10^{-16}$ from 1 to 100 seconds.
+
+It should be noted that this fractional instability has been achieved without experimental optimisation of the support positions to minimise the system's response to vibrations. The support positions are fixed to those obtained in the simulations presented in Section~\ref{section:optimal-configuration}. When building the second system, there will be room for improvement if the support positions are further optimised experimentally. Additional improvement may also be gained from using an alternative mirror combination yielding larger spot sizes on the mirrors, with the consequent improvement in thermal noise floor as detailed in Section~\ref{section:thermal-noise}. The second system will also feature a spacer with less machining imperfections.
+
+\section{Comparison over fibre-link (April 23rd 2018)}
+
+Another method to assess the stability of the system is to compare it against a known reference, i.e., to perform a beat note analysis with another reference whose stability has been independently characterised. Our system is compared against PTB's silicon sub-10~mHz cryogenic cavity system~\cite{Matei2017} via the NPL-SYRTE-PTB fibre-link~\cite{Lisdat2016} (Figure~\ref{figure:NPL-vs-PTB}). \added[remark={Reworded. The magnitude and origin of the link's noise is being investigated.}]{The fibre-link comparison results are inaccurate at low averaging times ($\tau \sim 1$~s) due to the link's noise, and accurate at longer averaging times ($\tau \sim 100$~s, where, in turn, the three-corner-hat measurement has a large uncertainty), based on the link noise investigation that is currently underway.} At averaging times of around $\tau = 10$~s, both the fibre-link comparison and the three-corner-hat are in good agreement within the measured uncertainty. Knowing that the PTB cavity has a stability of $4 \cdot 10^{-17}$ at $\tau = 10$~s, we can estimate the stability of our system from the measured comparison, to obtain
+\begin{empheq}[box=\fbox]{equation}
+	\sigma_y (\tau = 10~\rm{s}) = 1.1 \cdot 10^{-16}.
+\end{empheq}
+
+\begin{figure}
+\centering
+	\includegraphics[scale=1]{Chapters/NPL/figures/NPL-vs-PTB.pdf}
+	\caption[Comparison of NPL's new cavity vs PTB's cryogenic silicon cavity]{Modified Allan deviation of the new cavity and of the beat note between the cavity and PTB's cryogenic silicon cavity (Top: the NPL-SYRTE-PTB fibre-link). The link is currently known to introduce noise at low averaging times ($\tau < 10~$s).}
+	\label{figure:NPL-vs-PTB}
+\end{figure}
+
+With the first build of this new ultra-stable length reference cavity we have achieved the best frequency stability ever procured at NPL. With this new system we have been able to improve the performance of the universal synthesiser, as demonstrated by the reduction of frequency instability of NPL's first generation strontium-87 lattice clock (Sr1) by a factor of two to $1\cdot 10^{-15}/\sqrt{\tau}$. The improved instability is visible on frequency comparisons with other optical clocks within the European fibre network, enabling us to perform chronometric geodesy and more precise tests of relativity. The development of a second generation strontium-87 lattice clock (Sr2) will allow implementation of synchronous interrogation to reject Dick noise, and quantum non-destructive detection schemes to minimise dead-time and detection noise~\cite{Schioppo2016}.
+
+The second build of the system is underway. It will feature a spacer with far less machining imperfections, and there are plans for further improvements: ($i$) employing low-noise accelerometers to extend the range of the AVI system to frequencies lower than 2~Hz; ($ii$) placing the AVI system in a higher rigidity breadboard to shift mechanical resonances to higher frequency; ($iii$) experimentally optimising the position of the cavity support points to further improve the acceleration sensitivity; and ($iv$) designing a rigid monolithic ULE support structure to mount the cavity on. The second system will provide a definitive way of characterising the achieved performance of the new ultra-stable lasers at NPL.
+
+
+
+
+

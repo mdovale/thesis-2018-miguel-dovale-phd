@@ -1,0 +1,697 @@
+\minitoc
+
+\newpage
+
+\section[Large momentum transfer beam splitters using optical cavities]{Large momentum transfer beam splitters\\using optical cavities}
+
+\lettrine{A}{tom} interferometers employing optical cavities to enhance the beam splitter pulses~\cite{Hamilton2015} promise significant advances in science and technology, notably for future gravitational-wave detectors. Long cavities, on the scale of hundreds of meters, have been proposed in experiments aimed at becoming demonstrators for  gravitational-wave detection at frequencies below 1~Hz~\cite{Canuel2018}, where current laser interferometers, such as LIGO~\cite{Collaboration2015}, have poor sensitivity. Alternatively, short cavities have also been proposed for enhancing the sensitivity of more portable atom interferometers. 
+
+In light pulse atom interferometry~\cite{Kasevich1991}, atomic beams are coherently split and later recombined using laser pulses \added[remark={Added references.}]{as beam splitters~\cite{Kasevich1991b, Moler1992}.} \added[remark={Added more introductory text to clarify some concepts}]{The atoms, in free-falling motion under the action of the gravitational field, are generally described as the superposition $\ket{\Psi}$ of two states (e.g., a \emph{ground} and an \emph{excited} state), typically hyperfine levels of the ground state of alkali atoms, or just different momentum states of the same internal energy state. In reality, the atom is hardly a two-state system, but under certain conditions it behaves like one. For example, as we will see later in this chapter, in adiabatic diffraction experiments (i.e., in the regime of very long photon-atom interaction times and low interaction strength), the atom can be treated as the superposition of the initial and final momentum eigenstates coupled with an effective interaction strength that is a function of the physical interaction strength (i.e., the laser intensity).}
+
+\added[remark={Added more introductory text to clarify some concepts}]{Along its trajectory, the atom is made to interact with a pair of light pulses with opposite propagation vectors that form an optical standing wave. The light pulses are typically obtained by modulating the amplitude of a pair of phase-locked lasers that are retro-reflected off a mirror. The frequency difference between the two lasers should match the frequency splitting between the two states of the atom, plus the Doppler detuning due to the motion of the atom. It is also possible to use just one laser that is also frequency-modulated to create the two frequencies needed for the interferometer. During the interaction, the atomic wave function oscillates between the two states, an effect known as \emph{Rabi oscillations}, with the duration and intensity of the pulses determining the outcome of the interaction, i.e., determining the final shape of the atom's wave function $\ket{\Psi'}$.}
+
+\added[remark={Added more introductory text to clarify some concepts}]{A \emph{beam splitter pulse}, with a duration of $1/4$ of a Rabi oscillation period ($\frac{\pi}{2}$ pulse), will put an atom that is initially in one of the two states, into a balanced mixture of the two. The Rabi oscillation period (or, equivalently, the \emph{Rabi frequency}) is a function of the interaction strength. Beam splitter pulses are used to split and recombine the atomic beams. During the interaction, the excited atom acquires momentum due to the absorption and emission of photons from the optical fields. The amount of momenta exchanged in the interaction is always an integer multiple of $2 \hbar k$, where $\hbar k$ is the photon momentum, as the atom immediately emits a photon into one beam after absorbing another from the anti-parallel beam. Due to the opposed propagation of the light fields, the momentum acquired by the atom is equivalent to having absorbed a photon with an effective wave vector $\*k = \*k_1 - \*k_2 = 2 \*k_1$, where $\*k_1$ and $\*k_2 = -\*k_1$ are the wave vectors of the anti-parallel fields. Due to the momentum acquisition after the interaction with a beam splitter pulse, the atom is physically split into two waves with different momentum that follow spatially different paths. A \emph{mirror pulse}, on the other hand, with a duration of $1/2$ of the Rabi period ($\pi$ pulse), will put an atom that is initially in either of the two states, into the other. Mirror pulses are therefore used to deflect the atomic beams such that the two separate paths converge at a point for recombination.}
+
+\added[remark={Added more introductory text to clarify some concepts}]{Inertial forces change the relative phase of the atom with respect to the phase of the optical field. This phase shift manifests as a change in the shape of the final wave function $\ket{\Psi'}$ of the atom after the recombination pulse. Atom interferometers measure this phase shift, e.g., by detecting the number of atoms from the beam that are found in the excited state at the end of the pulse sequence. Atoms are easy to isolate from external perturbations, and this makes them very reliable inertial references.}
+
+The sensitivity of atom interferometers is determined by how well we can measure the phase difference between the matter waves at the output of the recombination beam splitter. In a Mach-Zehnder configuration this phase shift is given by
+\begin{equation}
+	\Delta \phi \equiv \left( 2 \*\Phi \cdot \left[ \*k \times \left( \*{v} + \*{g}T\right) \right] + \*k\cdot \*{g} \right) T^2 + \Delta \phi_L,
+	\label{equation:interferometer_phase_shift}
+\end{equation}
+where $\*k$ is the effective wave vector of the photons, $\*v$ is the initial velocity of the atoms, $\*g$ is the acceleration due to gravity, $\* \Phi$ is the angular velocity, and $T$ is the time between pulses. The term $\Delta \phi_L$ represents the relative laser phase imprinted on the atoms during the interferometric sequence. If we consider a typical $\frac{\pi}{2}-\pi-\frac{\pi}{2}$ pulse sequence, this takes the form
+\begin{equation}
+	\Delta \phi_L \equiv n (\Delta \phi_1 -2 \Delta \phi_2 + \Delta \phi_3),
+	\label{equation:laser_phase}
+\end{equation}
+where $\Delta \phi_i$ is the relative phase of the lasers at the position of the atoms during the atom-field interactions, and $n$ is the order of the scattering process. The time between pulses $T$ is limited by the free fall time in atomic fountains, which are as high as the Stanford~\cite{Sugarbaker2013} and the Wuhan~\cite{Zhou2011} 10 m towers with $T \approx 1$~s. The wave vector $\*k$ scales with the relative recoil momentum between the arms of the interferometer
+\begin{equation}
+	\*k \equiv \frac{\Delta\*{p}}{\hbar}.
+\end{equation}
+
+Using conventional atom optics ($n=1$), $\Delta \*{p}$ is limited to two photon recoils, $2 \hbar k$. In recent years, new techniques have been developed where the beam splitters transfer multiple times that amount of momentum to the atoms. In these large momentum transfer (LMT) methods the atoms are coherently scattered by $2n$ photons from the laser beams and acquire a momentum difference of $2n \hbar k$. However, the increased number of photon-atom interactions means that the sensitivity to inhomogeneities of the relative laser phase is $n$ times higher than that of a conventional interferometer. LMT methods include sequential Raman pulses~\cite{McGuirk2000}, sequential two-photon Bragg diffraction~\cite{Chiow2011}, and multi-photon Bragg diffraction~\cite{Mueller2008}. The latter has the advantage of achieving large momentum transfer using a single laser pulse while leaving the internal energy state of the atom unchanged, leading to the cancellation of important systematic effects. In addition to the increased sensitivity to the relative laser phase, this method is limited by the available laser power.
+
+Optical cavities are proposed as the key enabling technology for LMT beam splitters, as performing the interferometric sequence inside the cavity can help mitigate the disadvantages of the technique: cavities provide spatial filtering of the interferometry beam, thus ``cleaning'' the optical wavefronts, and resonant enhancement in the cavity means that a high intra-cavity power may be achieved using a relatively low input power.
+
+In Chapters~\ref{chap:AIFO-1} and~\ref{chap:AIFO-2} we explore the fundamental limitations of two-mirror cavities for atomic beam splitting, and establish upper bounds on the temperature of the atomic ensemble as a function of cavity length and three design parameters: the cavity $g$ factor, the bandwidth, and the optical suppression factor of the first and second order spatial modes. A lower bound to the cavity bandwidth is found that avoids elongation of the interaction time and maximises power enhancement. An upper limit to cavity length is found for symmetric two-mirror cavities, restricting the practicality of long baseline detectors. For shorter cavities, an upper limit on the beam size is derived from the geometrical stability of the cavity. These findings aim to aid the design of current and future cavity-assisted atom interferometers.
+
+\added[remark={Added more introductory text to clarify some concepts}]{Note that two frequencies, $\omega_1$ and $\omega_2$, are needed in order to drive Raman or Bragg atomic transitions. To perform the transition inside an optical cavity, both of the required frequencies should be co-resonant in the cavity. To achieve this, the length of the cavity must be stabilised using an auxiliary laser far off resonance with the atomic transition. The length of the cavity could then be chosen so that it is nearly an integer number of half wavelengths of the rf splitting between the initial and final atomic states, so that both frequencies $\omega_1$ and $\omega_2$ are simultaneously resonant in the cavity. In the presence of external inertial forces, it may be necessary to tune the frequency difference $\omega_1 - \omega_2$ to compensate the Doppler frequency detuning due to the motion of the atom. For example, for a constant acceleration $a$ along the optical axis, the Doppler detuning for the last interrogation pulse is given by $\Delta \omega_D = (\*k_1-\*k_2)\cdot \*v \approx 2 \*k_1 \cdot \*v = 4nkaT$. If the detuning is small compared to the cavity bandwidth $\Delta \omega$, it may be neglected. The ultimate detuning is thus given by $\Delta \omega$, and the maximum range of the instrument for the measured acceleration results in $\Delta a = \Delta \omega / 4 n k T$. For simplicity, for the reminder of this chapter we consider an interferometer in the absence of external inertial forces.}
+
+\section{Atomic Bragg diffraction}
+
+\subsection{The atom-field Hamiltonian}
+
+In this chapter we deal with a particular type of atomic diffraction scheme, atomic Bragg diffraction, which is the atomic version of the Kapitza-Dirac effect with electrons~\cite{Kapitza1933}. In this scheme, the atom is deflected by a standing wave of light. As the atom exchanges energy with the light field, the momentum of the absorbed or emitted light must be compensated by the mechanical motion of the atom. In our description of these phenomena we treat the atoms as quantum systems with an associated quantum vector $\ket{\Psi}$, and the light as a classical field $\* E$ (a wave in {\em physical space}, i.e., not a shower of photons). Moreover we deal only with single particle interference: each atom interferes with itself only. In our {\em semiclassical} treatment, we neglect the entanglement between the atomic degrees of freedom (i.e., the electronic and the centre-of-mass degrees of freedom) and the degrees of freedom of the electromagnetic field. A full quantum treatment of atomic Bragg diffraction is given in~\cite{Meystre1989, Meystre1991a}; however, most Bragg beam splitters demonstrated to date are adequately modelled using the semiclassical picture. Where possible, we use the notation given in~\cite{Meystre2001, Meystre2007}. The treatment developed in this chapter is summarised in Appendix~\ref{appendixB}, along with information on the adiabatic expansion method of M\"uller, Chiow and Chu.
+
+The quantum state of our system is given by the tensor product of the Hilbert space describing the electronic state of the atom and the Hilbert space describing its centre-of-mass state,
+\begin{equation}
+	\ket{\Psi} \equiv \sum\limits_{n,m} c_{nm} \ket{n} \otimes \ket{m},
+\end{equation}
+where the electronic eigenstates are $\ket{n} = \ket{g}, \ket{e}$ for a two-level atom (the `ground' and `excited' states respectively), and $\ket{m}$ are the momentum eigenstates. However, we start by treating the atom as a two state system with its electronic state decoupled from the external degrees of freedom,
+\begin{equation}
+	\ket{\Psi} \equiv \sum\limits_{n} c_{n} \ket{n} = c_g \ket{g} + c_e \ket{e}.
+\end{equation}
+The quantisation of the centre-of-mass motion of the atom will be introduced later on through the action of the momentum shift operator,
+\begin{equation}
+	e^{-i \*k \cdot \*r} \ket{\*p} = \ket{\*p - \hbar \*k },
+\end{equation}
+where $\ket{\*p}$ is an eigenstate of the momentum operator. In this interaction picture, a periodic potential of wave vector $\*k$ exerts a \emph{momentum kick} $\pm \hbar \*k$ on the centre-of-mass motion of the atom.
+
+The applied optical field $\*E$ is treated as a standing wave of frequency $\omega$ and amplitude $\mathcal{E}(\*r)f(t)$, and can be written as
+\begin{equation}
+	\*E (\*r, t) \equiv \* \epsilon (\*r) \mathcal{E} (\*r) f(t) \cos \left(\*k \cdot \*r  \right) \cos \left( \omega t \right),
+\end{equation}
+where $\*k$ is the effective wave vector of the field, $\* \epsilon (\*r)$ is the polarisation of the field, and $f(t)$ is the envelope function describing the temporal profile of the field. It is assumed that $f(t)$ and its derivatives are continuous functions of $t$, $f(t)=f(-t)$, and $\frac{d}{dt}f(t)$ is zero only at $t=0,\pm \infty$. 
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-Bragg-schematic.pdf}
+\caption[Diffraction of atoms by a standing wave light field.]{Diffraction of atoms by a standing wave light field. The velocity of the atoms along the $x$ direction is large enough that it can be treated classically, whereas the velocity along $z$ is quantised and changes due to the atom-field interaction. The width $w_z$ of the atomic beam must be much larger than the period $\lambda/2$ of the potential.}
+\label{figure:Bragg-schematic}
+\end{figure}
+
+The system is described by the total Hamiltonian
+\begin{equation}
+	\hat{\mathcal{H}} \equiv \hat{\mathcal{H}}_A + \hat{\mathcal{H}}_{AF},
+\end{equation}
+where $\hat{\mathcal{H}}_A$ describes the dynamics of the two-level atom, and $\hat{\mathcal{H}}_{AF}$ describes the dynamics of the atom-field interaction. For an atom of mass $M$, $\hat{\mathcal{H}}_A$ takes the form
+\begin{equation}
+	\hat{\mathcal{H}}_A = \frac{\hat{\*p}^2}{2M} + \hbar \omega_g \ket{g}\bra{g} + \hbar \omega_e \ket{e}\bra{e} ,
+\end{equation}
+where $\omega_g$ and $\omega_e$ are the atomic frequencies of the electronic ground and excited states respectively. We make the following two considerations: ($i$) that the electric dipole approximation is valid (i.e., it is assumed that the wavelength of the optical field is much larger than the size of the atom, so that $\* E$ is expected to be homogeneous over the location $\*r$ of the atomic centre of mass), and ($ii$) that the rotating wave approximation is valid (i.e., it is assumed that the optical field is nearly resonant with the atomic transition and therefore the rapidly oscillating terms in the interaction Hamiltonian can be neglected). Working under these assumptions, in the frame rotating at the laser frequency, and setting the zero of energy to the energy of state $\ket{g}$, yields
+\begin{equation}
+	\hat{\mathcal{H}}_A = \frac{\hat{\*p}^2}{2M} - \hbar \delta \ket{e}\bra{e},
+\end{equation}
+where $\*p$ is the momentum operator and $\delta \equiv \omega - \omega_0$ is the laser detuning from the atomic transition of frequency $\omega_0 \equiv \omega_e-\omega_g$. The applied light field $\*E$ enters the problem through the interaction Hamiltonian as
+\begin{equation}
+	\hat{\mathcal{H}}_{AF} = - \hat{\*d} \cdot \*E(\*r, t),
+	\label{equation:interaction_hamiltonian}
+\end{equation}
+where $\*d$ is the atomic dipole moment operator, orientated along the quantisation axis $\* \epsilon_{\zeta}$,
+\begin{equation}
+	\hat{\*d} \equiv d \* \epsilon_{\zeta} (\ket{e}\bra{g} + \ket{g}\bra{e}).
+\end{equation}
+Therefore, the interaction Hamiltonian takes the form
+\begin{equation}
+	\hat{\mathcal{H}}_{AF} = \hbar \Omega_0(\*r, t) \cos \left(\*k \cdot \*r \right) \left( \ket{e}\bra{g} + \ket{g}\bra{e} \right), 
+\end{equation}
+where we have introduced the quantity known as the \emph{Rabi frequency}
+\begin{equation}
+	\Omega_0 (\*r, t) \equiv - \frac{1}{\hbar} d \mathcal{E}(\*r) f(t) \left( \* \epsilon(\*r) \cdot \* \epsilon_{\zeta} \right).
+\end{equation}
+
+We consider a beam of atoms travelling along the $x$ direction and being scattered by a standing wave light field (\added[comment={Fixed figure.}]{Figure}~\ref{figure:Bragg-schematic}). The field can be treated as having two components, one travelling in the $+z$ direction, and another travelling in the $-z$ direction. The field is polarised in the $x$ direction ($\* \epsilon (\*r) =\* \epsilon_{\zeta} = \* x $). The velocity of the atom along $x$ is high enough that it can be treated classically, however its velocity along $z$ is treated quantum mechanically ($p_z = i \hbar (\partial / \partial z) $, $\left[z,p_z \right] = i\hbar$), and will be modified due to the action of the optical field. The width $w_z$ of the atomic beam is taken to be much larger than the period $\lambda/2$ of the potential. In addition we treat the electric field as uniform over the width $w_x$ of the atomic beam, $\mathcal{E}(\*r) \equiv \mathcal{E}_0$. The resulting Rabi frequency is written as
+\begin{equation}
+	\Omega_0 (t) = - \frac{1}{\hbar} d \mathcal{E}_0 f(t).
+\end{equation}
+
+The total Hamiltonian, ignoring the effect of spontaneous emission\footnote{For long enough times the random momentum kicks experienced by the atoms due to spontaneous decays result in the ``washing out'' of the interference pattern. {The interaction then transitions into the \emph{diffusive} regime (for more details see~\cite{Gould1991})}.}, is thus given by
+\begin{empheq}[box=\fbox]{equation}
+\hat{\mathcal{H}} = - \frac{\hbar^2}{2M} \frac{\partial^2}{\partial z^2} - \hbar \delta \ket{e}\bra{e} + \hbar \Omega_0 (t) \cos (kz) \left( \ket{e}\bra{g} + \ket{g}\bra{e} \right).
+\label{equation:total_hamiltonian}
+\end{empheq}
+
+
+\subsection{Adiabatic elimination of the excited state}
+
+We now invoke Schr\"odinger's equation and work in coordinate representation. Let $g(z,t)$ and $e(z,t)$ be the complex amplitudes of states $\ket{g}$ and $\ket{e}$ respectively. Applying the Schr\"odinger equation yields
+\begin{equation} \label{equation:e-g-system}
+\begin{dcases}
+	i \hbar \dot e(z,t) = -\frac{\hbar^2}{2M}\frac{\partial^2 e(z,t)}{\partial z^2} + \hbar \Omega_0 (t) \cos (kz) g(z,t) -\hbar \delta e(z,t), \\
+	i \hbar \dot g(z,t) = -\frac{\hbar^2}{2M}\frac{\partial^2 g(z,t)}{\partial z^2} + \hbar \Omega_0 (t) \cos (kz) e(z,t).
+\end{dcases}
+\end{equation}
+For detunings much larger than the linewidth of the excited state \added[remark={Added remark.}]{(and thus also $\delta \gg \Omega_0, \omega_r$, with $\Omega_0$ the peak Rabi frequency)}, and if the atoms are prepared initially in the ground state ($g(z,0) = 1,~e(z,0)=0$), the excited state can be adiabatically eliminated,
+\begin{equation}
+e(z,t) \approx \frac{\Omega_0 (t)}{\delta} \cos(kz)g(z,t).
+\end{equation}
+Substituting in Equation~\ref{equation:e-g-system} yields
+\begin{equation}
+	i \hbar \dot g(z,t) = -\frac{\hbar^2}{2M}\frac{\partial^2 g(z,t)}{\partial z^2} + \hbar \frac{ \Omega_0^2(t)}{\delta} \cos^2 (kz) g(z,t).
+	\label{equation:mathieu}
+\end{equation}
+This is a Mathieu equation~\cite{Kokkorakis2000} that has no analytical solution in general. We look for approximate solutions by expanding $g(z, t)$ in series and transforming Equation~\ref{equation:mathieu} into an infinite set of coupled differential equations which we then truncate,
+\begin{empheq}[box=\fbox]{equation}
+	g(z,t) = \sum_{m=-\infty}^{+\infty} g_m (t) e^{imkz}
+	\label{equation:g_expansion}
+\end{empheq}
+where $m$ labels the transverse momentum state of the atom, i.e., the \emph{diffraction order}. The atom is now described as an infinite superposition of momentum states $\ket{g, m \hbar k} \equiv \ket{m}$ with plane wave amplitudes $g_m(t)e^{imkz}$. The time and second position derivatives of Equation~\ref{equation:g_expansion} are:
+\begin{align}
+\frac{\partial g(z,t)}{\partial t} &= \sum_{m=-\infty}^{+\infty} \dot g_m (t) e^{imkz} ,\label{equation:g_partial_t} \\
+\frac{\partial ^2 g(z,t)}{\partial z^2} &= -k^2 \sum_{m=-\infty}^{+\infty} m^2 g_m (t) e^{imkz} .\label{equation:g_partial_z2}
+\end{align}	
+Substituting Equations~\ref{equation:g_expansion}, \ref{equation:g_partial_t} and~\ref{equation:g_partial_z2} into Equation~\ref{equation:mathieu} yields
+\begin{equation}
+i \hbar \sum_{m=-\infty}^{+\infty} \dot g_m (t) e^{imkz} = \hbar \omega_r \sum_{m=-\infty}^{+\infty} m^2 g_m (t) e^{imkz} + \hbar \frac{\Omega_0^2(t)}{\delta} \cos^2 (kz) \sum_{m=-\infty}^{+\infty} g_m (t) e^{imkz},
+\label{equation:mathieu_series}
+\end{equation}
+where we have defined the \emph{recoil frequency} as
+\begin{empheq}[box=\fbox]{equation}
+	\omega_r \equiv \frac{\hbar k^2}{2 M}.
+	\label{equation:recoil_frequency}
+\end{empheq}
+The cosine operator $\cos(kz)$ acts as a 1-photon momentum kick over the momentum state
+\begin{equation}
+	\cos(kz) \ket{p} = \frac{1}{2}\left( e^{ikz} + e^{-ikz}\right) \ket{p} = \frac{1}{2}\left( \ket{p+\hbar k} + \ket{p - \hbar k}\right),
+\end{equation}
+which effectively introduces the quantisation of the centre-of-mass motion of the atom in the $z$ direction. When the atom absorbs a photon from the field propagating in the $+z$ direction, its momentum changes by $+\hbar k$; when it emits a photon in the same direction, its momentum changes by $-\hbar k$. In the same fashion, the $\cos^2(kz)$ operator acts as a 2-photon momenta kick,
+\begin{empheq}[box=\fbox]{equation}
+\cos^2(kz) \ket{p} = \frac{1}{2} \ket{p} + \frac{1}{4}\left( \ket{p+2\hbar k} + \ket{p-2\hbar k}\right).
+\end{empheq}
+Therefore,
+\begin{equation}
+\cos^2(kz) \left( \sum_{m=-\infty}^{+\infty} g_m (t) e^{imkz} \right)  =  \sum_{m=-\infty}^{+\infty} \left[ \frac{1}{2} g_m (t) + \frac{1}{4} g_{m+2} (t) + \frac{1}{4}  g_{m-2} (t)  \right] e^{imkz}.
+\end{equation}
+Substituting into Equation~\ref{equation:mathieu_series} yields
+\begin{align}
+\begin{split}
+i \hbar \sum_{m=-\infty}^{+\infty} \dot g_m (t) e^{imkz} =& ~ \sum_{m=-\infty}^{+\infty}  \left( \hbar m^2 \omega_r + \hbar \frac{\Omega_0^2(t)}{2\delta} \right) g_m (t) e^{imkz} + \\
+& \hbar \frac{\Omega_0^2(t)}{4\delta} \sum_{m=-\infty}^{+\infty} \left[ g_{m+2} (t) + g_{m-2} (t) \right]e^{imkz}.
+\label{equation:pre-Bragg}
+\end{split}
+\end{align}
+The action of the field on the atom hence results in the \emph{splitting} of its wave function into all momentum eigenstates separated by $2 \hbar k$.
+
+\subsection{Equations of motion of the momentum eigenstates}
+
+Equation~\ref{equation:pre-Bragg} holds if and only if
+\begin{empheq}[box=\fbox]{equation}
+	i \dot g_m(t) = \left[m^2 \omega_r + \Omega(t) \right] g_m(t) + \frac{1}{2} \Omega(t) \left[g_{m+2}(t)+g_{m-2}(t) \right]
+\label{equation:Bragg}
+\end{empheq}
+for all $m$, where we have defined the \emph{2-photon Rabi frequency} as
+\begin{empheq}[box=\fbox]{equation}
+	\Omega(t) \equiv \frac{\Omega_0^2(t)}{2\delta}.
+\label{equation:2_photon_Rabi}
+\end{empheq}
+
+The resulting equations of motion are described by a tridiagonal Hamiltonian, with the diagonal elements corresponding to the kinetic energy terms, and the off-diagonal elements describing the cross-couplings between momentum states given by the optical field. We can write this Hamiltonian, $\hat{\mathcal{H}}_{\rm{Bragg}}$, as:
+\begin{empheq}[box=\fbox]{align}
+	\bra{m} \hat{\mathcal{H}}_{\rm{Bragg}} \ket{m} &=  m^2 \hbar \omega_r, \\
+	\bra{m \pm 2} \hat{\mathcal{H}}_{\rm{Bragg}} \ket{m} &= \frac{1}{2}\hbar \Omega(t) .
+\end{empheq}
+
+Odd and even states are coupled separately and thus, if the initial conditions allow it, we can look at solutions with either all even or all odd terms zero. The system can be truncated to a finite subset of equations expanding states $\ket{-m}$ to $\ket{+m}$ as long as energy conservation is satisfied. For a system with only even or odd states populated, we use the reduced wave function
+\begin{equation}
+	\ket{\Psi} = (...g_{-m-2},g_{-m},g_{-m+2}...g_{+m-2},g_{+m},g_{+m+2}...) .
+\end{equation}
+The reduced Hamiltonian matrix with only even $m$ states populated ($g_m(t) = 0$ for odd $m$) takes the form
+\begin{equation}
+{\hat{\mathcal{H}}_{\rm{even}}} \equiv \hbar \left( {\begin{array}{*{20}{c}}
+\ddots & \ddots &{}&{}&{}&{}&{}\\
+\ddots &{16{\omega _r}}&{\Omega /2}&{}&{}&{}&{}\\
+{}&{\Omega(t) /2}&{4{\omega_r}}&{\Omega(t) /2}&{}&{}&{}\\
+{}&{}&{\Omega(t) /2}&0&{\Omega(t) /2}&{}&{}\\
+{}&{}&{}&{\Omega(t) /2}&{4{\omega _r}}&{\Omega(t) /2}&{}\\
+{}&{}&{}&{}&{\Omega(t) /2}&{16{\omega _r}}& \ddots \\
+{}&{}&{}&{}&{}& \ddots & \ddots 
+\end{array}} \right),
+\end{equation}
+and with only odd $m$ states populated ($g_m(t) = 0$ for even $m$) it takes the form
+\begin{equation}
+{\hat{\mathcal{H}}_{\rm{odd}}} \equiv \hbar \left( {\begin{array}{*{20}{c}}
+ \ddots & \ddots &{}&{}&{}&{}\\
+ \ddots &{9{\omega _r}}&{\Omega(t) /2}&{}&{}&{}\\
+{}&{\Omega(t) /2}&{{\omega _r}}&{\Omega(t) /2}&{}&{}\\
+{}&{}&{\Omega(t) /2}&{{\omega _r}}&{\Omega(t) /2}&{}\\
+{}&{}&{}&{\Omega(t) /2}&{9{\omega _r}}& \ddots \\
+{}&{}&{}&{}& \ddots & \ddots 
+\end{array}} \right).
+\end{equation}
+
+The 2-photon Rabi frequency $\Omega(t)$ is in general an arbitrary function of time. For a pulsed field we generally write
+\begin{empheq}[box=\fbox]{equation}
+	\Omega(t) \equiv \bar \Omega G(t)
+\end{empheq}
+where $\bar \Omega$ is the peak 2-photon Rabi frequency ---proportional to the peak laser intensity--- and $G(t)$ is the envelope function of the field intensity, of full width at half maximum (FWHM) $\delta t$. The parameter space of the interaction for a given $G(t)$ function is therefore spanned by the interaction strength $\bar \Omega$ and duration $\delta t$. Furthermore, the shape of $G(t)$ can play a major role in the evolution of the atomic states in certain regions of the parameter space.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-Bragg-example.pdf}
+\caption[Diffraction of atoms from an 8-photon beam splitter vs pulse duration]{Probability of excitation $\ket{0} \rightarrow \ket{+8}$ as a function of the input pulse duration for different values of the laser intensity (using pulses with a Gaussian envelope function). When the interaction time is short ($\delta t \omega_r \lessapprox 1$) high loss of the population into the intermediate states occurs. At longer interaction times the system performs Pendell\"osung oscillations between the initial and final states.}
+\label{figure:bragg-example}
+\end{figure}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-multi-photon-Bragg.pdf}
+\caption[Higher order effects in atomic Bragg diffraction]{Evolution of the probabilities of the momentum eigenstates $\ket{-3}$, $\ket{-1}$, $\ket{+1}$, and $\ket{+3}$ for an atom initially in state $\ket{-1}$, driven by a Gaussian pulse with the depicted intensity profile. Depending on the interaction parameters of intensity and duration, the shape of the intensity profile $\Omega(t)$ can play a major role in the evolution of the eigenstates.}
+\label{figure:multi-photon-Bragg}
+\end{figure}
+
+
+\subsection{Numerical model}
+
+We build a numerical model to solve the equations of motion of the amplitudes of the momentum eigenstates of the atom. Our model solves Equation~\ref{equation:Bragg} by numerical integration for a truncated set of states $\ket{-m_0-m}...\ket{+m_0+m}$, where $m$ is the order of the $2m$-photon process and $m_0$ is the number of additional outer states considered. We find that considering four outer states is usually sufficient for $m \leq 10$, i.e., the solution is not altered by considering more \added[remark={Added remark}]{(allowing a discrepancy of up to $10^{-3}$ in the probability distribution of the final state of the atom)}. As we will see in the next few sections, the model is checked against the known analytical solutions for first order Bragg diffraction and Bragg diffraction in the Raman-Nath regime, and it also reproduces the results presented in~\cite{Riou2017}. Since Equation~\ref{equation:Bragg} couples even and odd states separately, we look only at solutions with either all even or odd terms zero. 
+
+See Figure~\ref{figure:bragg-example} for an example $m=4$ process in which we scan the pulse width at fixed intensity and plot the population of the final state, $\ket{+8 \hbar k}$. Throughout this work, we present most results in terms of the dimensionless interaction time $t \omega_r$ (or pulse width $\delta t \omega_r$), and the dimensionless interaction strength or intensity $\bar \Omega / \omega_r$. This makes all results readily scalable for the atomic transition of interest, with $\omega_r = \hbar k^2 / 2M$, where $M$ is the mass of the atom. For example, $\omega_r = 23694~$\added[remark={Fixed units}]{rad/s} for the rubidium-87 D$_2$ transition ($5^2$S$_{1/2}\rightarrow 5^2$P$_{3/2}$), and $\omega_r = 12983~$\added[remark={Fixed units}]{rad/s} for the caesium-133 D$_2$ transition ($6^2$S$_{1/2}\rightarrow 6^2$P$_{3/2}$).
+
+\subsection{First order Bragg diffraction}
+\label{section:1st-order-Bragg}
+
+In the case of first order Bragg diffraction, with $\ket{\Psi} = g_{-1}(t)\ket{-1} + g_{+1}(t)\ket{+1}$, the equations of motion reduce to
+\begin{equation}
+\begin{dcases}
+	i \dot g_{-1} (t) &= \left[\omega_r + \Omega(t) \right] g_{-1}(t) + \frac{1}{2}  \Omega(t) g_{+1}(t), \\
+	i \dot g_{+1} (t) &= \left[\omega_r + \Omega(t) \right] g_{+1}(t) + \frac{1}{2}  \Omega(t) g_{-1}(t),
+\end{dcases}
+\label{equation:1st_order_bragg}
+\end{equation}
+which have analytical solution. For a constant driving field ($\Omega(t)=\Omega=\rm{const}$) and an atom initially in state $\ket{-1}$, the system performs Pendell\"osung oscillations with frequency $\frac{\Omega}{2}$, with the occupation probabilities given by
+\begin{equation}
+	P_{\ket{-1}}(t) = \cos^2\left(\frac{\Omega t}{2} \right), \qquad
+	P_{\ket{+1}}(t) = \sin^2\left(\frac{\Omega t}{2} \right).
+\label{equation:1st_order_bragg_solution}
+\end{equation}
+
+We can generalise this result for a time dependent driving field $\Omega(t)$ as
+\begin{equation}
+	P_{\ket{-1}}(t) = \cos^2 \left( \frac{1}{2} \int_{-\infty}^{t} \Omega(t') dt' \right), \qquad
+	P_{\ket{+1}}(t) = \sin^2 \left( \frac{1}{2} \int_{-\infty}^{t} \Omega(t') dt' \right).
+\end{equation}
+We are now in a position to define the conditions for $\pi$ and $\frac{\pi}{2}$ pulses, which correspond to population transfers of 100\% and 50\% respectively to the target state,
+\begin{equation}
+	\frac{1}{2} \int_{-\infty}^{+\infty} \Omega(t) dt = \frac{\pi}{2}\quad \text{($\pi$ pulse)}, \qquad
+	\frac{1}{2} \int_{-\infty}^{+\infty} \Omega(t) dt = \frac{\pi}{4}\quad \text{($\frac{\pi}{2}$ pulse)}.
+\end{equation}
+Since these pulses can be used to \emph{split} (or deflect) the atomic wave function into two waves that follow spatially different paths due to the momentum difference, they are referred to as \emph{beam splitter} (or mirror) pulses. The quantity $\int_{-\infty}^{+\infty} \Omega(t) dt$ is often referred to as the pulse area $S$, which is $S = \pi$ and $S = \frac{\pi}{2}$ for $\pi$ and $\frac{\pi}{2}$ pulses respectively. For an atom initially in state $\ket{-1}$, the probability of excitation to state $\ket{+1}$ after interacting with a pulse of area $S$ is
+\begin{equation}
+	P_{\ket{+1}} = \sin^2 \left( \frac{S}{2} \right).
+\end{equation}
+This offers a good opportunity to check our numerical model against a known analytical solution (\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:1st-order-Bragg}). However, the interesting behaviour of our system is displayed only once additional momentum eigenstates are considered (Figure~\ref{figure:multi-photon-Bragg}), and will be discussed in the next section.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-1st-order-Bragg.pdf}
+\caption[Pendell\"osung oscillations in first order Bragg diffraction]{Pendell\"osung oscillations between momentum eigenstates $\ket{-1}$ and $\ket{+1}$ in a two level system driven by a constant potential. The probability of occupation of state $\ket{+1}$ is depicted as a function of time as given by the analytical solution (Equation~\ref{equation:1st_order_bragg_solution}, solid line) and as obtained from numerical integration of the equations of motion (Equation~\ref{equation:1st_order_bragg}, dashed line). {The red curve indicates the absolute error between the numerical result and the analytical solution}. The potential used here is $\Omega = 4.15~\omega_r$.}
+\label{figure:1st-order-Bragg}
+\end{figure}
+
+\section{Interaction regimes}
+
+\subsection{Raman-Nath regime (fast interaction)}
+
+For a pulsed driving field with 2-photon Rabi frequency $\Omega(t) = \bar \Omega G(t)$, the evolution of the atomic state $\ket{\Psi}$ displays different behaviour on the parameter space of the pulse width $\delta t$ and \added[remark={Note that this is the \textbf{2-photon} Rabi frequency.}]{intensity} $\bar \Omega$, influenced by the time-energy uncertainty principle. Moreover, in certain regions of the parameter space the shape of $G(t)$ can play a major role in the outcome of the interaction.
+
+The equation of motion of the momentum eigenstates, in the case of a constant driving field $\Omega(t)=\bar{\Omega}=\rm{const}$, is
+\begin{equation}
+i \dot g_m(t) = \left[m^2 \omega_r + \bar{\Omega} \right] g_m(t) + \frac{1}{2} \bar{\Omega} \left[g_{m+2}(t)+g_{m-2}(t) \right]. \nonumber
+\end{equation}
+In the limit of very short interaction time, the well-defined time places a high energy uncertainty with respect to the kinetic energy term $m^2 \omega_r$, which can be neglected as a result. The equations of motion reduce to
+\begin{equation}
+i \dot g_m(t) = \frac{1}{2} \bar{\Omega} \left[g_{m+2}(t)+g_{m-2}(t) \right],
+\label{equation:raman-nath}
+\end{equation}
+where we have shifted the total energy scale by $-\hbar \bar{\Omega}$ for simplicity. These equations have analytical solution in the form of $m$-th order Bessel functions of the first kind~\cite{Meystre2001}
+\begin{equation}
+	g_{2m}(t) = (-i)^m J_m(\bar{\Omega} t).
+\label{equation:raman-nath-solution}
+\end{equation}
+This interaction limit is known as the Raman-Nath regime. This solution can be easily generalised to account for a time dependent driving field $\Omega(t)$ as
+\begin{align}
+	g_{2m}(t) = (-i)^m J_m\left(  \int_{-\infty}^{t} \Omega(t') dt' \right).
+\end{align}
+See Figure~\ref{figure:raman-nath-regime} for an example interaction in the Raman-Nath regime of an atom initially prepared in state $\ket{0}$. The transfer efficiency to any particular state is limited, and the atomic population quickly spreads over many momentum states. In order for this approximation to be valid, the interaction energy must be much greater than the kinetic energy, which translates into the condition
+\begin{equation}
+t \ll \frac{1}{ \sqrt{2 \bar{\Omega} \omega_r} }
+\label{equation:raman-nath-time-energy}
+\end{equation}
+on the interaction time. Due to the \emph{diffusion} of the population into many states, this interaction regime is in principle not suitable for interferometry. For example, the maximum transfer efficiency of the $\ket{0} \rightarrow \ket{+2}$ transition for an atom initially in state $\ket{0}$ is just $\approx 0.336$.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-Raman-Nath-regime.pdf}
+\caption[The Raman-Nath regime]{Evolution of the probabilities of the momentum eigenstates $\ket{0}$, $\ket{+2}$, $\ket{+4}$, and $\ket{+6}$ for an atom initially in state $\ket{0}$, driven by a constant potential $\Omega = 154 \omega_r$. The very short interaction time results in a large energy uncertainty with respect to the kinetic energy of the atoms, thus operating in what is known as the Raman-Nath regime. For longer interaction times the approximation no longer holds and the numerical solution deviates from the Raman-Nath regime prediction.}
+\label{figure:raman-nath-regime}
+\end{figure}
+
+
+\subsection{Bragg regime (slow and weak interaction)}
+
+On the opposite extreme of the time-energy uncertainty relation, if the diffraction process is sufficiently slow, energy conservation will favour transitions $\ket{-m} \rightarrow \ket{+m}$, with the intermediate states being adiabatically eliminated. Considering once again a constant driving field, shifting the total energy scale by $m^2\hbar \omega_r + \hbar \bar{\Omega}$, and having the atoms prepared initially in state $\ket{-m}$ (i.e., $g_{-m}(0)=1$, $g_{k\neq-m}(0)=0$), the evolution of the initial state is dictated by
+\begin{equation}
+	i \hbar \dot g_{-m} = \frac{1}{2}\hbar \bar{\Omega} \left(g_{-m+2} + g_{-m-2} \right),
+\end{equation} 
+and the evolution of an arbitrary intermediate state $g_{-m+2k}$ with $0 < k < m$ is given by
+\begin{equation}
+	i\hbar \dot g_{-m +2k} = (4k^2-4km) \hbar \omega_r g_{-m+2k} + \frac{1}{2}\hbar \bar{\Omega} \left( g_{-m+2k+2} + g_{-m+2k-2}\right).
+\end{equation}
+The intermediate state can be adiabatically eliminated if $\dot g_{-m +2k} \approx 0$, that is, if
+\begin{equation}
+	\abs{4k^2-4km} \hbar \omega_r \gg \frac{1}{2} \hbar \bar{\Omega},
+	\label{equation:Bragg-adiabacity}
+\end{equation}
+in which case the slowly varying amplitude of the intermediate state is determined at any given time by the amplitude of the initial state as
+\begin{equation}
+	g_{-m+2k} \approx - \frac{1}{8}\hbar \bar{\Omega} \frac{1}{(mk-k^2)\hbar \omega_r} g_{-m}.
+\end{equation}
+The system can therefore be reduced to an effective two level system of states $\ket{-m}$ and $\ket{+m}$, coupled with an effective Rabi frequency,
+\begin{equation}
+\begin{dcases}
+	i \dot g_{-m} = \frac{1}{2}\Omega_{\rm{eff}}g_{+m}, \\
+	i \dot g_{+m} = \frac{1}{2}\Omega_{\rm{eff}}g_{+m},
+\end{dcases}
+\end{equation}
+where we have defined
+\begin{equation}
+	\Omega_{\rm{eff}} \equiv \frac{\bar{\Omega}^m}{(8\omega_r)^{m-1}}\prod\limits_{k=1}^{m-1}\frac{1}{mk-k^2} = \frac{\bar{\Omega}^m}{(8\omega_r)^{m-1}}\frac{1}{\left[(m	-1)! \right]^2}.
+	\label{equation:rabieff}
+\end{equation}
+This system can be solved analytically, yielding
+\begin{equation}
+	g_{-m}(t) = \cos \left( \frac{\Omega_{\rm{eff}}t}{2}\right), \qquad
+	g_{+m}(t) = -i \sin \left( \frac{\Omega_{\rm{eff}}t}{2}\right),
+\end{equation}
+and the solution can be generalised to account for a time dependent driving field $\Omega(t)$ with effective Rabi frequency $\Omega_{\rm{eff}}(t) \propto \Omega^m(t)$,
+\begin{equation}
+	g_{-m}(t) = \cos \left(\frac{1}{2} \int_{-\infty}^{t}\Omega_{\rm{eff}}(t')dt' \right), \qquad
+	g_{+m}(t) = -i \sin \left(\frac{1}{2} \int_{-\infty}^{t}\Omega_{\rm{eff}}(t')dt' \right).
+\label{equation:bragg-regime-solution}
+\end{equation}
+In this regime the system performs Pendell\"osung oscillations between states $\ket{-m}$ and $\ket{m}$, with small losses into the intermediate states. The adiabacity condition (Equation~\ref{equation:Bragg-adiabacity}) that is used to eliminate the intermediate states can be alternatively written as
+\begin{equation}
+	\bar{\Omega} \ll 4\abs{m-1}\omega_r,
+	\label{equation:bragg-adiabacity}
+\end{equation}
+which translates into the requirement of a very long interaction time. The well defined energy means that the pulse (with a Fourier linewidth much smaller than the recoil frequency) will be able to resolve the velocity spread of the cloud \added[remark={Fixed typo.}]{(that is typically on the order of $10$ times the recoil velocity)}, hence selecting a fraction of atoms from the source. Moreover, the interaction times required in the Bragg regime may exceed the maximum measurement time available in the experiment, that can be very limited in some cases.
+
+\begin{figure}
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-Bragg-regime.pdf}
+\caption[The Bragg regime]{Atomic diffraction in the Bragg regime, showing the evolution of the atomic population under a constant driving field for diffraction orders $m=2,3,4$ (4, 6 and 8 photon transitions respectively). The atom performs Pendell\"osung oscillation between the initial and final states. A small amount of population is lost into intermediate states in a realistic scenario (depicted), but if the interaction time can be made arbitrarily long, virtually lossless transitions can be achieved.}
+\label{figure:bragg-regime}
+\end{figure}
+
+Example transitions in the Bragg regime are presented in Figure~\ref{figure:bragg-regime} for different diffraction orders, as obtained from numerical simulation. As made evident by the fast oscillating evolution of the probabilities of the atomic states, the approximation provided by adiabatic elimination of the intermediate states is not always valid. However, these oscillations are much faster than the Rabi flopping frequency between the initial and final states, and they may be difficult to observe experimentally. \added[remark={Added remark.}]{In practice, Rabi flopping between the initial and final states will not reach 100\% efficiency as predicted in Equation~\ref{equation:bragg-regime-solution} for an ideal adiabatic elimination of the intermediate states. Instead, it will follow the behaviour shown in}~\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:bragg-regime-lowpass}, and even though the transition probability to the target state may be very close to $1$ for short periods of time, the actual observable probability will be closer to the result of applying a low pass filter to the solution. The frequency and amplitude of these fast oscillations depend on the amplitude of the driving field. That is, the oscillations can be dampened by reducing the amplitude of the driving field, hence making the process more adiabatic. Of course, this will come at the expense of the requirement of longer interaction times for the beam splitter pulses.
+
+In the two extreme cases of very short transitions (Raman-Nath regime) and adiabatic transitions (Bragg regime), the outcome of the interaction is independent of the shape of $G(t)$, and only depends on the pulse area $S$. We have previously defined the pulse area in Section~\ref{section:1st-order-Bragg} for a two level system as
+\begin{equation}
+	S \equiv \int_{-\infty}^{+\infty} \Omega(t) dt = \bar \Omega \int_{-\infty}^{+\infty} G(t) dt.
+\end{equation}
+This definition of pulse area is still useful to determine the outcome of a transition in the Raman-Nath regime. That is, for a system initially in state $\ket{0}$, the probability of excitation to state $\ket{2m}$ after interacting with a very short pulse of peak intensity $\bar \Omega$ and envelope function $G(t)$ is given by
+\begin{equation}
+	P_{\ket{2m}} = J^2_m \left( S \right) \qquad \text{(Raman-Nath regime)}.
+\end{equation}
+In the Bragg regime, however, with the initial and final states $\ket{-m}$ and $\ket{+m}$ coupled with an effective Rabi frequency proportional to the $m$-th power of $\Omega(t)$, we must introduce another definition of pulse area. We therefore define the ``$2m$-photon pulse area'' as
+\begin{empheq}[box=\fbox]{equation}
+	\mathcal{S}^m \equiv \frac{ \int_{-\infty}^{+\infty} \Omega^m(t)dt  }{(8 \omega_r)^{m-1} \left[(m	-1)! \right]^2} = \frac{\bar \Omega^m \int_{-\infty}^{+\infty} G^m(t)dt }{(8 \omega_r)^{m-1} \left[(m	-1)! \right]^2}.
+	\label{equation:pulse_area}
+\end{empheq}
+Then, for a system initially in state $\ket{0}$, the probability of excitation to state $\ket{2m}$ after interacting with a very long pulse of intensity $\bar \Omega \ll 4 \abs{m-1} \omega_r$ is given by
+\begin{equation}
+	P_{\ket{2m}} = \sin^2 \left( \frac{\mathcal{S}^{m}}{2} \right) \qquad \text{(Bragg regime)}.
+\end{equation}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-Bragg-regime-lowpass.pdf}
+\caption[Effective transfer efficiency in the Bragg regime]{{In the Bragg regime the probabilities of the momentum eigenstates evolve oscillating quickly about the mean. The amplitude and frequency of the oscillations depend on the amplitude of the driving pulse. Smaller pulse amplitudes lead to smaller and slower oscillations. Experimentally these fast oscillations are difficult to observe due to the strict requirement on the laser pulse's amplitude and timing. Hence, even though the transfer efficiency gets very close to 1 in some cases, the actual measurable probability will be closer to the result of applying a low pass filter to the solution.}}
+\label{figure:bragg-regime-lowpass}
+\end{figure}
+
+
+\subsection{Channeling regime (slow and strong interaction)}
+
+There is a third interaction limit, the channeling regime, where both the interaction time and energy are large. The channeling regime can be thought of as an extension of the slow Bragg regime, where the price has been paid in terms of input energy to drive transitions which violate the adiabacity condition. In this regime, however, the equations of motion have no analytical solution in general, and the evolution of the system can only be predicted by numerical methods. The shape of $G(t)$ is known to play a major role in the evolution of the system in the channeling regime~\cite{Keller1999}, with pulses having smooth envelopes (e.g., a Gaussian envelope) yielding low losses of the population into the intermediate states, and pulses having abrupt envelopes (e.g., a square pulse) yielding high losses (Figure~\ref{figure:channeling-regime}).
+
+For smooth driving pulses, the atom performs Pendell\"osung oscillations between the initial and final states, much like in the Bragg regime, but with one major difference: during the interaction, the intermediate states participate significantly, despite the fact that by the end of the process the atom will have transitioned to either the initial or final state with relatively low losses to the intermediate ones. If the driving pulse has abrupt amplitude changes the behaviour of the system changes dramatically, and high loss of the population into the intermediate states takes place. The requirement of a long interaction time and intensity makes operation in the channeling regime unsuitable for atom interferometry. 
+
+Some properties of the interaction regimes discussed so far are presented in Table~\ref{table:interaction-regimes}. The three regimes are depicted in Figure~\ref{figure:interaction-regimes} in the parameter space of the interaction, along with the quasi-Bragg regime, which will be discussed in-depth in the next section.
+
+{\setlength{\tabcolsep}{1mm}
+\begin{table}
+\small
+\centering
+\scalebox{0.9}{
+\begin{tabular}{ cccc }
+\toprule
+\multirow{2}{*}{Regime} & Pulse shape & \multirow{2}{*}{Solution $\abs{\braket{m|\Psi}}^2$} & \multirow{2}{*}{Transition features}  \\[10pt]
+ & dependence & & \\
+\midrule
+\multirow{3}{*}{\textbf{Raman-Nath}} & \multirow{3}{*}{No} & \multirow{3}{4cm}{\centering $J_m^2 \left(  \int_{-\infty}^{t} \Omega(t') dt' \right)$} & \multirow{3}{5cm}{\centering Fast interaction: large energy uncertainty, high losses.} \\
+& & & \\
+& & & \\
+\multirow{3}{*}{\textbf{Bragg}} & \multirow{3}{*}{No} & \multirow{3}{4cm}{\centering $\sin^2 \left(\frac{1}{2} \int_{-\infty}^{t}\Omega_{\rm{eff}}(t')dt' \right)$ with $\Omega_{\rm{eff}}(t) \propto \Omega^m(t)$} & \multirow{3}{5cm}{\centering Slow and weak interaction: $\ket{-m} \rightarrow \ket{+m}$ low-loss transitions.} \\
+& & & \\
+& & & \\
+\multirow{3}{*}{\textbf{Channeling}} & \multirow{3}{*}{Yes} & \multirow{3}{4cm}{\centering Requires numerical integration.} & \multirow{3}{5cm}{\centering Slow and strong interaction: losses depend on the shape of $\Omega (t)$.} \\
+& & & \\
+& & & \\
+\bottomrule
+\end{tabular}}
+\vspace{0.25cm}
+\caption{Summary of the different interaction regimes of atomic Bragg diffraction. The three regimes introduced so far are not ideal for interferometry: in the short interaction Raman-Nath regime the transfer efficiency to any particular state is very limited, whereas in the Bragg and channeling regimes the requirement of long interaction times will degrade the performance of the interferometer.}
+\label{table:interaction-regimes}
+\end{table}
+
+
+\begin{figure}
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-channeling-regime.pdf}
+\caption[The channeling regime]{Atomic diffraction in the channeling regime, showing the evolution of the atomic population under square and gaussian driving pulses. In this interaction regime, unlike in the Bragg regime, the shape of the envelope function of the driving pulse plays a major role in the outcome of the interaction. Also unlike in the Bragg regime, the intermediate states participate significantly during the interaction. For smooth driving pulses (e.g., a gaussian pulse) the atom will transition into either the initial or final state after the interaction (shown is a $2\pi$ pulse), whereas for pulses having abrupt changes in amplitude (e.g., a square pulse) the atomic population is lost into the intermediate states and the transfer efficiency to any particular state limited.}
+\label{figure:channeling-regime}
+\end{figure}
+
+\section{The quasi-Bragg regime}
+	
+M\"uller \etal in 2008~\cite{Mueller2008a} were the first to introduce the theory of atomic diffraction in the quasi-Bragg regime: the transition region between the short interaction Raman-Nath regime and the long interaction Bragg and channeling regimes. Unfortunately in this regime, as in the channeling regime, the equations of motion have no analytical solution in general. In~\cite{Mueller2008a} approximate solutions for the population of the initial and final states (i.e., $\ket{-m}$ and $\ket{+m}$) are obtained by a method of successive approximations, where the atomic population is assumed to be slowly varying in time and mainly consist of states $\ket{-m}$ and $\ket{+m}$. With this method they demonstrate that highly-efficient $\ket{-m} \rightarrow \ket{+m}$ transitions are still possible even in situations which substantially violate the adiabacity condition. In other words, it will be possible to transfer the atomic population into a target state with low losses using relatively short interaction times, thereby using short pulses which will not be able to resolve the velocity spread of the atomic ensemble.
+
+\begin{figure}[b!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-interaction-regimes.pdf}
+\caption[Interaction regimes in the $\bar \Omega - \delta t$ parameter space]{Different regimes of atomic Bragg diffraction in the interaction time and intensity parameter space. The solid line separating the Raman-Nath and the Bragg and channeling regimes represents the time-energy relation that permits neglecting the kinetic energy term in the Hamiltonian (Equation~\ref{equation:raman-nath-time-energy}). The horizontal dashed lines show the adiabacity condition (Equation~\ref{equation:bragg-adiabacity}) for $m=2,3,...$, separating the Bragg and channeling regimes. Between the short interaction Raman-Nath regime and the long interaction Bragg and channeling regimes, a transition regime known as the quasi-Bragg regime exists with no clear boundaries.}
+\label{figure:interaction-regimes}
+\vspace*{2.5cm}
+\end{figure}
+
+
+\FloatBarrier
+\clearpage
+\subsection{Pulse-shape dependence of the transition probability}
+
+To demonstrate the effect of pulse shape on the transition probabilities of the system in the quasi-Bragg regime, we simulate the atomic interaction with the three different smooth and symmetric pulse envelope functions shown in Figure~\ref{figure:analytic-pulse-transitions}~a: the Gaussian, the hyperbolic secant squared and the Lorentzian. These envelope functions have already been compared in the past in the context of beam splitters based on 2-photon Raman transitions~\cite{Berman1998, Conover2011}. Here we extend the comparison to on-resonance multi-photon Bragg beam splitters. The probability of excitation to the excited state in a 10-photon Bragg diffraction process is shown in Figure~\ref{figure:analytic-pulse-transitions}~b for the three envelopes, as we scan the pulse width.
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-analytic-pulse-transitions}
+\caption[Pulse-shape dependence of the transition probability in the quasi-Bragg regime]{Pulse-shape dependence of the transition probabilities in the quasi-Bragg regime. Pulses having different envelope functions (a), such as the Gaussian, hyperbolic secant squared, and Lorentzian functions, produce transitions with different probabilities in the quasi-Bragg regime (b). All three envelope functions have the same width $\delta t$ and $2m$-photon pulse area $\mathcal{S}^m$. The occupation probability of the excited state in a 10-photon Bragg diffraction process ($m=5$) is shown as a function of the pulse width $\delta t$. As the pulse duration grows, the transitions become more adiabatic and all three envelopes yield Pendell\"osung oscillations with the same frequency. In this simulation $\bar \Omega = 41.5 \omega_r$.}
+\label{figure:analytic-pulse-transitions}
+\end{figure}
+
+In order to compare interactions with pulses having different envelope functions, we normalise their $2m$-photon pulse area $\mathcal{S}^m$ (Equation~\ref{equation:pulse_area}). Let us recall that for a pulsed driving field $\Omega(t) = \bar \Omega G(t)$ this new definition of pulse area takes the form
+\begin{equation}
+	\mathcal{S}^m = \frac{\bar \Omega^m }{(8 \omega_r)^{m-1} \left[(m	-1)! \right]^2} \int_{-\infty}^{+\infty} G^m(t)dt . \nonumber
+\end{equation}
+ In addition, we normalise the envelope functions so that the integral of their $m$-th power is equal to their width,
+\begin{equation}
+	\int_{-\infty}^{+\infty} G^m(t)dt = \delta t.
+\label{equation:input_profile_integral}
+\end{equation}
+Hence, the $2m$-photon pulse area becomes a dimensionless quantity given by
+\begin{equation}
+	\mathcal{S}^m = \frac{\bar \Omega^m \delta t }{(8 \omega_r)^{m-1} \left[(m	-1)! \right]^2} . 
+\end{equation}
+Pulses with identical $\mathcal{S}^m$ will produce Pendell\"osung oscillations with the same frequency in the adiabatic limit (i.e., in the Bragg regime), independent of the shape of the envelope, as given by equation~\ref{equation:bragg-regime-solution}. In the quasi-Bragg regime, on the other hand, the shape of $G(t)$ will influence the evolution of the atomic states, as can be seen in Figure~\ref{figure:analytic-pulse-transitions}~b.
+
+The following expressions for the Gaussian, hyperbolic secant squared and Lorentzian pulse envelopes verify Equation~\ref{equation:input_profile_integral}:
+\begin{flalign}
+&G_{\rm{Gaussian}}(t, \delta t) \equiv \left[\frac{m \log(16)}{\pi}\right]^{\frac{1}{2m}} \exp \left[-4 t^2 \log{2}/\delta t^2 \right] \label{equation:gaussian_envelope}, \\
+&G_{\rm{sech}}(t, \delta t) \equiv \left[\frac{2 \sinh^{-1}(1)\left(m-\frac{1}{2}\right)! }{\sqrt{\pi} \left(m-1\right)!} \right]^{\frac{1}{m}} \text{sech}^2\left[ \frac{2 t \log (1+\sqrt{2})}{\delta t} \right]  \label{equation:sech_envelope}, \\
+&G_{\rm{Lorentzian}}(t, \delta t) \equiv  \frac{\left[ \frac{\left(1+\sqrt{2}\right)^{-2 m-\frac{3}{2}} \left(\frac{16}{3+2 \sqrt{2}}\right)^m (2 m)!}{\sqrt{\pi } \left(\sqrt{2} \left(12-8 \sqrt{2}\right)^{2 m}-\left(2 \left[\sqrt{2}-1\right]\right)^{4 m}\right) m \left(2 m-\frac{3}{2}\right)!}\right]^{\frac{1}{m}}}{\left( 1+4 \left(\sqrt{2}-1 \right) \left( \frac{t}{\delta t}\right)^2 \right)^2} .
+\label{equation:lorentzian_envelope}
+\end{flalign}
+As a side note, when a pulse resonates inside an optical cavity, depending on the cavity parameters, the pulse's power might be enhanced due to the buildup effect of the resonator. In other words, the cavity might enhance the $2m$-photon pulse area. As we will see in the next section, for a given set of cavity parameters the area of the cavity's circulating field is a function of the input pulse width,
+\begin{equation}
+	\int_{-\infty}^{+\infty} G^m(t, \delta t)dt \equiv \mathcal{C} (\delta t).
+\end{equation}
+If the pulse width is much longer than the average time a photon spends trapped within the resonator, $\mathcal{C} (\delta t) \rightarrow \mathcal{O} \cdot \delta t$, where $\mathcal{O}$ is the cavity's optical gain, which depends on the electromagnetic properties of the mirrors. Therefore, the $2m$-photon pulse area of the intra-cavity interrogation field will be given by
+\begin{equation}
+	\mathcal{S}^m = \frac{\bar \Omega^m \mathcal{C}(\delta t) }{(8 \omega_r)^{m-1} \left[(m	-1)! \right]^2} .
+\end{equation}
+
+Seeing how the different envelopes will yield different transition probabilities within the first few population cycles, we might be interested in finding if a particular pulse envelope yields more efficient transitions at short interaction times.
+
+For a given envelope function $G(t)$ of the driving field, the probability of exciting the atom to the target state $\ket{m}$ by scattering $2m$ photons is a function of the peak 2-photon Rabi frequency $\bar \Omega$ and the pulse duration $\delta t$
+\begin{empheq}[box=\fbox]{equation}
+	\mathop{\lim}\limits_{t \to +\infty} {\left| \braket{m | \Psi (t)} \right|^2} \equiv \mathcal{P}(\bar \Omega, \delta t).
+\end{empheq}
+Efficient population transfer is possible at short pulse lengths for all three envelope functions considered: $\pi$ pulses with losses below $10^{-10}$ are achievable\added[remark={Added remark.}]{, assuming perfect control of the pulse's amplitude and timing,} at pulse lengths and peak intensities that substantially violate the adiabacity condition of the Bragg regime, as predicted in~\cite{Mueller2008a}. We determine the mirror pulse durations $\delta t_{\pi}$ to transfer the ensemble to the target state with losses below 5\%
+\begin{empheq}[box=\fbox]{equation}
+	\delta t_{\pi}\left(\bar \Omega \right) \equiv \min \left\{ \delta t : \mathcal{P}(\bar \Omega, \delta t)  > 0.95 \right\} .
+\end{empheq}
+
+\begin{figure}[t!]
+\centering
+\includegraphics{Chapters/AIFO/figures/AIFO-analytic-envelope-mirrors.pdf}
+\caption[Mirror pulse differences between different pulse shapes]{Duration and intensity of the $\pi$ pulses within the first four Rabi cycles for $m=5$, for the different envelope functions: Gaussian (blue), hyperbolic secant squared (red) and Lorentzian (green). \emph{Inset}: First Rabi cycle for $m=3,5,7$. {Note that the three pulse envelopes considered yield the same result in the first Rabi cycle, and therefore none provides an advantage for an interferometer operating in this regime. }}
+\label{figure:analytic-envelope-mirrors}
+\end{figure}
+
+Interestingly, despite the differences in the shape of $\mathcal{P}_{m}$ in the quasi-Bragg regime for each of the three envelope functions considered, the three reproduce virtually the same $\delta t_{\pi}(\bar \Omega)$ curve within the first Rabi cycle (\added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:analytic-envelope-mirrors}). 
+
+This means that at the level of transfer efficiency considered ($\mathcal{P} > 0.95$) there is no advantage of choosing one envelope over the others if using the first Rabi cycle. In all cases a minimum $\pi$ pulse duration $\delta t_{\pi} = 0.68~\omega_r^{-1}$ is achieved at $\bar \Omega = 32.3~\omega_r$.
+
+As we consider the second, third and fourth cycles the different behaviour of each envelope on the transition probabilities starts to reflect on $\delta t_{\pi} (\bar \Omega)$. Starting on the second Rabi cycle with $\delta t < 1~\omega_r^{-1}$ and $\bar \Omega > 40~\omega_r$, the transfer efficiency with the Lorentzian envelope function decays less rapidly with increasing $\bar \Omega$ or decreasing $\delta t$, followed by the hyperbolic secant squared and the Gaussian envelopes. The Lorentzian therefore allows for the shortest $\pi$ pulses in the second Rabi cycle ($\delta t_{\pi} = 0.74~\omega_r^{-1}$ at $\bar \Omega=52.0~\omega_r$), followed by the hyperbolic secant squared ($0.78~\omega_r^{-1}$ at $50.8~\omega_r$) and the Gaussian ($0.83~\omega_r^{-1}$ at $49.2~\omega_r$). The differences between the envelopes grow with each consecutive Rabi cycle as the interaction strength grows larger and approaches the channeling regime. Extending the computation to additional diffraction orders confirms the same pattern, with the minimum $\pi$ pulse widths decreasing with increasing order as shown in the inset of \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:analytic-envelope-mirrors} for $m=3,5,7$.
+
+For the remainder of this work we use the Gaussian envelope function (Equation~\ref{equation:gaussian_envelope}) as the envelope function of choice for the interrogation laser. From a computational standpoint the Gaussian envelope has the advantage of decaying more rapidly with time, thus requiring significantly less computational power.
+
+
+
+
+
+\section{Cavity-assisted Bragg beam splitter}
+
+\subsection{Time-domain model of the Fabry-Perot resonator}
+\label{section:time-domain-model}
+	
+We now develop a simple time-domain model of an optical cavity in order to compute the transient response of the cavity to an input pulse of time-varying amplitude $a_{\rm{in}}(t)$ (Figure~\ref{figure:FP-fields}). This will allow us to calculate the intra-cavity interrogation potential $\Omega(t)$ as a function of the cavity parameters.
+	
+Let us denote with $r_{a,b}$ and $t_{a,b}$ the amplitude reflection and transmission coefficients of the input $(a)$ and end $(b)$ mirrors respectively, which are both real and positive. We assume from now on that the cavity medium is vacuum. We also adopt the convention of $0^{\circ}$ phase shift on reflections and $90^{\circ}$ phase shift on transmission, which is the common notation used today in the analysis of modern optical systems due to its symmetry~\cite{Bond2017}.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[scale=0.95]{Chapters/AIFO/figures/AIFO-FP-fields.pdf}
+\caption[Fields in a Fabry-Perot resonator, time-domain model]{Fields in a Fabry-Perot resonator.}
+\label{figure:FP-fields}
+\end{figure}
+
+Using the phasor notation introduced in Chapter~\ref{chapter:NPL-1}, let $a_1(t)$ be the amplitude of the total intra-cavity wave travelling in the direction of the incident wave at the position of the input mirror, $a_2(t)$ the same at the end mirror, $a_3(t)$ the total wave travelling in the opposite direction at the position of the end mirror and $a_4(t)$ the same at the input mirror. We can write difference equations for all the complex amplitudes, by following the excitation through a resonator round-trip,
+\begin{align}
+	a_1(t) &= it_a a_{\rm{in}}(t) + r_a a_4 (t),			\nonumber \\
+	a_2(t) &= a_1(t-\tau)e^{-ikL},						\nonumber \\
+	a_{\rm{trans}}(t) &= i t_b a_2(t	),					\nonumber \\
+	a_3(t) &= r_b a_2(t),								\nonumber \\
+	a_4(t) &= a_3(t-\tau)e^{-ikL},						\nonumber \\
+	a_{\rm{refl}}(t) &= 	r_a a_{\rm{in}}(t) + it_a a_4(t),
+	\label{equation:cavity-difference-equations}
+\end{align}
+where $\tau \equiv L/c$ is the photon transit time between the mirrors. The nominal length of the cavity can be treated as being an integer multiple of the laser wavelength, so that $e^{-2ikL} = 1$. We can then combine these expressions to obtain, e.g., the circulating field at the position of the input mirror in terms of the input field and of itself in the previous round-trip
+\begin{empheq}[box=\fbox]{equation}
+	a_1(t) = it_a a_{\rm{in}}(t) + r_a r_b a_1 (t-2\tau).
+	\label{equation:circulating-field}
+\end{empheq}
+Each field can be expressed as a linear combination of itself and of the input pulse at previous times. We can do the same for all the fields inside the resonator, as well as the reflected $a_{\rm{refl}}(t)$ and transmitted $a_{\rm{trans}}(t)$ fields. Hence, we can easily recover the expressions for the static response of the cavity obtained in Chapter~\ref{chapter:NPL-1} by setting $a_{\rm{in}}(t) = a_{\rm{in}} = \rm{const}$. The field at any point inside the resonator can be obtained by writing difference equations with respect to an arbitrary plane between the two mirrors. However, except for a very small delay that can be neglected, the temporal envelope function of the circulating field is the same at any point inside the cavity as long as the width of the input pulse verifies $\delta t \gg \tau$. 
+
+These equations can be easily implemented in a computer program using a for-loop. The time step $\Delta \tau$ of the simulation should be at most equal to $\tau$, if not smaller by an integer fraction $\tau/n$. The reason for making $\Delta \tau$ smaller than $\tau$ is that in order to properly sample the input pulse it should verify $\Delta \tau \ll \delta t$, where $\delta t$ is the duration of the input pulse, which may in extreme cases be of the order of $\tau$ or smaller \added[remark={Added remark.}]{(e.g., a 1~ns pulse in a 1~m resonator; note that such short pulses are not of interest for atom interferometry where the atomic transitions typically require $\mu$s long pulses)}. When the cavity is injected with a pulse having a smooth envelope function, the cavity response is smooth too (Figure~\ref{figure:cavity-response}~a). For a smooth envelope input pulse we can always attain greater resolution in the model by decreasing the size of the time step. However if the injected pulse presents any abrupt changes in amplitude, the circulating field will present the step-wise changes in power of duration $2\tau$ associated with the photon round-trips in the cavity (Figure~\ref{figure:cavity-response}~b).
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.85]{Chapters/AIFO/figures/AIFO-Cavity-response.pdf}
+\caption[Transient response of a Fabry-Perot resonator to short pulses]{Transient response of a Fabry-Perot resonator to short pulses. The envelope functions $G(t)$ of the intensity of the input pulse and the circulating field are shown for a Gaussian (a) and a square (b) input. The increase in pulse area of the circulating field with respect to the input field is a consequence of the optical buildup effect provided by the cavity. For an input pulse with a smooth envelope function, the cavity response is smooth too (a). Our time domain simulation, however, is limited in resolution by the finite step size $\Delta \tau$: a more accurate reproduction of the cavity response can always be obtained by using a smaller step size. If the input presents abrupt changes (i.e., a vertical step in amplitude), the cavity responds with the step-wise buildup or decay associated with the photon round-trips in the cavity (b). In the square input pulse case, the simulation is 100\% accurate using the minimum time step $\Delta \tau = \tau$, and the circulating field presents steps of duration $2\tau$. For these simulations a 1~m cavity with a finesse of 100 ($\tau\approx 3$~ns, $\tau_p \approx 100$~ns) is illuminated with 100~ns pulses.}
+\label{figure:cavity-response}
+\end{figure}
+
+From Equation~\ref{equation:circulating-field} it is possible to derive an ordinary differential equation for the cavity field assuming that the variation of the input field's amplitude over the round-trip time is negligible~\cite{Lawrence1999}. Differentiating Equation~\ref{equation:circulating-field} yields
+\begin{equation}
+	\frac{d a_1 (t)}{dt} = \frac{r_a r_b - 1}{2\tau} a_1 (t) + \frac{i t_a}{2\tau} a_{\rm{in}}(t).
+	\label{equation:cavity-ODE-alt}
+\end{equation}
+
+This equation is not useful when considering short input pulses where the width of the pulse is of the order of the cavity photon lifetime or lower. The time it takes for a photon to complete a round-trip in the resonator is $\tau_{\rm{rt}} \equiv \Delta \nu_{\rm{FSR}}^{-1}$, and in this time the probability of it remaining confined in the resonator is $r^4$ due to two internal reflections. Thus, we can define the resonator photon lifetime as
+\begin{equation}
+	\tau_p \equiv \frac{\tau_{\rm{rt}}}{1-r^4} = \frac{1}{\Delta \nu_{\rm{FSR}} (1-r^4)}.
+\end{equation}
+For large values of the finesse we can approximate $1-r^4$ by $2(1-r^2)$ and the finesse by $\frac{\pi}{1-r^2}$, yielding
+\begin{equation}
+	\tau_p \approx \frac{F}{2\pi \FSR} = \frac{FL}{\pi c}.
+\end{equation}
+The photon lifetime is tightly related to the resonator bandwidth by
+\begin{empheq}[box=\fbox]{equation}
+	\tau_p \FWHM = \frac{1}{2 \pi}
+\end{empheq}
+which is known as the \emph{time-bandwidth product} of the resonator.
+
+For input pulses with durations $\delta t$ of the order of the photon lifetime $\tau_p$ or lower, Equation~\ref{equation:cavity-ODE-alt} fails. There is another ordinary differential equation we can use to compute the intra-cavity field, which is derived in quantum optics textbooks~\cite{Walls}
+\begin{empheq}[box=\fbox]{equation}
+	\frac{d a(t)}{dt} = -\gamma a(t) + \sqrt{\frac{\gamma}{2\tau}} a_{\rm{in}}(t).
+	\label{equation:cavity-ODE}
+\end{empheq}
+where $\gamma$ is the cavity's halfwidth, $\gamma \equiv \pi c / 2 \finesse L$. 
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.925]{Chapters/AIFO/figures/AIFO-envelope-deformation.pdf}
+\caption[Cavity-induced deformation of a Gaussian input pulse]{Cavity-induced deformation of a Gaussian input pulse. Envelope functions of the intra-cavity field for a 1~m cavity injected with a 1~$\mu$s pulse for different cavity finesses. All areas are normalised to the input pulse area for comparison. When the pulse duration is comparable to the photon lifetime of the cavity, its envelope function is elongated. \emph{Inset}: Envelopes without normalisation.}
+\label{figure:envelope-deformation}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+\includegraphics[scale=0.925]{Chapters/AIFO/figures/AIFO-cavity-ratios.pdf}
+\caption[Transient response of the cavity vs input pulse duration]{Transient response of the cavity to short pulses. Ratios of the intra-cavity field to the input pulse vs.\ the width of the input pulse, for both the pulse area (solid lines) and width (dashed lines), for four cavities of different length and finesse. The vertical lines represent the photon lifetime of each cavity.}
+\label{figure:cavity-ratios}
+\end{figure}
+\clearpage}
+
+While Equation~\ref{equation:cavity-ODE-alt} fails for $\delta t \lesssim \tau_p$, Equation~\ref{equation:cavity-ODE} is still accurate, provided that the input pulse duration is much greater than the photon transit time $\delta t \gg \tau$. Both equations however require that the input pulse be smooth, and will fail to reproduce behaviour such as that depicted in Figure~\ref{figure:cavity-response}~b. The differential equations may be useful in some situations, e.g., to obtain an explicit form for the circulating field given an explicit and smooth input function (see Section~\ref{section:MIGA-pulses}). However, the only fail-safe way of reproducing the response of the cavity to any accuracy is to implement Equations~\ref{equation:cavity-difference-equations} with a sufficiently small step size.
+
+
+\subsection{Cavity-induced deformation of the pulse envelope}
+
+\begin{figure}[b!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-ultrashort-pulses.pdf}
+\caption[Transient response of the cavity to ultra short pulses]{Transient response of the cavity to ultra short pulses. When the input pulse duration $\delta t$ is of the order of the photon transit time $\tau$ or lower, the cavity response presents a ``train'' of pulses decaying exponentially in amplitude according to the storage time of the cavity. In this simulation a 100~m cavity (photon transit time $\tau \approx 333$~ns) with a finesse of 10 is illuminated with pulses of different duration according to the ratio $\delta t /\tau$ given.}
+\label{figure:ultrashort-pulses}
+\end{figure}
+
+If the pulse duration is comparable to the photon lifetime of the cavity, the circulating field will present a deformed $G(t)$, asymmetric and with a larger area and width than the input pulse (\added[remark={Changed figure legend.}]{Figure}~\ref{figure:envelope-deformation}). For example, for a cavity with a photon lifetime of $\tau_p=1~\mu$s injected with a short pulse of width $\delta t = 1~\mu$s, the intra-cavity field presents a deformed envelope of width $\approx 1.8~\mu$s, 80\% longer than the input. A complete account of the photon-atom interactions in the optical cavity must include this effect.
+
+Cavities having different photon lifetimes --- or, equivalently, different bandwidth --- respond differently to the same input (Figure~\ref{figure:cavity-ratios}). For input pulse widths much larger than the photon lifetime of the cavity, $\delta t \gg \tau_p$, the circulating field envelope tends to match the input envelope multiplied by the optical gain. In this scenario the cavity offers maximum power enhancement and does not cause any elongation, i.e., the temporal profile of the intra-cavity field is dominated by the input pulse. For pulse durations on the order of the photon lifetime or lower, power enhancement drops as the excitation does not have sufficient time to build up (the cavity does not reach a steady state), and the circulating field becomes elongated, with a temporal profile dominated by the cavity. For $\delta t \ll \tau_p$ the elongation becomes more severe. In the limit where the duration of the input pulse is of the order of the photon transit time or lower, Equation~\ref{equation:cavity-ODE} also fails, and the only accurate method of computing the circulating field is by iterating the difference equations. In this limit, the cavity responds with a train of pulses (Figure~\ref{figure:ultrashort-pulses}).
+
+\FloatBarrier
+\subsection{Effect of finesse and length on the atomic transitions}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.85]{Chapters/AIFO/figures/AIFO-cavity-finesse-effect.pdf}
+\caption[Effect of cavity finesse on the mirror pulses]{Duration vs intensity of the first mirror pulses in the 10~m cavity for different values of the cavity finesse, indicated at the bottom of each curve. As the cavity finesse increases, the curves shift left as the beam splitters require less input power due to the increased optical gain (a). After reaching a particular value of the finesse, $\finesse_{\rm{max}}$, the curves shift right and up, as the cavity-induced elongation becomes more severe and power enhancement of the beam splitters worsens (b).}
+\label{figure:cavity_finesse_effect}
+\end{figure}
+\begin{figure}[hb!]
+\centering
+\includegraphics[scale=0.85]{Chapters/AIFO/figures/AIFO-cavity-finesse-effect-2.pdf}
+\caption[The cavity bandwidth limit]{Duration vs intensity of the first mirror pulses for varying cavity photon lifetimes. The required input power is minimized for $\tau_p = \tau_{\rm{max}}$, in this case ($m=4$) $\tau_{\rm{max}} \approx 10~\mu$s. For $\tau_p > \tau_{\rm{max}}$, the minimum interaction time grows significantly. The input laser intensity scale shown here can be adjusted for any cavity length $L$ by applying a factor $L/1~$m.}
+\label{figure:n=4}
+\end{figure}
+\clearpage}
+
+Having constructed a time domain model of the cavity to compute the interrogation field $\Omega(t)$ the atoms will experience inside it, we are ready to explore the effect of the cavity parameters on the atomic transitions. We have already introduced the transfer efficiency of a $2m$-photon transition as
+\begin{equation}
+	\mathop {\lim}\limits_{t \to +\infty} \left| \braket{m | \Psi (t)} \right|^2 \equiv \mathcal{P}(\bar \Omega, \delta t), \nonumber
+\end{equation}
+where $\ket{\Psi(t)} = (...g_{-m}(t),g_{-m+2}(t)...)$ is the wave function describing the state of the atom (we use here the reduced wave function, assuming that the atom is only made up of either odd or even momentum states $\ket{m}$). The shape of $\mathcal{P}(\bar \Omega, \delta t)$ will depend on the cavity parameters and on the shape of the envelope function of the input driving pulse. We have also defined the $\pi$-pulse duration within the first Rabi cycle as
+\begin{equation}
+	\delta t_{\pi}(\bar \Omega) \equiv \min \left\{ \delta t : \mathcal{P}(\bar \Omega, \delta t)  > 0.95 \right\}, \nonumber
+\end{equation}
+by deeming a population loss of 5\% as acceptable for demonstration purposes. Restricting our computation to the first Rabi cycle --- hence the `$\min$' --- is done for the sake of simplicity. This is a reasonable restriction, however, as the interferometer requires the interaction time to be as short as possible. We perform the computation of $\delta t_{\pi}(\bar \Omega)$ as we change the cavity parameters and measure the width of the elongated circulating cavity field $\tau_{\pi}(\bar \Omega)$. Note that $\tau_{\pi}(\bar \Omega)$ is the actual interaction time, and not $\delta t_{\pi}(\bar \Omega)$ which refers to the width of the injected excitation. We are interested in the behaviour of $\tau_{\pi}(\bar \Omega)$ with the cavity parameters of finesse $\finesse$ and length $L$.
+
+Without loss of generality we consider a 10~m cavity injected with a pulse of Gaussian envelope function, and an ensemble of cold rubidium-87 atoms interacting with the circulating field. For the purpose of this section, we regard the field in the cavity as uniform over the width of the cloud, and we shall make considerations about this approximation later on. We compute $\tau_{\pi}(\bar \Omega)$ as we change the cavity finesse (Figure~\ref{figure:cavity_finesse_effect}).
+
+As we increase the cavity finesse we note three effects: (1) The required laser intensity of the beam splitters becomes considerably lower, as expected due to the cavity's buildup effect and highlighting the advantage of cavities for LMT beam splitting. (2) Power enhancement reaches a maximum for some value of the finesse, $\finesse_{\rm{max}}$; increasing the finesse further comes at the price of increased intensity requirements for the short pulses. (3) The duration of the mirror pulses stays roughly the same as if there was no cavity up to $\finesse_{\rm{max}}$; increasing the finesse further also comes at the price of increased interaction times, as the cavity's elongation effect becomes more severe.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-cavity-regimes.pdf}
+\caption[Effect of the cavity on the atomic transitions]{First Rabi cycle of a conventional $2\hbar k$ beam splitter for three cavities with different photon lifetimes, indicated next to each curve. This transition is less lossy because of the direct coupling between the initial and final states. High-finesse cavities, with increased interaction times due to the severe elongation effect, exhibit a sharp transition between the adiabatic Bragg regime and the long-interaction steep-potential channeling regime, embodying the uncertainty relation between time and energy in the parameter space (a). The crosses represent the points where the transfer efficiency falls below 95\% for the lower finesse cavities, as the interaction time approaches the Raman-Nath regime (b).}
+\label{figure:n=1}
+\end{figure}
+
+The cavity's effect on the pulse is therefore projected onto the transition probabilities by shifting both the required laser intensity and the photon-atom interaction time. Moreover, simulating more cavity length and finesse ranges and additional diffraction orders, we find that the shape of $\mathcal{P}(\bar \Omega, \delta t)$ is a function of the cavity bandwidth only. That is, there is no distinction between a length change and a finesse change with the exception of a linear shift in $\bar \Omega$ due to the scaling in optical gain. This is expected, as the cavity bandwidth univocally determines the shape of $G(t)$. Therefore, $\finesse_{\rm{max}}$ can be extrapolated for any cavity length from the value of the cavity photon lifetime $\tau_{\rm{max}}$. For example, cavities with length $L$ will exhibit the same behaviour depicted in Figure~\ref{figure:cavity_finesse_effect} for finesses adjusted by the ratio $10~$m/$L$ and intensities adjusted by $L/10~$m.
+
+In the absence of the cavity, the values of $\delta t_{\pi}(\bar \Omega)$ decrease slightly with increasing $m$ for $m>2$, i.e., higher order processes yield shorter beam splitter pulses, which in turn have greater intensity requirements. The cavity deforms the pulse's envelope function $G(t)$, as determined solely by $\tau_p$, and the cavity with $\tau_p=\tau_{\rm{max}}$ presents an optimal $G(t)$ that minimizes the required input power of the beam splitters. The value $\tau_{\rm{max}}$ is observed, through simulation, to be approximately 1/3 the duration of the shortest beam splitter pulse in the absence of the cavity. We believe this is because the optimal $G(t)$ occurs at a certain ratio between the cavity photon lifetime and the input pulse width, before the pulse gets significantly distorted by the cavity. Hence, the dependence of $\tau_{\rm{max}}$ on $m$ is roughly the same as that of $\min\left\{\delta t_{\pi}(\bar \Omega)\right\}/3$, which is a rather slow dependence.
+
+\begin{figure}[b!]
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-cavity-photon-lifetimes.pdf}
+\caption[Mirror pulse parameters vs cavity photon lifetime]{Effect of the cavity photon lifetime $\tau_p$ on the atomic transitions. The minimum photon-atom interaction time remains largely unaffected for cavities with $\tau_p < \tau_{\rm{max}}$, and increases linearly for $\tau_p > \tau_{\rm{max}}$ (a). The required intensity for the shortest beam splitter is minimal for $\tau_p = \tau_{\rm{max}}$ (b). {Note that the transition features in the $n=1$ case are different from the higher diffraction orders due to the direct coupling between initial and final states.}}
+\label{figure:allorders}
+\end{figure}
+
+By increasing the interaction time, increasing the cavity finesse has the effect of parametrically pushing the photon-atom interactions towards the Bragg and channeling regimes. An evidence of this is the change in the slope of $\tau_{\pi} (\bar \Omega)$ for cavities with $\tau_p > \tau_{\rm{max}}$, as can be seen in Figure~\ref{figure:n=4}. The very high finesse cavities have a slope $d \tau_{\pi} / d \bar \Omega \rightarrow +\infty$ for $\bar \Omega \rightarrow 0$, indicating adiabacity, and $d \tau_{\pi} / d \bar \Omega \rightarrow 0$ otherwise, indicating the channeling effect. As the cavity storage time becomes higher, the atomic interactions with the circulating cavity field become inevitably longer, and as they do so the diffraction process becomes more adiabatic. A high finesse cavity will transform a short input pulse with a large energy uncertainty into a long pulse with a well-defined energy. In doing so, energy conservation will favor transitions to the target state with low losses, unless the price is paid in terms of input power to drive efficient transitions that violate the adiabacity condition, thus operating in the long-interaction steep-potential channeling regime.
+
+This is best seen in first order Bragg diffraction, $m=1$ (Figure~\ref{figure:n=1}). This case is unique because the initial and final states, $\ket{\pm 1}$, are coupled directly. While both states can transfer population to and from their other neighbour, the direct coupling between them makes the transition naturally less lossy. The adiabacity condition for this case is therefore much lower than for the $m=2$ case (note that in the $m=1$ case there are no intermediate states). For this reason the elongation effect appears to be less significant in this case when compared to, e.g., $m=2$, but in turn the intensity required for the shortest beam splitters grows more steeply. The higher finesse cavities with increased interaction times are parametrically ``pushed'' to transition sharply between the Bragg and channeling regimes. In Figure~\ref{figure:n=1} note how the cavity with $\tau_p = 100~\mu$s produces efficient transitions with $d \tau_{\pi} / d \bar \Omega \rightarrow 0$ within the first Rabi cycle, whereas at lower $\tau_p$ efficiencies fall below 95\% as expected in the quasi-Bragg regime. The curve for $\tau_p = 100~\mu$s in Figure~\ref{figure:n=1} is a good representation of the uncertainty relation between interaction time and energy in the parameter space.
+
+\added[remark={Added remark to figure caption.}]{Figure}~\ref{figure:allorders} presents $\min\left\{ \tau_{\pi} \right\}$ and the corresponding $\bar \Omega$ as a function of the cavity photon lifetime for Bragg diffraction orders $m=1-9$.
+

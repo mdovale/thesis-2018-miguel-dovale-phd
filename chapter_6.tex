@@ -1,0 +1,278 @@
+\minitoc
+\newpage
+
+% Abbreviations
+\newcommand{\UC}{UMC\xspace}
+\newcommand{\LC}{LMC\xspace}
+\newcommand{\IM}{ITM\xspace}
+\newcommand{\CM}{CTM\xspace}
+\newcommand{\EM}{ETM\xspace}
+
+\section{The MIGA large scale atom interferometer}
+
+\lettrine{T}{he} Matter wave-laser Interferometer Gravitation Antenna (MIGA)~\cite{Canuel2018} is an experiment being developed in France to study gravity at large scale. It aims at becoming a demonstrator for gravitational-wave detection in a frequency band where current optical interferometers have poor sensitivity~\cite{Martynov2016}.
+
+Cavity-enhanced atom optics will be used to simultaneously interrogate several atomic clouds along the optical axis. By injecting the cavities with short pulses of specific durations, three atom interferometers are formed by Bragg scattering of pairs of photons from the standing cavity fields. Each atom interferometer's signal is linked to the phase of the cavity field. Hence, the atom interferometers become sensitive to any effect modifying the optical path length in the cavity, such as the strain of a passing gravitational wave.
+
+The instrument consists of two horizontal 200~m cavities that are used to create enhanced Bragg beam splitter pulses for three atom interferometers running along the cavities' optical axes in a Mach-Zehnder configuration (Figure~\ref{figure:MIGA-1}). The atomic clouds are launched vertically at three locations, two near the mirrors and one near the centre of the cavities. The lower cavity is used to perform the first and last $\frac{\pi}{2}$ pulses, and the upper cavity is used to perform the middle $\pi$ pulse (Figure~\ref{figure:MIGA-2}). The combined action of the three pulses will create the three parallel interferometers.
+
+\begin{figure}[b!]
+\centering
+\makebox[\textwidth]{\includegraphics[scale=0.45]{Chapters/AIFO/figures/AIFO-MIGA-1.pdf}}
+  \caption[Scheme of the MIGA instrument]{Scheme of the MIGA instrument, reproduced from~\cite{Canuel2018}. Three atomic fountains launch ensembles of many cold atoms in almost vertical parabolic motion. The atoms then undergo a series of interactions with photons from the cavities' circulating fields, near the apogee of their trajectory. The diffracted atoms then interfere to give a signal that is linked to the phase of the cavity field. }
+  \label{figure:MIGA-1}
+\end{figure}
+
+Each interferometric pulse is obtained by injecting a time-modulated laser signal with a smooth temporal profile into the cavity. Bragg transitions are velocity-selective and thus, in order to maximise atomic flux through the pulse sequence, the pulse durations must be kept as short as possible. MIGA will therefore operate in the quasi-Bragg regime, with pulse durations in the \added[remark={Fixed typo.}]{tens} of $\mu$s scale and a total measurement time planned at $2T = 500$ ms.
+
+The cavity offers two important advantages over using a retro-reflected high-power laser system: First, the cavity offers resonant enhancement of the interferometric beams, so that a high intra-cavity power may be achieved using a relatively low input power. Second, the cavity offers spatial filtering of the interferometric beams, effectively cleaning the laser phase fronts and thus enhancing the sensitivity of the detector.
+
+But cavity-assisted atom interferometry also presents several technical challenges and limitations~\cite{Dovale2017}. The injected excitation would ideally couple perfectly to the cavity’s fundamental Hermite-Gaussian mode \HG{00}. However, in practice, small alignment or mode matching errors, imperfect optical surfaces or fluctuating cavity parameters may cause phase front distortions that can be seen as coupling to the cavities’ higher-order spatial modes \HG{nm}. In addition, due to the cavities’ relatively large storage time and the short duration of the interferometric pulses, the interrogation field’s envelope function may be deformed, which can result in increased power requirements and interaction times.
+
+In this chapter we explore the cavity parameters that will mitigate the shortcomings of the technique. This will influence the choice of the following parameters of the main cavities in the instrument:
+\begin{enumerate}
+	\item Beam geometry ($\rightarrow$ waist position).
+	\item Radii of curvature (ROC) of the mirrors ($\rightarrow$ waist size).
+	\item Diameter of the mirrors.
+	\item Cavity finesse.
+\end{enumerate}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.8]{Chapters/AIFO/figures/AIFO-MIGA-2.pdf}
+  \caption[Bragg diffraction scheme in the MIGA instrument]{Bragg diffraction scheme in the MIGA instrument. A folded Mach-Zehnder interferometer is formed by the combined action of the two cavities. The lower cavity sees the atoms first and last and performs a $\frac{\pi}{2}$ beam splitter pulse, while the upper cavity sees the atoms once at the apogee of their trajectory and performs a $\pi$ mirror pulse.}
+  \label{figure:MIGA-2}
+\end{figure}
+
+
+\section[Beam geometry and mirror radii of curvature in MIGA]{Beam geometry and mirror radii\\of curvature in MIGA}
+
+The primary atom interferometer constraint on the beam parameters is the fact that the clouds must fit within the confines of the beam as they thermally expand during the measurement. That is, the spread in position of the clouds in the directions transverse to the optical axes must at least be equal to the beam radius at the locations and times of the interrogations (See Figure~\ref{figure:Bragg-schematic}). In MIGA the large cavity length will allow for relatively large beams with ease whilst maintaining a stable configuration.
+
+This constraint can be expressed in terms of the temperature of the atomic ensemble as (assuming that the initial position dispersion of the source is negligible after a time $t$)
+\begin{equation}
+	w(x) \geq t \sqrt{\frac{k_B \mathcal T_e}{M}} ,\label{equation:beam_radius_constraint}
+\end{equation}
+where $w(x)$ is the beam radius at the location of the cloud within the cavity, $t$ is the total evolution time up to the last pulse in that cavity, $\mathcal T_e$ is the temperature of the atomic ensemble, $k_B$ is the Boltzmann constant, and $M$ is the mass of the atom.
+
+In addition to this minimal requirement set by the thermal expansion of the clouds, other considerations with respect to beam size are:
+\begin{itemize}
+	\item A larger beam size to cloud size ratio results in the clouds probing a more uniform intensity profile ($\rightarrow$ increased sensitivity).
+	\item For a given cavity length and cloud position within the cavity, larger beams result in increased mode degeneracy ($\rightarrow$ reduced sensitivity).
+	\item Larger beams can make other things more complicated (e.g.\ higher clipping losses for a given mirror size $\rightarrow$ larger/more expensive optics, increased sensitivity to ROC deviations, etc).
+\end{itemize}
+
+The cavity geometries, in principle, do not need to be the same for both MIGA cavities. For example, the beam in the upper cavity could have a smaller waist because it will only see the clouds up to a time $T$, while the lower cavity will see them up to the final time of the sequence $2T$. Since the constraint on beam size is more relaxed in the upper cavity, this cavity could use mirrors with a lower radius of curvature, yielding less susceptibility to mirror ROC deviations and slightly improved mode non-degeneracy than the lower cavity, and therefore potentially better spatial filtering. However, in order to simplify our analysis, for now we treat both cavities as having the same geometry.
+
+The three atom interferometers are spread over the optical axis: One near the input mirror, one near the centre, and one near the end mirror. In a symmetric cavity configuration, the interferometers situated near the input and end mirrors see the same beam radius, whereas the central interferometer sees a slightly smaller beam. The difference in beam size experienced between the central interferometer and the input and end interferometers decreases with the overall size of the beam (i.e., with the mirror radii of curvature and the overall stability of the cavity). The alternative to the symmetric configuration is to have the waist position located slightly towards the input mirror or the end mirror, so that the central interferometer sees a slightly larger beam and, instead, either the input or the end interferometers see a slightly smaller one than in the symmetric case.
+
+Assuming a completely symmetric configuration with both cavities having the same geometry, the beam waist will be at the centre of the cavity with a size constrained by Equation~\ref{equation:beam_radius_constraint} with $t = 2T$. For the target temperature of the atomic sources of $\approx 1$ $\mu$K, the minimal waist size is $\approx 5$~mm, which would make the cavities approximately confocal with mirror ROCs of $\approx 200$ m. Having a configuration close to the confocal would provide the maximum level of filtering of \HG{01}, but on the other hand all even order modes would be nearly co-resonant with the fundamental mode.
+
+When choosing the mirrors' radii of curvature, it is important to check whether in the resultant configuration any higher order spatial modes up to a certain order $N$ are co-resonant in the cavity with the fundamental mode, and ROC values that offer an optimal level of Gaussian mode non-degeneracy --- taking into account manufacturing tolerances --- should be chosen.
+
+In order to choose an optimal ROC for the MIGA cavity mirrors, we introduce a \emph{figure of merit} of Gaussian mode non-degeneracy up to order $N$,
+\begin{empheq}[box=\fbox]{equation}
+	\Theta_N \equiv \frac{1}{\sqrt{\sum\nolimits_{k=1}^{N} {\frac{1}{k! \Psi^2_k}} }}
+	\label{equation:Theta-N}
+\end{empheq}
+\added[remark={Fixed equation 7.3.}]{where $\Psi_k$ is the mode non-degeneracy of the $k$-th order transverse mode}
+\begin{equation}
+	\Psi_k \equiv \left|\frac{\Delta \phi_k}{2\pi} - \rm{round} \left(\frac{\Delta \phi_k}{2\pi} \right) \right|,
+	\label{equation:Psi-k}
+\end{equation}
+and $\phi_k$ is the extra phase acquired by the $k$-th order mode with respect to the fundamental mode, given by the round-trip Gouy phase shift $\zeta$ of the cavity, i.e.,
+\begin{equation}
+	\Delta \phi_k \equiv k \zeta = 2 k \arccos \sqrt{\left(1-\frac{L}{\mathcal R_{\rm{IM}}} \right)\left(1-\frac{L}{\mathcal R_{\rm{EM}}} \right)},
+\end{equation}
+where $\mathcal R_{\rm{IM}}$ and $\mathcal R_{\rm{EM}}$ are the ROC of the input and end mirrors respectively. When $\Psi_k \rightarrow 0$ the $k$-th order mode is co-resonant (i.e., degenerate) with the fundamental mode. The $\Theta_N$ function combines all modes up to order $N$, and each contribution is weighted so that lower order modes are more critical.
+
+Figure~\ref{figure:ROC} shows $\Theta_{15}(\mathcal R)$ for the MIGA cavities in symmetric configuration, with $\mathcal R_{\rm{IM}}=\mathcal R_{\rm{EM}}=\mathcal R$. Mode degeneracy gets gradually worse with $\mathcal R$ (hence, with the size of the beam) as expected. The function shows vertical dips when a particular mode or set of modes is co-resonant with the fundamental mode. Regions where $\Theta_{15}(\mathcal R)$ is large and remains flat within the manufacturing tolerance represent a good choice of ROCs.
+
+{\setlength{\tabcolsep}{0.25cm}
+\begin{table}[b!]
+\centering
+\scalebox{0.85}{
+\begin{tabular}{ rcccc }
+\toprule
+ & {\#1} & {\#2} & {\#3} & {\#4} \\
+\midrule
+% Recoil frequencies: Rb87 = 24108 Hz; Cs133 = 12994 Hz
+Proposed mirror ROC$^{\dagger}$ (m) & $555\pm7$ & $885\pm15$ & $1180\pm45$ & $1620\pm73$ \\
+Sagitta error specification (nm) & 5 & 5 & 10 & 10 \\
+%Mirror radius for 1ppm loss (mm) & 21.1 & 23.3 & 24.9 & 26.6 \\
+Safe polished area diameter$^{\dagger\dagger}$ (mm) & 43 & 47 & 50 & 54 \\
+Cavity $g$ factor & 0.64 & 0.77 & 0.83 & 0.88 \\
+Mode non-degeneracy $\Theta_{15} (10^{-2})$ & $20.0_{-0.02}^{-0.05}$ & $18.7_{+0.06}^{-0.11}$ & $16.7_{-0.35}^{-0.05}$ & $14.7_{-0.22}^{-0.24}$ \\
+Closest higher order mode resonances & \HG{07,11,14} & \HG{09,11} & \HG{05,10,11} & \HG{06,12,13} \\
+Beam waist (mm) & 7.28 & 8.34 & 9.03 & 9.84 \\
+Beam radius at mirror (mm) & 8.04 & 8.82 & 9.36 & 10.16 \\
+\bottomrule
+\end{tabular}}
+\vspace{0.25cm}
+\caption{Proposals of ROC for the MIGA cavity mirrors and relevant parameters.\\
+$\dagger$ Error based on the sag error and assuming the minimum substrate diameter.\\
+$\dagger\dagger$ Based on keeping the clipping loss of the fundamental mode below 1 ppm.}
+\label{table:ROCs}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.85]{Chapters/AIFO/figures/AIFO-MIGA-ROC-1.pdf}
+\caption[Mode non-degeneracy vs mirror radii of curvature]{Figure of merit of Gaussian mode non-degeneracy up to order 15 as a function of mirror radii of curvature ($\mathcal R$) for a symmetric 200 m cavity (a). Also plotted: beam radius at the waist and at the mirrors (b), and total cavity $g$ factor (c). The cavities are concentric at $\mathcal R = 100$ m, confocal at $\mathcal R = 200$, and approach a plane parallel configuration for large $\mathcal R$ (e.g., $g=0.9$ at $\mathcal R = 4000$ m). The red circles represent the four choices of ROC considered which result in a large Gaussian mode non-degeneracy. This ensures that the resulting cavity configuration provides optimal filtering of the input field.}
+\label{figure:ROC}
+\end{figure}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.85]{Chapters/AIFO/figures/AIFO-MIGA-ROC-2.pdf}
+\caption[Mode non-degeneracy vs mirror radii of curvature, detail]{Figure of merit of Gaussian mode non-degeneracy showing the four choices of ROC considered and the resulting uncertainty (a), and beam size (b). {The error bars are obtained from the estimated ROC error and the resultant uncertainty in the figure of merit and beam radius}. Note that taking into account the manufacturing tolerances of the ROC is important to determine if a particular mode or set of modes could become co-resonant in the resulting cavity configuration.}
+\label{figure:ROC2}
+\end{figure}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-MIGA-ROC-3.pdf}
+\caption[Relative power on higher order modes for different ROC configurations]{Power on each transverse mode up to order 15 for the 4 choices of ROC presented, normalised to the power of the fundamental mode and assuming a finesse of 100. The level of spatial filtering provided by the cavities would be $10^{-1}$ to $10^{-2}$ overall except for some modes that are closer to resonance (e.g., modes with $n + m = 9$ and $14$ for the second choice of ROC, $\mathcal R = 885 \pm 15$~m).}
+\label{figure:ROC3}
+\end{figure}
+
+Table~\ref{table:ROCs} gathers four possibilities for the ROC of the MIGA cavities that have been chosen with the aid of the figure of merit. The error in the ROC is obtained from the sagitta error, which can be specified when purchasing the mirrors,
+\begin{equation}
+	S \equiv \mathcal R - \sqrt{\mathcal R^2 - (D/2)^2} \approx \frac{D^2}{8 \mathcal R},
+\end{equation}
+where $S$ is the sag and $D$ is the diameter of the substrate. By differentiating and rearranging we can relate the error in the sag $\Delta S$ to the error in the ROC $\Delta \mathcal R$ as
+\begin{equation}
+	\Delta \mathcal R \approx -\frac{8 \mathcal R^2}{D^2} \Delta S.
+\end{equation}
+The sag error can be as small as $\approx 5$~nm, but the ROC error scales with $\mathcal R^2$. For each choice of ROC in Table~\ref{table:ROCs} the minimum polished area diameter to keep the clipping loss of the fundamental mode below 1~ppm is calculated, and a figure with a small added margin in shown in the table. \added[comment={Added remark to figure caption.}]{Figure}~\ref{figure:ROC2} shows a detailed view of the figure of merit with the four choices of ROC and their corresponding uncertainty, indicating the higher order transverse modes that are closest in resonance frequency to the fundamental mode in each resulting configuration. Figure~\ref{figure:ROC3} shows the power in each transverse mode up to order 15 normalised to the power in the fundamental mode,
+\begin{equation}
+	\frac{\text{HG}_{nm}}{\text{HG}_{00}} = \left| \frac{t_a}{1-r_a r_b e^{-2i \Delta \phi_{nm}}} \right|^2,
+\end{equation}
+where \HG{nm} is the power in the $(n+m)$-th order transverse mode, $r_{a,b}$ and $t_a$ are the amplitude reflectivity and transmissivity coefficients of the input (subscript $a$) and end (subscript $b$) mirrors respectively, and $\Delta \phi_{nm} \equiv (n+m) \zeta$. This shows the amount of optical suppression of transverse modes provided by the MIGA cavities in the already optimised configurations. Further narrowing down the choice of ROC would involve modelling of the cavity control and alignment signals.
+
+
+
+\FloatBarrier
+\section{Cavity-enhanced interrogation in MIGA}
+\label{section:MIGA-pulses}
+
+The cavities will deform the temporal envelope functions of the injected optical fields depending on the duration of the input pulses and the cavity bandwidth~\cite{Dovale2017}. Optical cavities with photon lifetimes of the order of the pulse durations typical in the quasi-Bragg regime or lower, $\lessapprox 1/\omega_r$, where $\omega_r$ is the recoil frequency of the atomic transition, will exhibit some degree of pulse envelope deformation. This deformation may result in increased interaction times and power requirements for the short pulses needed for atom interferometry.
+
+The transient response of the cavity to a time-varying input field can be described by (Equation~\ref{equation:cavity-ODE})
+\begin{equation}
+	\dot{a}(t) = - \gamma a(t) + \sqrt{\frac{\gamma}{2 \tau}} a_{\rm{in}}(t), \nonumber
+\end{equation}
+where $a(t)$ is the envelope function of the circulating field, $\dot{a}(t)$ is its time derivative, $a_{\rm{in}}(t)$ is the envelope function of the input field, $\gamma = \pi c / 2 \finesse L$ is the cavity halfwidth, $\finesse$ is the finesse of the cavity, and $\tau = L/c$ is the photon transit time between the input and end mirrors. We consider an input field with a Gaussian envelope function of full width at half maximum $\delta t$,
+\begin{equation}
+	a_{\rm{in}}(t) = a_0 \exp \left( \frac{-2 t^2 \log 2}{\delta t ^2} \right).
+	\label{equation:input_envelope}
+\end{equation}
+Integrating Equation~\ref{equation:cavity-ODE} for this input field and squaring to get the envelope function of the circulating intensity yields
+\begin{equation}
+G(t) = \frac{\pi \gamma  \delta t^2 a_0^2  }{16 \tau  \log 2} \text{erfc}\left(\frac{\gamma  \delta t^2-4 t \log 2}{2 \delta t \sqrt{\log 4}}\right)^2 \exp \left[ -2 \gamma  \left(t-\frac{\gamma  \delta t^2}{\log 256}\right)\right],
+\end{equation}
+where we have used the condition $a (t \rightarrow -\infty) = 0$, and $\rm{erfc}(x)$ is the \emph{complementary error function} $1-\erf(x)$, with
+\begin{equation}
+	\erf(x) = \frac{2}{\sqrt{\pi}} \int_{0}^{x} e^{-t^2}dt.
+\end{equation}
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-MIGA-deformation-1.pdf}
+\caption[Deformation of the input pulse vs MIGA cavity finesse]{Deformation of a 30 $\mu$s pulse in MIGA for different values of the cavity finesse. Envelopes normalized to the input pulse area for comparison. The inset shows the envelopes without normalization (of increased area due to the gain of the cavity).}
+\label{figure:Finesse}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-MIGA-deformation-2.pdf}
+\caption[Transient response of the MIGA cavities at different finesses]{Characterisation of the response of the MIGA cavities to pulses of $1-100~\mu$s for different values of the cavity finesse. The dashed lines show the ratio of the duration of the intra-cavity pulse to the duration of the input. The solid lines show the ratio of the areas. For these values of the finesse the 200 m cavities would not reach a steady state in the range of input FWHM shown.}
+\label{figure:Finesse}
+\end{figure}
+
+The length of the MIGA cavities is already fixed at 200~m for design constraints, and thus the finesse is the only design parameter influencing the deformation. See Figure~\ref{figure:Finesse} for an example deformation of a 20~$\mu$s pulse for different values of the finesse if the MIGA cavities. Figure~\ref{figure:Finesse2} quantifies the elongation and power enhancement effect as a function of the input pulse width for different values of the cavity finesse.
+
+For a particular atomic transition and diffraction order, there is an optimal value of the finesse that maximises power enhancement in the quasi-Bragg regime and provides minimum elongation of the interaction time. Higher finesse cavities will parametrically push the process towards the Bragg and channeling regimes. Unfortunately the optimal value of the finesse changes with the Bragg order $n$, which means that a set of mirrors that is ideal, e.g., for a $n = 1$ process, would not be so for a $n = 10$ process. It would therefore be best to have different sets of mirrors to cover a range of cavity finesses for different configurations of the atom interferometers, and a setup that allows for relatively easy swapping of the cavity mirrors.
+
+See Table~\ref{table:finesses} for a list of optimal finesses for Bragg orders $n = 1$ to $10$. For finesses greater than $\finesse_{\rm{max}}$ the interaction times increase and power enhancement worsens (see Figure~\ref{figure:Finesse2}). The higher the order of the process, the greater the difference in power requirements are for a given finesse change.
+
+{\setlength{\tabcolsep}{0.25cm}
+\begin{table*}[b!]
+\centering
+\begin{tabular}{ ccc }
+\toprule
+$m$ & $\finesse_{\rm{max}}^{\rm{Rb87}}$ & $\finesse_{\rm{max}}^{\rm{Cs133}}$ \\
+\midrule
+1 & 44 & 84 \\
+2 & 55 & 106 \\
+3 & 51 & 98 \\
+4 & 46 & 87 \\
+5 & 40 & 77 \\
+6 & 36 & 69 \\
+7 & 33 & 65 \\
+8 & 31 & 60 \\
+9 & 28 & 55 \\
+10 & 24 & 48 \\
+\bottomrule
+\end{tabular}
+\vspace{0.25cm}
+\caption{Optimal finesse of a 200 m cavity for Bragg diffraction orders $1-10$. A cavity with the optimal finesse for the particular transition will offer maximum power enhancement in the quasi-Bragg regime whilst keeping the elongation effect minimum.}
+\label{table:finesses}
+\end{table*}
+
+\afterpage{
+\begin{figure}[ht!]
+\vspace*{3cm}
+\centering
+\includegraphics[scale=1]{Chapters/AIFO/figures/AIFO-MIGA-finesse.pdf}
+\caption[Mirror pulse parameters vs MIGA cavity finesse]{Minimum interaction times and corresponding intensities in MIGA for Bragg diffraction orders $n = 1-10$, as a function of the cavity finesse. With a finesse of 100 the MIGA cavities would operate slightly above the optimal finesses for the Bragg orders considered (in the range $25-55$). However, this will not result in particularly worse performance for the lowest orders. Finesses higher than 100 are problematic, as the elongation effect becomes severe.}
+\label{figure:Finesse2}
+\end{figure}
+\FloatBarrier
+\clearpage}
+
+On the other hand, spatial filtering improves with $\finesse$. The optical suppression ratio of higher order modes is given by
+\begin{equation}
+	S_{nm} = \left[ 1+ \left(\frac{2 \finesse}{\pi} \right)^2 \sin^2 \left( \left[ n+m\right] \arccos \sqrt{\left(1-\frac{L}{\mathcal R_{\rm{IM}}} \right)\left(1-\frac{L}{\mathcal R_{\rm{EM}}} \right) } ~~\right) \right] ^{-\frac{1}{2}}.
+\end{equation}
+
+A lower suppression ratio (specially of the lowest order modes) means that the interferometric beams will be ``cleaned'' from wavefront imperfections to a greater extent. The cavity finesse should then be chosen as a compromise between the sensitivity of MIGA~\cite{Canuel2018}, the desired level of suppression of higher order modes (affecting the sensitivity to wavefront distortions), and the degradation of the interrogation pulses in both interaction time and power requirements.
+
+We performed a simulation of the photon-atom interactions in the MIGA cavities for Bragg orders 1 and 2 (Figures~\ref{figure:Finesse3} and~\ref{figure:Finesse4}), in order to better visualise the effect of changing the cavity finesse within the vicinity of the optimal value. In both cases a finesse of $50$ is closest to the optimal value. At $\finesse = 100$ some elongation is noticeable but it is not critical in either case (the minimum interaction time for $n = 1$ at $\finesse = 100$ is still just about $1/\omega_r$). At $\finesse = 200$ and $400$ the elongation effect is very significant in both cases. These low order processes do not exhibit large differences in power enhancement when using a finesse above the optimal, as higher orders would.
+
+\afterpage{
+Assuming relatively low-order Bragg diffraction ($n \leq 10 $) as a first step towards building MIGA, the initially proposed finesse of $100$ is feasible. In the future, when implementing larger momentum beam splitters, it may be desirable to lower the finesse in order to allow for shorter interaction times and power requirements. For example, for $n = 10$ it would be possible to gain a factor 2 power enhancement on the shortest $\pi$ pulse by using a finesse of $\approx 24$ instead of $100$. Finesses higher than 100 start to be a problem, e.g.\ at $\finesse = 200$ orders $n \leq 10$ all have minimum interaction times $\gtrapprox 1/\omega_r$. We therefore propose $\finesse = 100$ as a good starting point for MIGA, offering decent suppression of higher order modes as shown in Figure~\ref{figure:ROC3} whilst maintaining minimum interaction times $\lessapprox 1/\omega_r$ for all orders.
+
+Note that for $n=10$ and $\finesse = 100$, the minimum interaction time is 1.5 times larger than that in the absence of the cavity (although it still remains below the $1/\omega_r$ level at $0.6/\omega_r$). For this diffraction order the optimal finesse would be $\finesse \approx 24$, which would provide better power enhancement of the shortest beam splitter by nearly a factor 2, although it would provide worse optical suppression of higher order modes by a factor 4. On the other hand, increasing the finesse to $\finesse = 200$ would provide better suppression by a factor 2, but the interaction time increase would then be significant (with minimum interaction times of $\approx 1/\omega_r$ for $n=10$ and $\approx 1.32/\omega_r$ for $n=2$). While power enhancement differences can be made up for by increasing the input power, the elongation effect cannot be compensated. It is therefore recommended that the finesse of the MIGA cavities does not exceed $100$.
+}
+
+\afterpage{
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-MIGA-transitions-1st-order.pdf}
+\caption[First order Bragg diffraction in MIGA for different finesses]{Transition probabilities in the time-intensity parameter space for the MIGA cavities at $n = 1$. The finesse closest to optimal is $\finesse = 50$. At $\finesse = 100$ some elongation occurs but it is not yet significant. Differences in power enhancement between $\finesse = 50$ and $\finesse = 100$ are not significant for the lowest orders.}
+\label{figure:Finesse3}
+\end{figure}
+\clearpage
+\begin{figure}[ht!]
+\vspace{1.5cm}
+\centering
+\includegraphics[scale=0.9]{Chapters/AIFO/figures/AIFO-MIGA-transitions-2nd-order.pdf}
+\caption[Second order Bragg diffraction in MIGA for different finesses]{Transition probabilities in the time-intensity parameter space for the MIGA cavities at $n = 2$. The finesse closest to optimal is $\finesse = 50$. Conclusions same as Figure~\ref{figure:Finesse3}.}
+\label{figure:Finesse4}
+\end{figure}
+\FloatBarrier
+\clearpage}
+
+
+\FloatBarrier
+\clearpage
+\section{MIGA antenna design conclusions}
+	
+Due to the cavities' relatively large storage time with respect to the duration of the Bragg pulses, the interrogation fields will suffer some degree of deformation of their temporal amplitude profiles. This deformation scales with the cavity finesse, and it can have an adverse impact on the interferometers by increasing the minimum interaction time of the velocity-selective atomic transitions as well as their power requirements \cite{Dovale2017}. On the other hand, the cavities offer spatial filtering of the interferometric beams due to their frequency-dependent resonance conditions. This filtering, which also scales with the cavity finesse, effectively reduces the sensitivity of the interferometers to laser wavefront distortions, which are a leading source of noise in current state-of-the-art detectors~\cite{Kovachy2015a}}. The finesse of the cavities must therefore be chosen as a trade-off between these two cavity-induced effects on the atom optics pulses.
+
+For the MIGA cavities a finesse of 100 is chosen to strike a balance between the two effects for Bragg orders $n \leq 10$. With this finesse, the minimum interaction time in a 20-photon diffraction process ($n=10$) is 1.5 times larger than in the absence of the cavity whilst remaining below the $1/\omega_r$ level (with $ \omega_r = \hbar k^2 /2M $ the 2-photon recoil frequency and $M$ the mass of the atom). In this configuration, most higher order spatial modes will be optically suppressed at the $10^{-2}$ level. A lower finesse would lead to less dilation of the interaction time and slightly improved power enhancement of the short beam splitter pulses, but would incur a worse optical suppression of higher order modes, partially negating the benefit of the cavity-assisted atom optics.
+
+The radii of curvature (ROC) of the cavity mirrors are chosen to yield a beam waist large enough that the atomic clouds remain within the confines of the beam as they thermally expand during the measurement. Furthermore, the resulting cavity configuration provides sufficient mode non-degeneracy for Hermite-Gauss modes up to order 15, taking into account manufacturing tolerances of the ROC. For the chosen ROC of 555 m the beam radius is 7.28 mm at the waist and 9.10 mm at the mirrors, offering a good margin over the maximum cloud radius after the last pulse, which is expected to be roughly 5 mm for a 1 $\mu$K rubidium-87 ensemble after $2T = 500$ ms of expansion. The resulting cavity configuration is robust to ROC deviations, although a reliable alignment sensing and control system will have to be implemented.
+
+

@@ -1,0 +1,40 @@
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.idx
+*.ilg
+*.ind
+*.maf
+*.mtc
+*.mtc[0-9]
+*.mtc[0-9][0-9]
+*.soc
+*.loc
+*.loa
+*.brf
+*.nav
+*.snm
+*.vrb
+*.run.xml
+*.bcf
+*.xdv
+missfont.log
+
+# Built thesis. Figure PDFs, the cover logos, and pagewidth.pdf stay tracked.
+/thesis-v2.pdf
+
+# Editor and OS
+.DS_Store
+.texpadtmp/
+*.swp
+*~
